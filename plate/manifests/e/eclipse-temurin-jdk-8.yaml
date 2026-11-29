@@ -19,10 +19,10 @@ platforms:
           assets_jsonpath: $.assets[?(@.name =~ /OpenJDK8U-jdk_(x64|aarch64)_linux_hotspot_[\w]+\.tar\.gz$/i)]
       name: appfork-check-update
   windows:
-    version: jdk8u512-b09
+    version: jdk8u514-b01
     url:
-      OpenJDK8U-jdk_x64_windows_hotspot_8u512b09.msi: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_x64_windows_hotspot_8u512b09.msi
-      OpenJDK8U-jdk_x64_windows_hotspot_8u512b09.zip: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u512-b09/OpenJDK8U-jdk_x64_windows_hotspot_8u512b09.zip
+      OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi
+      OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip
     script:
       args:
         url: github://adoptium/temurin8-binaries
