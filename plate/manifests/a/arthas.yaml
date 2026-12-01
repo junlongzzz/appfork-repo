@@ -7,8 +7,8 @@ categories:
   - development
 platforms:
   other:
-    version: 4.3.5
-    url: https://arthas.aliyun.com/download/4.3.5?mirror=aliyun
+    version: 4.3.6
+    url: https://arthas.aliyun.com/download/4.3.6?mirror=aliyun
 script:
   args:
     url: gh://alibaba/arthas

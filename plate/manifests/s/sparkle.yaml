@@ -6,12 +6,12 @@ categories:
   - network
 platforms:
   windows:
-    version: 1.26.10
+    version: 1.26.11
     url:
-      - https://github.com/xishang0128/sparkle/releases/download/1.26.10/sparkle-windows-1.26.10-x64-setup.exe
-      - https://github.com/xishang0128/sparkle/releases/download/1.26.10/sparkle-windows-1.26.10-x64-portable.7z
-      - https://github.com/xishang0128/sparkle/releases/download/1.26.10/sparkle-windows-1.26.10-arm64-setup.exe
-      - https://github.com/xishang0128/sparkle/releases/download/1.26.10/sparkle-windows-1.26.10-arm64-portable.7z
+      - https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-x64-setup.exe
+      - https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-x64-portable.7z
+      - https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-arm64-setup.exe
+      - https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-arm64-portable.7z
 script:
   args:
     autoupdate:

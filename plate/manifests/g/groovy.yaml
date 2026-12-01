@@ -7,9 +7,9 @@ categories:
   - development
 platforms:
   other:
-    version: 6.0.0
+    version: 6.0.1
     url:
-      apache-groovy-binary-6.0.0.zip: https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.0.zip
+      apache-groovy-binary-6.0.1.zip: https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.1.zip
 script:
   args:
     regex: /apache-groovy-binary-([\d.]+)\.zip

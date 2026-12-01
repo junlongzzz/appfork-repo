@@ -7,9 +7,9 @@ categories:
   - tools
 platforms:
   linux:
-    version: 2.1.7
+    version: 2.2.0
     url:
-      droidcam_2.1.7.zip: https://files.dev47apps.net/linux/droidcam_2.1.7.zip
+      droidcam_2.2.0.zip: https://files.dev47apps.net/linux/droidcam_2.2.0.zip
       Android App on Google Play: https://play.google.com/store/apps/developer?id=Dev47Apps
       iOS App on App Store: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
     script:

@@ -7,10 +7,10 @@ categories:
   - tools
 platforms:
   windows:
-    version: 4.0.45
+    version: 4.0.46
     url:
-      - https://github.com/farion1231/cc-switch/releases/download/v4.0.45/CC-Switch-v4.0.45-Windows.msi
-      - https://github.com/farion1231/cc-switch/releases/download/v4.0.45/CC-Switch-v4.0.45-Windows-Portable.zip
+      - https://github.com/farion1231/cc-switch/releases/download/v4.0.46/CC-Switch-v4.0.46-Windows.msi
+      - https://github.com/farion1231/cc-switch/releases/download/v4.0.46/CC-Switch-v4.0.46-Windows-Portable.zip
 script:
   name: appfork-check-update
   args:
