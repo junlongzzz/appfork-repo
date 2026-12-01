@@ -1,0 +1,18 @@
+name: AgentTeams
+author: AgentScope-AI
+homepage: https://github.com/agentscope-ai/AgentTeams
+description: An open-source Collaborative Multi-Agent OS for transparent, human-in-the-loop task coordination via Matrix rooms.
+logo: https://agentteams.cloud/logo.svg
+categories:
+  - tools
+platforms:
+  other:
+    version: 1.2.9
+    url:
+      Docs: https://github.com/agentscope-ai/AgentTeams/tree/main/docs
+script:
+  args:
+    autoupdate:
+      Docs: https://github.com/agentscope-ai/AgentTeams/tree/main/docs
+    url: github://agentscope-ai/AgentTeams
+  name: appfork-check-update
