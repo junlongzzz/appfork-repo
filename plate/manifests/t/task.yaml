@@ -7,12 +7,12 @@ categories:
   - development
 platforms:
   windows:
-    version: 3.54.0
+    version: 3.55.0
     url:
-      task_windows_amd64.zip: https://github.com/go-task/task/releases/download/v3.54.0/task_windows_amd64.zip
-      task_windows_386.zip: https://github.com/go-task/task/releases/download/v3.54.0/task_windows_386.zip
-      task_windows_arm64.zip: https://github.com/go-task/task/releases/download/v3.54.0/task_windows_arm64.zip
-      task_windows_arm.zip: https://github.com/go-task/task/releases/download/v3.54.0/task_windows_arm.zip
+      task_windows_amd64.zip: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_amd64.zip
+      task_windows_386.zip: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_386.zip
+      task_windows_arm64.zip: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm64.zip
+      task_windows_arm.zip: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm.zip
 script:
   args:
     url: github://go-task/task

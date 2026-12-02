@@ -6,8 +6,8 @@ categories:
   - image
 platforms:
   linux:
-    version: 2026.11.01
-    url: https://mirrors.tuna.tsinghua.edu.cn/archlinux/iso/latest/archlinux-2026.11.01-x86_64.iso
+    version: 2026.12.01
+    url: https://mirrors.tuna.tsinghua.edu.cn/archlinux/iso/latest/archlinux-2026.12.01-x86_64.iso
 script:
   args:
     regex: '>([\d.]+)</a>'

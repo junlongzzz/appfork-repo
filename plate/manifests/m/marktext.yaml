@@ -7,12 +7,12 @@ categories:
   - reading
 platforms:
   linux:
-    version: 0.23.0
+    version: 0.24.0
     url:
-      marktext-amd64.deb: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-amd64.deb
-      marktext-x86_64.AppImage: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-x86_64.AppImage
-      marktext-x86_64.rpm: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-x86_64.rpm
-      marktext-x64.tar.gz: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-x64.tar.gz
+      marktext-amd64.deb: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-amd64.deb
+      marktext-x86_64.AppImage: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-x86_64.AppImage
+      marktext-x86_64.rpm: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-x86_64.rpm
+      marktext-x64.tar.gz: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-x64.tar.gz
     script:
       args:
         autoupdate:
@@ -23,12 +23,12 @@ platforms:
         url: gh://marktext/marktext
       name: appfork-check-update
   mac:
-    version: 0.23.0
+    version: 0.24.0
     url:
-      marktext-x64.dmg: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-x64.dmg
-      marktext-arm64.dmg: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-arm64.dmg
-      marktext-x64-mac.zip: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-x64-mac.zip
-      marktext-arm64-mac.zip: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-arm64-mac.zip
+      marktext-x64.dmg: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-x64.dmg
+      marktext-arm64.dmg: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-arm64.dmg
+      marktext-x64-mac.zip: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-x64-mac.zip
+      marktext-arm64-mac.zip: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-arm64-mac.zip
     script:
       args:
         autoupdate:
@@ -39,11 +39,11 @@ platforms:
         url: gh://marktext/marktext
       name: appfork-check-update
   windows:
-    version: 0.23.0
+    version: 0.24.0
     url:
-      marktext-setup.exe: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-setup.exe
-      marktext-x64-win.zip: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-x64-win.zip
-      marktext-ia32-win.zip: https://github.com/marktext/marktext/releases/download/v0.23.0/marktext-ia32-win.zip
+      marktext-setup.exe: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-setup.exe
+      marktext-x64-win.zip: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-x64-win.zip
+      marktext-ia32-win.zip: https://github.com/marktext/marktext/releases/download/v0.24.0/marktext-ia32-win.zip
     script:
       args:
         autoupdate:
