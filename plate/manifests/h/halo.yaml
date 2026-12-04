@@ -7,7 +7,7 @@ categories:
   - reading
 platforms:
   other:
-    version: 2.27.3
+    version: 2.27.4
     url:
       via Docker: https://hub.docker.com/r/halohub/halo
       Halo Docs: https://docs.halo.run

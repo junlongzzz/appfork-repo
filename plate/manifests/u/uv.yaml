@@ -7,10 +7,10 @@ categories:
   - development
 platforms:
   windows:
-    version: 0.13.12
+    version: 0.13.13
     url:
-      - https://github.com/astral-sh/uv/releases/download/0.13.12/uv-x86_64-pc-windows-msvc.zip
-      - https://github.com/astral-sh/uv/releases/download/0.13.12/uv-aarch64-pc-windows-msvc.zip
+      - https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-pc-windows-msvc.zip
+      - https://github.com/astral-sh/uv/releases/download/0.13.13/uv-aarch64-pc-windows-msvc.zip
 script:
   args:
     autoupdate:

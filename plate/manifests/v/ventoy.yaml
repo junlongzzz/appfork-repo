@@ -7,16 +7,16 @@ categories:
   - tools
 platforms:
   linux:
-    version: 1.1.18
-    url: https://github.com/ventoy/Ventoy/releases/download/v1.1.18/ventoy-1.1.18-linux.tar.gz
+    version: 1.1.19
+    url: https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz
     script:
       args:
         autoupdate: https://github.com/ventoy/Ventoy/releases/download/v${version}/ventoy-${version}-linux.tar.gz
         url: gh://ventoy/Ventoy
       name: appfork-check-update
   windows:
-    version: 1.1.18
-    url: https://github.com/ventoy/Ventoy/releases/download/v1.1.18/ventoy-1.1.18-windows.zip
+    version: 1.1.19
+    url: https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip
     script:
       args:
         autoupdate: https://github.com/ventoy/Ventoy/releases/download/v${version}/ventoy-${version}-windows.zip
