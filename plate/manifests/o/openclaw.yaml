@@ -7,7 +7,7 @@ categories:
   - tools
 platforms:
   other:
-    version: 2026.12.1
+    version: 2026.12.2
     url:
       Documentation: https://docs.openclaw.ai
       ClawHub: https://clawhub.ai
