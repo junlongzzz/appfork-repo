@@ -6,7 +6,7 @@ categories:
   - music
 platforms:
   other:
-    version: 4.41.1
+    version: 4.42.0
     url:
       npm: https://www.npmjs.com/package/@neteasecloudmusicapienhanced/api
       Docker Image: https://hub.docker.com/r/moefurina/ncm-api
