@@ -12,7 +12,6 @@ platforms:
   linux:
     version: 5.2.4.0
     url:
-      www.todesk.com: https://www.todesk.com
       todesk-v5.2.4.0-amd64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-amd64.deb
       todesk-v5.2.4.0-x86_64.rpm: https://dl.todesk.com/linux/todesk-v5.2.4.0-x86_64.rpm
       todesk-v5.2.4.0-uos-amd64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-uos-amd64.deb

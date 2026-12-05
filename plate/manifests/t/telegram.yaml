@@ -7,7 +7,7 @@ categories:
   - chat
 platforms:
   android:
-    version: 13.4.3
+    version: 13.4.4
     url:
       Apk Installer: https://telegram.org/dl/android/apk
       Download from Google Play: https://telegram.org/dl/android
@@ -20,14 +20,14 @@ platforms:
           Download from Google Play: https://telegram.org/dl/android
       name: appfork-check-update
   windows:
-    version: 7.5.0
+    version: 7.5.1
     url:
-      'Windows on ARM: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-portable-win-arm-7.5.0.zip
-      'Windows 64 bit: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-portable-win-x64-7.5.0.zip
-      'Windows 32 bit: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-portable-win-x86-7.5.0.zip
-      'Windows on ARM: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-setup-win-arm-7.5.0.exe
-      'Windows 64 bit: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-setup-win-x64-7.5.0.exe
-      'Windows 32 bit: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.0/td-setup-win-x86-7.5.0.exe
+      'Windows on ARM: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.1/td-portable-win-arm-7.5.1.zip
+      'Windows 64 bit: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.1/td-portable-win-x64-7.5.1.zip
+      'Windows 32 bit: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.1/td-portable-win-x86-7.5.1.zip
+      'Windows on ARM: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.1/td-setup-win-arm-7.5.1.exe
+      'Windows 64 bit: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.1/td-setup-win-x64-7.5.1.exe
+      'Windows 32 bit: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.1/td-setup-win-x86-7.5.1.exe
     script:
       args:
         url: gh://telegramdesktop/tdesktop
