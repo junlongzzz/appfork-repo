@@ -7,18 +7,18 @@ categories:
   - network
 platforms:
   android:
-    version: 2.4.4
+    version: 2.4.5
     url:
-      v2rayNG_2.4.4-fdroid_arm64-v8a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.4/v2rayNG_2.4.4-fdroid_arm64-v8a.apk
-      v2rayNG_2.4.4-fdroid_armeabi-v7a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.4/v2rayNG_2.4.4-fdroid_armeabi-v7a.apk
-      v2rayNG_2.4.4-fdroid_universal.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.4/v2rayNG_2.4.4-fdroid_universal.apk
-      v2rayNG_2.4.4-fdroid_x86.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.4/v2rayNG_2.4.4-fdroid_x86.apk
-      v2rayNG_2.4.4-fdroid_x86_64.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.4/v2rayNG_2.4.4-fdroid_x86_64.apk
-      v2rayNG_2.4.4_arm64-v8a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.4/v2rayNG_2.4.4_arm64-v8a.apk
-      v2rayNG_2.4.4_armeabi-v7a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.4/v2rayNG_2.4.4_armeabi-v7a.apk
-      v2rayNG_2.4.4_universal.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.4/v2rayNG_2.4.4_universal.apk
-      v2rayNG_2.4.4_x86.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.4/v2rayNG_2.4.4_x86.apk
-      v2rayNG_2.4.4_x86_64.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.4/v2rayNG_2.4.4_x86_64.apk
+      v2rayNG_2.4.5-fdroid_arm64-v8a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.5/v2rayNG_2.4.5-fdroid_arm64-v8a.apk
+      v2rayNG_2.4.5-fdroid_armeabi-v7a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.5/v2rayNG_2.4.5-fdroid_armeabi-v7a.apk
+      v2rayNG_2.4.5-fdroid_universal.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.5/v2rayNG_2.4.5-fdroid_universal.apk
+      v2rayNG_2.4.5-fdroid_x86.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.5/v2rayNG_2.4.5-fdroid_x86.apk
+      v2rayNG_2.4.5-fdroid_x86_64.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.5/v2rayNG_2.4.5-fdroid_x86_64.apk
+      v2rayNG_2.4.5_arm64-v8a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.5/v2rayNG_2.4.5_arm64-v8a.apk
+      v2rayNG_2.4.5_armeabi-v7a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.5/v2rayNG_2.4.5_armeabi-v7a.apk
+      v2rayNG_2.4.5_universal.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.5/v2rayNG_2.4.5_universal.apk
+      v2rayNG_2.4.5_x86.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.5/v2rayNG_2.4.5_x86.apk
+      v2rayNG_2.4.5_x86_64.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.5/v2rayNG_2.4.5_x86_64.apk
 script:
   args:
     url: gh://2dust/v2rayNG
