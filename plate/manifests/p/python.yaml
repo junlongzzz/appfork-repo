@@ -7,11 +7,11 @@ categories:
   - development
 platforms:
   windows:
-    version: 3.15.2
+    version: 3.15.3
     url:
-      Installer (32-bit): https://www.python.org/ftp/python/3.15.2/python-3.15.2.exe
-      Installer (64-bit): https://www.python.org/ftp/python/3.15.2/python-3.15.2-amd64.exe
-      Installer (ARM64): https://www.python.org/ftp/python/3.15.2/python-3.15.2-arm64.exe
+      Installer (32-bit): https://www.python.org/ftp/python/3.15.3/python-3.15.3.exe
+      Installer (64-bit): https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe
+      Installer (ARM64): https://www.python.org/ftp/python/3.15.3/python-3.15.3-arm64.exe
 script:
   args:
     regex: Latest Python \d+ Release - Python ([\d.]+)

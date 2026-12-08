@@ -10,15 +10,15 @@ platforms:
     version: 13.38.5
     url: https://downpack.baidu.com/Baidunetdisk_AndroidPhone_1026962m.apk
   linux:
-    version: 8.10.5
+    version: 8.11.2
     url:
-      .rpm: https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/8.10.5/baidunetdisk-8.10.5.x86_64.rpm
-      .deb: https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/8.10.5/baidunetdisk_8.10.5_amd64.deb
+      .rpm: https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/8.11.2/baidunetdisk-8.11.2.x86_64.rpm
+      .deb: https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/8.11.2/baidunetdisk_8.11.2_amd64.deb
   mac:
-    version: 8.10.5
+    version: 8.11.2
     url:
-      x64: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.10.5/BaiduNetdisk_mac_8.10.5_x64.dmg
-      arm64: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.10.5/BaiduNetdisk_mac_8.10.5_arm64.dmg
+      x64: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.2/BaiduNetdisk_mac_8.11.2_x64.dmg
+      arm64: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.2/BaiduNetdisk_mac_8.11.2_arm64.dmg
   windows:
-    version: 8.10.5.101
-    url: https://issuepcdn.baidupcs.com/issue/netdisk/yunguanjia/BaiduNetdisk_8.10.5.101.exe
+    version: 8.11.2.101
+    url: https://issuepcdn.baidupcs.com/issue/netdisk/yunguanjia/BaiduNetdisk_8.11.2.101.exe
