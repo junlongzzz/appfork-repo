@@ -9,10 +9,10 @@ categories:
   - tools
 platforms:
   windows:
-    version: 2.1.9
+    version: 2.1.12
     url:
-      - https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-2.1.9.Setup.exe
-      - https://github.com/balena-io/etcher/releases/download/v2.1.9/balenaEtcher-win32-x64-2.1.9.zip
+      - https://github.com/balena-io/etcher/releases/download/v2.1.12/balenaEtcher-2.1.12.Setup.exe
+      - https://github.com/balena-io/etcher/releases/download/v2.1.12/balenaEtcher-win32-x64-2.1.12.zip
 script:
   args:
     url: github://balena-io/etcher
