@@ -22,9 +22,12 @@ platforms:
   windows:
     version: 7.5.2
     url:
-      'Windows 32 bit: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.2/td-setup-win-x86-7.5.2.exe
+      'Windows on ARM: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.2/td-portable-win-arm-7.5.2.zip
+      'Windows 64 bit: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.2/td-portable-win-x64-7.5.2.zip
       'Windows 32 bit: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.2/td-portable-win-x86-7.5.2.zip
+      'Windows on ARM: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.2/td-setup-win-arm-7.5.2.exe
       'Windows 64 bit: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.2/td-setup-win-x64-7.5.2.exe
+      'Windows 32 bit: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.5.2/td-setup-win-x86-7.5.2.exe
     script:
       args:
         url: gh://telegramdesktop/tdesktop
