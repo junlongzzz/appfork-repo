@@ -7,7 +7,7 @@ categories:
   - development
 platforms:
   windows:
-    version: 1.31.10/1.30.8
+    version: 1.31.11/1.30.9
     url:
-      nginx-1.31.10.zip (mainline): https://nginx.org/download/nginx-1.31.10.zip
-      nginx-1.30.8.zip (stable): https://nginx.org/download/nginx-1.30.8.zip
+      nginx-1.31.11.zip (mainline): https://nginx.org/download/nginx-1.31.11.zip
+      nginx-1.30.9.zip (stable): https://nginx.org/download/nginx-1.30.9.zip

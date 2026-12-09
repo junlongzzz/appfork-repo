@@ -7,11 +7,11 @@ categories:
   - development
 platforms:
   windows:
-    version: 10.1.62
+    version: 10.1.63
     url:
-      apache-tomcat-10.1.62.exe: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.62/bin/apache-tomcat-10.1.62.exe
-      apache-tomcat-10.1.62-windows-x64.zip: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.62/bin/apache-tomcat-10.1.62-windows-x64.zip
-      apache-tomcat-10.1.62-windows-x86.zip: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.62/bin/apache-tomcat-10.1.62-windows-x86.zip
+      apache-tomcat-10.1.63.exe: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63.exe
+      apache-tomcat-10.1.63-windows-x64.zip: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63-windows-x64.zip
+      apache-tomcat-10.1.63-windows-x86.zip: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63-windows-x86.zip
 script:
   args:
     url: https://archive.apache.org/dist/tomcat/tomcat-10/?C=M;O=D

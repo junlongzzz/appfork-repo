@@ -7,10 +7,10 @@ categories:
   - development
 platforms:
   windows:
-    version: 2.4.6
+    version: 2.5.1
     url:
-      - https://github.com/anomalyco/opencode/releases/download/v2.4.6/opencode-windows-x64.zip
-      - https://github.com/anomalyco/opencode/releases/download/v2.4.6/opencode-desktop-windows-x64.exe
+      - https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-windows-x64.zip
+      - https://github.com/anomalyco/opencode/releases/download/v2.5.1/opencode-desktop-windows-x64.exe
 script:
   name: appfork-check-update
   args:

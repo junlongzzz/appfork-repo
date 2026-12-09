@@ -6,7 +6,7 @@ categories:
   - development
 platforms:
   windows:
-    version: 26.9.4-1
+    version: 26.10.0-0
     url:
       - https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe
       - https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86.exe
