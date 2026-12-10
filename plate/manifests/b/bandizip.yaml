@@ -9,7 +9,7 @@ categories:
   - tools
 platforms:
   windows:
-    version: '7.47'
+    version: '8.0'
     url: https://www.bandisoft.com/bandizip/dl.php?web
 script:
   args:

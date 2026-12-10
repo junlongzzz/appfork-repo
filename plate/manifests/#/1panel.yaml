@@ -7,7 +7,7 @@ categories:
   - tools
 platforms:
   linux:
-    version: 2.5.1
+    version: 2.6.0
     url:
       在线文档: https://1panel.cn/docs/
 script:

@@ -7,12 +7,12 @@ categories:
   - tools
 platforms:
   windows:
-    version: 2.2.7
+    version: 2.2.8
     url:
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.7/Cherry-Studio-2.2.7-x64-setup.exe
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.7/Cherry-Studio-2.2.7-x64-portable.exe
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.7/Cherry-Studio-2.2.7-arm64-setup.exe
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.7/Cherry-Studio-2.2.7-arm64-portable.exe
+      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-x64-setup.exe
+      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-x64-portable.exe
+      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-arm64-setup.exe
+      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-arm64-portable.exe
 script:
   name: appfork-check-update
   args:

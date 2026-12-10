@@ -7,7 +7,7 @@ categories:
   - tools
 platforms:
   windows:
-    version: 1.6.0.200
+    version: 1.6.1.201
     url:
       geek.zip: https://geekuninstaller.com/geek.zip
       geek.7z: https://geekuninstaller.com/geek.7z
