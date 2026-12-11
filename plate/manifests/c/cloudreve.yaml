@@ -7,10 +7,10 @@ categories:
   - network
 platforms:
   linux:
-    version: 4.19.1
+    version: 4.20.0
     url:
-      cloudreve_4.19.1_linux_amd64.tar.gz: https://github.com/cloudreve/Cloudreve/releases/download/4.19.1/cloudreve_4.19.1_linux_amd64.tar.gz
-      cloudreve_4.19.1_linux_arm64.tar.gz: https://github.com/cloudreve/Cloudreve/releases/download/4.19.1/cloudreve_4.19.1_linux_arm64.tar.gz
+      cloudreve_4.20.0_linux_amd64.tar.gz: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_linux_amd64.tar.gz
+      cloudreve_4.20.0_linux_arm64.tar.gz: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_linux_arm64.tar.gz
     script:
       args:
         autoupdate:
@@ -19,10 +19,10 @@ platforms:
         url: gh://cloudreve/Cloudreve
       name: appfork-check-update
   windows:
-    version: 4.19.1
+    version: 4.20.0
     url:
-      cloudreve_4.19.1_windows_amd64.zip: https://github.com/cloudreve/Cloudreve/releases/download/4.19.1/cloudreve_4.19.1_windows_amd64.zip
-      cloudreve_4.19.1_windows_arm64.zip: https://github.com/cloudreve/Cloudreve/releases/download/4.19.1/cloudreve_4.19.1_windows_arm64.zip
+      cloudreve_4.20.0_windows_amd64.zip: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_windows_amd64.zip
+      cloudreve_4.20.0_windows_arm64.zip: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_windows_arm64.zip
     script:
       args:
         autoupdate:

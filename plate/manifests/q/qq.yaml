@@ -7,13 +7,13 @@ categories:
   - chat
 platforms:
   linux:
-    version: 3.2.35
+    version: 3.2.36
     url:
-      deb: https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_3.2.35_261103_amd64_01.deb
-      appimage: https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_3.2.35_261103_x86_64_01.AppImage
-      rpm: https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/816b3c79/QQ_3.2.35_261103_x86_64_01.rpm
+      deb: https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/94678ac2/QQ_3.2.36_261202_amd64_01.deb
+      appimage: https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/94678ac2/QQ_3.2.36_261202_x86_64_01.AppImage
+      rpm: https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/94678ac2/QQ_3.2.36_261202_x86_64_01.rpm
   windows:
-    version: 9.9.37
+    version: 9.9.38
     url:
-      x64: https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/a2ca1b61/QQ_9.9.37_261103_x64_01.exe
-      arm64: https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.37/release/a2ca1b61/QQ_9.9.37_261103_arm64_01.exe
+      x64: https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/8742bdc3/QQ_9.9.38_261202_x64_01.exe
+      arm64: https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.38/release/8742bdc3/QQ_9.9.38_261202_arm64_01.exe

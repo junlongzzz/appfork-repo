@@ -6,18 +6,18 @@ categories:
   - development
 platforms:
   linux:
-    version: 1.7.4
-    url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.4/Another-Redis-Desktop-Manager-linux-1.7.4-x86_64.AppImage
+    version: 1.7.6
+    url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage
     script:
       args:
         autoupdate: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-linux-${version}-x86_64.AppImage
         url: gh://qishibo/AnotherRedisDesktopManager
       name: appfork-check-update
   mac:
-    version: 1.7.4
+    version: 1.7.6
     url:
-      Intel Chip: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.4/Another-Redis-Desktop-Manager-mac-1.7.4-x64.dmg
-      M1 Chip: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.4/Another-Redis-Desktop-Manager-mac-1.7.4-arm64.dmg
+      Intel Chip: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-x64.dmg
+      M1 Chip: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-arm64.dmg
     script:
       args:
         autoupdate:
@@ -26,8 +26,8 @@ platforms:
         url: gh://qishibo/AnotherRedisDesktopManager
       name: appfork-check-update
   windows:
-    version: 1.7.4
-    url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.4/Another-Redis-Desktop-Manager-win-1.7.4.exe
+    version: 1.7.6
+    url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-win-1.7.6.exe
     script:
       args:
         autoupdate: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-win-${version}.exe
