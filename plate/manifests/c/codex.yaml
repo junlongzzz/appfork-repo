@@ -7,10 +7,10 @@ categories:
   - development
 platforms:
   windows:
-    version: 0.177.1
+    version: 0.177.3
     url:
-      - https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-x86_64-pc-windows-msvc.exe
-      - https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-aarch64-pc-windows-msvc.exe
+      - https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-x86_64-pc-windows-msvc.exe
+      - https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-aarch64-pc-windows-msvc.exe
 script:
   name: appfork-check-update
   args:

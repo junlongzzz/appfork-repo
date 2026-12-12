@@ -7,11 +7,11 @@ categories:
   - network
 platforms:
   windows:
-    version: alpha-4b229ff
+    version: alpha-af0c8cd
     url:
-      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-4b229ff.zip
-      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-alpha-4b229ff.zip
-      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-4b229ff.zip
+      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-af0c8cd.zip
+      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-alpha-af0c8cd.zip
+      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-af0c8cd.zip
 script:
   args:
     regex: (?<version>(?i)alpha-[a-f0-9]+)

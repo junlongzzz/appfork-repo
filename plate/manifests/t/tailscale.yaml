@@ -7,9 +7,9 @@ categories:
   - network
 platforms:
   android:
-    version: 1.106.4
+    version: 1.106.5
     url:
-      - https://pkgs.tailscale.com/stable/tailscale-android-universal-1.106.4.apk
+      - https://pkgs.tailscale.com/stable/tailscale-android-universal-1.106.5.apk
     script:
       args:
         url: https://pkgs.tailscale.com/stable/
@@ -18,10 +18,10 @@ platforms:
           - https://pkgs.tailscale.com/stable/tailscale-android-universal-${version}.apk
       name: appfork-check-update
   mac:
-    version: 1.106.4
+    version: 1.106.5
     url:
-      - https://pkgs.tailscale.com/stable/Tailscale-1.106.4-macos.pkg
-      - https://pkgs.tailscale.com/stable/Tailscale-1.106.4-macos.zip
+      - https://pkgs.tailscale.com/stable/Tailscale-1.106.5-macos.pkg
+      - https://pkgs.tailscale.com/stable/Tailscale-1.106.5-macos.zip
     script:
       args:
         url: https://pkgs.tailscale.com/stable/
@@ -31,10 +31,10 @@ platforms:
           - https://pkgs.tailscale.com/stable/Tailscale-${version}-macos.zip
       name: appfork-check-update
   windows:
-    version: 1.106.4
+    version: 1.106.5
     url:
-      - https://pkgs.tailscale.com/stable/tailscale-setup-1.106.4-amd64.msi
-      - https://pkgs.tailscale.com/stable/tailscale-setup-1.106.4-arm64.msi
+      - https://pkgs.tailscale.com/stable/tailscale-setup-1.106.5-amd64.msi
+      - https://pkgs.tailscale.com/stable/tailscale-setup-1.106.5-arm64.msi
     script:
       args:
         url: https://pkgs.tailscale.com/stable/

@@ -7,9 +7,9 @@ categories:
   - network
 platforms:
   other:
-    version: 1.279.1
+    version: 1.280.1
     url:
-      compressed-dist.tgz: https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/compressed-dist.tgz
+      compressed-dist.tgz: https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/compressed-dist.tgz
       Official: https://d.metacubex.one
       GH Pages: https://metacubex.github.io/metacubexd
       Cloudflare Pages: https://metacubexd.pages.dev
