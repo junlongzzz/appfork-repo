@@ -1,0 +1,48 @@
+name: mise
+author: jdx
+homepage: https://mise.jdx.dev
+description: mise 是一个开发工具版本管理器兼任务运行器，可统一管理多种语言运行时与开发工具，是 asdf、direnv 与 make 的替代品。
+logo: https://mise.jdx.dev/logo.svg
+categories:
+  - development
+platforms:
+  windows:
+    version: 2026.12.8
+    url:
+      - https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-windows-x64.exe
+      - https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-windows-arm64.exe
+    script:
+      name: appfork-check-update
+      args:
+        url: github://jdx/mise
+        autoupdate:
+          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-windows-x64.exe
+          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-windows-arm64.exe
+  mac:
+    version: 2026.12.8
+    url:
+      - https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-macos-arm64
+      - https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-macos-x64
+    script:
+      name: appfork-check-update
+      args:
+        url: github://jdx/mise
+        autoupdate:
+          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-macos-arm64
+          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-macos-x64
+  linux:
+    version: 2026.12.8
+    url:
+      - https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-linux-x64
+      - https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-linux-x64-musl
+      - https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-linux-arm64
+      - https://github.com/jdx/mise/releases/download/v2026.12.8/mise-v2026.12.8-linux-arm64-musl
+    script:
+      name: appfork-check-update
+      args:
+        url: github://jdx/mise
+        autoupdate:
+          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-x64
+          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-x64-musl
+          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-arm64
+          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-arm64-musl
