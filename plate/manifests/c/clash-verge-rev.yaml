@@ -7,10 +7,10 @@ categories:
   - network
 platforms:
   windows:
-    version: 2.5.10
+    version: 2.6.0
     url:
-      - https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_x64-setup.exe
-      - https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/Clash.Verge_2.5.10_arm64-setup.exe
+      - https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe
+      - https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_arm64-setup.exe
 script:
   args:
     autoupdate:
