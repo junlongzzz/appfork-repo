@@ -7,21 +7,21 @@ categories:
   - development
 platforms:
   linux:
-    version: 2026.3.2(263.8311.220)
+    version: 2026.3.3(263.9005.96)
     url:
-      - https://download.jetbrains.com/rustrover/RustRover-2026.3.2-aarch64.tar.gz
-      - https://download.jetbrains.com/rustrover/RustRover-2026.3.2.tar.gz
+      - https://download.jetbrains.com/rustrover/RustRover-2026.3.3-aarch64.tar.gz
+      - https://download.jetbrains.com/rustrover/RustRover-2026.3.3.tar.gz
   mac:
-    version: 2026.3.2(263.8311.220)
+    version: 2026.3.3(263.9005.96)
     url:
-      - https://download.jetbrains.com/rustrover/RustRover-2026.3.2-aarch64.dmg
-      - https://download.jetbrains.com/rustrover/RustRover-2026.3.2.dmg
+      - https://download.jetbrains.com/rustrover/RustRover-2026.3.3-aarch64.dmg
+      - https://download.jetbrains.com/rustrover/RustRover-2026.3.3.dmg
   windows:
-    version: 2026.3.2(263.8311.220)
+    version: 2026.3.3(263.9005.96)
     url:
-      - https://download.jetbrains.com/rustrover/RustRover-2026.3.2.exe
-      - https://download.jetbrains.com/rustrover/RustRover-2026.3.2.win.zip
-      - https://download.jetbrains.com/rustrover/RustRover-2026.3.2-aarch64.exe
+      - https://download.jetbrains.com/rustrover/RustRover-2026.3.3.exe
+      - https://download.jetbrains.com/rustrover/RustRover-2026.3.3.win.zip
+      - https://download.jetbrains.com/rustrover/RustRover-2026.3.3-aarch64.exe
 script:
   args:
     codes: RR
