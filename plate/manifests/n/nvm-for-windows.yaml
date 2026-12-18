@@ -6,11 +6,11 @@ categories:
   - development
 platforms:
   windows:
-    version: 2.0.1
+    version: 2.1.0
     url:
-      nvm-noinstall.zip: https://github.com/coreybutler/nvm-windows/releases/download/2.0.1/nvm-noinstall.zip
-      nvm-setup.exe: https://github.com/coreybutler/nvm-windows/releases/download/2.0.1/nvm-setup.exe
-      nvm-setup.zip: https://github.com/coreybutler/nvm-windows/releases/download/2.0.1/nvm-setup.zip
+      nvm-noinstall.zip: https://github.com/coreybutler/nvm-windows/releases/download/2.1.0/nvm-noinstall.zip
+      nvm-setup.exe: https://github.com/coreybutler/nvm-windows/releases/download/2.1.0/nvm-setup.exe
+      nvm-setup.zip: https://github.com/coreybutler/nvm-windows/releases/download/2.1.0/nvm-setup.zip
 script:
   args:
     url: gh://coreybutler/nvm-windows
