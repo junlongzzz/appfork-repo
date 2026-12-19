@@ -7,10 +7,10 @@ categories:
   - development
 platforms:
   windows:
-    version: 2026.12.13
+    version: 2026.12.14
     url:
-      - https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-windows-x64.exe
-      - https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-windows-arm64.exe
+      - https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-windows-x64.exe
+      - https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-windows-arm64.exe
     script:
       name: appfork-check-update
       args:
@@ -19,10 +19,10 @@ platforms:
           - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-windows-x64.exe
           - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-windows-arm64.exe
   mac:
-    version: 2026.12.13
+    version: 2026.12.14
     url:
-      - https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-macos-arm64
-      - https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-macos-x64
+      - https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-macos-arm64
+      - https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-macos-x64
     script:
       name: appfork-check-update
       args:
@@ -31,12 +31,12 @@ platforms:
           - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-macos-arm64
           - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-macos-x64
   linux:
-    version: 2026.12.13
+    version: 2026.12.14
     url:
-      - https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-linux-x64
-      - https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-linux-x64-musl
-      - https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-linux-arm64
-      - https://github.com/jdx/mise/releases/download/v2026.12.13/mise-v2026.12.13-linux-arm64-musl
+      - https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-linux-x64
+      - https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-linux-x64-musl
+      - https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-linux-arm64
+      - https://github.com/jdx/mise/releases/download/v2026.12.14/mise-v2026.12.14-linux-arm64-musl
     script:
       name: appfork-check-update
       args:
