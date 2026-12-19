@@ -6,10 +6,10 @@ categories:
   - tools
 platforms:
   windows:
-    version: 5.2.3
+    version: 5.2.4
     url:
-      - https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3-win-x86_64.appx
-      - https://www.charlesproxy.com/assets/release/5.2.3/charles-proxy-5.2.3-win-arm64.appx
+      - https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4-win-x86_64.appx
+      - https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4-win-arm64.appx
 script:
   args:
     url: https://www.charlesproxy.com/download/
