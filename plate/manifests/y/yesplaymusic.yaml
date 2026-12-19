@@ -7,10 +7,10 @@ categories:
   - music
 platforms:
   windows:
-    version: 3.1.1
+    version: 3.2.0
     url:
-      - https://github.com/qier222/YesPlayMusic/releases/download/v3.1.1/YesPlayMusic.3.1.1.exe
-      - https://github.com/qier222/YesPlayMusic/releases/download/v3.1.1/YesPlayMusic.Setup.3.1.1.exe
+      - https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic.3.2.0.exe
+      - https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic.Setup.3.2.0.exe
 script:
   args:
     autoupdate:
