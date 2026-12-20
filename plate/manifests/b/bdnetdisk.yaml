@@ -15,10 +15,10 @@ platforms:
       .rpm: https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/8.11.2/baidunetdisk-8.11.2.x86_64.rpm
       .deb: https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/8.11.2/baidunetdisk_8.11.2_amd64.deb
   mac:
-    version: 8.11.2
+    version: 8.11.7
     url:
-      x64: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.2/BaiduNetdisk_mac_8.11.2_x64.dmg
-      arm64: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.2/BaiduNetdisk_mac_8.11.2_arm64.dmg
+      x64: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.7/BaiduNetdisk_mac_8.11.7_x64.dmg
+      arm64: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.7/BaiduNetdisk_mac_8.11.7_arm64.dmg
   windows:
-    version: 8.11.2.101
-    url: https://issuepcdn.baidupcs.com/issue/netdisk/yunguanjia/BaiduNetdisk_8.11.2.101.exe
+    version: 8.11.7.101
+    url: https://issuepcdn.baidupcs.com/issue/netdisk/yunguanjia/BaiduNetdisk_8.11.7.101.exe
