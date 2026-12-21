@@ -18,7 +18,7 @@ platforms:
         jsonpath: $.number
       name: appfork-check-update
   windows:
-    version: 0.114.1
+    version: 0.114.2
     url:
       官网下载: https://www.kookapp.cn
     script:
