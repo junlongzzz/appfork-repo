@@ -6,10 +6,10 @@ categories:
   - network
 platforms:
   windows:
-    version: 26.11.9
+    version: 26.12.22
     url:
-      - https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-windows-32.zip
-      - https://github.com/XTLS/Xray-core/releases/download/v26.11.9/Xray-windows-64.zip
+      - https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-32.zip
+      - https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-64.zip
 script:
   args:
     autoupdate:
