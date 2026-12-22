@@ -6,12 +6,12 @@ categories:
   - tools
 platforms:
   windows:
-    version: 0.102.3290
+    version: 0.103.3551
     url:
-      PowerToysSetup-0.102.3290-x64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290-x64.exe
-      PowerToysSetup-0.102.3290-arm64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysSetup-0.102.3290-arm64.exe
-      PowerToysUserSetup-0.102.3290-x64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290-x64.exe
-      PowerToysUserSetup-0.102.3290-arm64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.102.3290/PowerToysUserSetup-0.102.3290-arm64.exe
+      PowerToysSetup-0.103.3551-x64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysSetup-0.103.3551-x64.exe
+      PowerToysSetup-0.103.3551-arm64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysSetup-0.103.3551-arm64.exe
+      PowerToysUserSetup-0.103.3551-x64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysUserSetup-0.103.3551-x64.exe
+      PowerToysUserSetup-0.103.3551-arm64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.103.3551/PowerToysUserSetup-0.103.3551-arm64.exe
       Get it on Microsoft Store: https://aka.ms/getPowertoys
 script:
   args:

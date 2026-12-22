@@ -7,9 +7,9 @@ categories:
   - development
 platforms:
   linux:
-    version: 3.50.3
+    version: 3.50.4
     url:
-      - https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.3-stable.tar.xz
+      - https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz
   mac:
     version: 3.50.4
     url:
