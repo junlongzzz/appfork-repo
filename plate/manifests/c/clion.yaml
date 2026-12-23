@@ -7,21 +7,21 @@ categories:
   - development
 platforms:
   linux:
-    version: 2026.3.2(263.9005.81)
+    version: 2026.3.2.1(263.9005.122)
     url:
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2-aarch64.tar.gz
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.tar.gz
+      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.tar.gz
+      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1.tar.gz
   mac:
-    version: 2026.3.2(263.9005.81)
+    version: 2026.3.2.1(263.9005.122)
     url:
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.dmg
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2-aarch64.dmg
+      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1.dmg
+      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.dmg
   windows:
-    version: 2026.3.2(263.9005.81)
+    version: 2026.3.2.1(263.9005.122)
     url:
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.exe
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.win.zip
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2-aarch64.exe
+      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1.exe
+      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1.win.zip
+      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.exe
 script:
   args:
     codes: CL
