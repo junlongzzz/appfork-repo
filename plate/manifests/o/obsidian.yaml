@@ -9,9 +9,9 @@ categories:
   - reading
 platforms:
   windows:
-    version: 1.15.1
+    version: 1.16.2
     url:
-      Obsidian-1.15.1.exe: https://github.com/obsidianmd/obsidian-releases/releases/download/v1.15.1/Obsidian-1.15.1.exe
+      Obsidian-1.16.2.exe: https://github.com/obsidianmd/obsidian-releases/releases/download/v1.16.2/Obsidian-1.16.2.exe
 script:
   args:
     url: gh://obsidianmd/obsidian-releases
