@@ -7,7 +7,7 @@ categories:
   - tools
 platforms:
   other:
-    version: 1.3.0
+    version: 1.3.1
     url:
       Docs: https://github.com/agentscope-ai/AgentTeams/tree/main/docs
 script:
