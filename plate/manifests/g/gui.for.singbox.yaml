@@ -7,11 +7,11 @@ categories:
   - network
 platforms:
   windows:
-    version: 1.29.0
+    version: 1.30.0
     url:
-      GUI.for.SingBox-windows-amd64.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.29.0/GUI.for.SingBox-windows-amd64.exe
-      GUI.for.SingBox-windows-arm64.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.29.0/GUI.for.SingBox-windows-arm64.exe
-      GUI.for.SingBox-windows-386.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.29.0/GUI.for.SingBox-windows-386.exe
+      GUI.for.SingBox-windows-amd64.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.30.0/GUI.for.SingBox-windows-amd64.exe
+      GUI.for.SingBox-windows-arm64.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.30.0/GUI.for.SingBox-windows-arm64.exe
+      GUI.for.SingBox-windows-386.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.30.0/GUI.for.SingBox-windows-386.exe
 script:
   args:
     autoupdate:

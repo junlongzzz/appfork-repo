@@ -7,9 +7,9 @@ categories:
   - network
 platforms:
   linux:
-    version: 1.29.0
+    version: 1.30.0
     url:
-      GUI.for.Clash-linux-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.29.0/GUI.for.Clash-linux-amd64.zip
+      GUI.for.Clash-linux-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.30.0/GUI.for.Clash-linux-amd64.zip
     script:
       args:
         autoupdate:
@@ -17,10 +17,10 @@ platforms:
         url: gh://GUI-for-Cores/GUI.for.Clash
       name: appfork-check-update
   mac:
-    version: 1.29.0
+    version: 1.30.0
     url:
-      GUI.for.Clash-darwin-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.29.0/GUI.for.Clash-darwin-amd64.zip
-      GUI.for.Clash-darwin-arm64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.29.0/GUI.for.Clash-darwin-arm64.zip
+      GUI.for.Clash-darwin-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.30.0/GUI.for.Clash-darwin-amd64.zip
+      GUI.for.Clash-darwin-arm64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.30.0/GUI.for.Clash-darwin-arm64.zip
     script:
       args:
         autoupdate:
@@ -29,11 +29,11 @@ platforms:
         url: gh://GUI-for-Cores/GUI.for.Clash
       name: appfork-check-update
   windows:
-    version: 1.29.0
+    version: 1.30.0
     url:
-      GUI.for.Clash-windows-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.29.0/GUI.for.Clash-windows-amd64.zip
-      GUI.for.Clash-windows-arm64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.29.0/GUI.for.Clash-windows-arm64.zip
-      GUI.for.Clash-windows-386.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.29.0/GUI.for.Clash-windows-386.zip
+      GUI.for.Clash-windows-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.30.0/GUI.for.Clash-windows-amd64.zip
+      GUI.for.Clash-windows-arm64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.30.0/GUI.for.Clash-windows-arm64.zip
+      GUI.for.Clash-windows-386.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.30.0/GUI.for.Clash-windows-386.zip
     script:
       args:
         autoupdate:
