@@ -7,7 +7,7 @@ categories:
   - development
 platforms:
   other:
-    version: 0.8.9
+    version: 0.8.10
     url:
       via GitHub Release: https://github.com/nacos-group/r-nacos/releases/latest
       via Docker: https://hub.docker.com/r/qingpan/rnacos
