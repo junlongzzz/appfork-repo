@@ -6,10 +6,10 @@ categories:
   - network
 platforms:
   windows:
-    version: 0.72.1
+    version: 0.73.0
     url:
-      frp_0.72.1_windows_amd64.zip: https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_windows_amd64.zip
-      frp_0.72.1_windows_arm64.zip: https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_windows_arm64.zip
+      frp_0.73.0_windows_amd64.zip: https://github.com/fatedier/frp/releases/download/v0.73.0/frp_0.73.0_windows_amd64.zip
+      frp_0.73.0_windows_arm64.zip: https://github.com/fatedier/frp/releases/download/v0.73.0/frp_0.73.0_windows_arm64.zip
 script:
   args:
     url: gh://fatedier/frp
