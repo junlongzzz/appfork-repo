@@ -7,11 +7,11 @@ categories:
   - image
 platforms:
   linux:
-    version: 25.3.0
+    version: 27.0.0
     url:
-      - https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/25.3.0/amd64/deepin-desktop-community-25.3.0-amd64.iso
-      - https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/25.3.0/arm64/deepin-desktop-community-25.3.0-arm64.iso
-      - https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/25.3.0/loongarch64/deepin-desktop-community-25.3.0-loong64.iso
+      - https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/27.0.0/amd64/deepin-desktop-community-27.0.0-amd64.iso
+      - https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/27.0.0/arm64/deepin-desktop-community-27.0.0-arm64.iso
+      - https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/27.0.0/loongarch64/deepin-desktop-community-27.0.0-loong64.iso
 script:
   args:
     regex: /releases/([\d.]+)/
