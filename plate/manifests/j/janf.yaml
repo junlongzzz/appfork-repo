@@ -9,7 +9,7 @@ platforms:
   other:
     version: 2025.3.0
     artifacts:
-      - name: 下载
+      - name: ja-netfilter-2025.3.0.zip
         url: https://gitee.com/ja-netfilter/ja-netfilter/releases/download/2025.3.0/ja-netfilter-2025.3.0.zip
         type: zip
 checkver:

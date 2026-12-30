@@ -14,13 +14,19 @@ platforms:
         url: https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-windows-amd64.zip
         arch: x64
         type: zip
+        sha256: 2c4765dc122402f08da79369afa8ec662280bf0daa7f4a71778059ed0b77b29b
+        size: 45655135
       - name: alist-windows-arm64.zip
         url: https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-windows-arm64.zip
         arch: arm64
         type: zip
+        sha256: 52e33c7e57b9243160a8d6e8266ac7d0f2ded6357c94572b45f826939589a2e6
+        size: 42665104
       - name: alist-windows-386.zip
         url: https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-windows-386.zip
         type: zip
+        sha256: 077a8d11e02bdf64dda6defa6ee837efcfce9c6a7fced4c9470be84da44bcc9d
+        size: 42838043
 checkver:
   type: github-release
   repo: AlistGo/alist

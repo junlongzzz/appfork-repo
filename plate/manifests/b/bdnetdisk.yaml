@@ -10,7 +10,7 @@ platforms:
   windows:
     version: 8.11.7.101
     artifacts:
-      - name: 下载
+      - name: BaiduNetdisk_8.11.7.101.exe
         url: https://issuepcdn.baidupcs.com/issue/netdisk/yunguanjia/BaiduNetdisk_8.11.7.101.exe
         type: exe
   linux:
@@ -36,9 +36,9 @@ platforms:
         arch: arm64
         type: dmg
   android:
-    version: 13.40.4
+    version: 13.40.7
     artifacts:
-      - name: 下载
+      - name: Baidunetdisk_AndroidPhone_1026962m.apk
         url: https://downpack.baidu.com/Baidunetdisk_AndroidPhone_1026962m.apk
         type: apk
 checkver:

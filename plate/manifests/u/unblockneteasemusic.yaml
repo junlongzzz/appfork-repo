@@ -13,10 +13,14 @@ platforms:
         url: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-win-x64.exe
         arch: x64
         type: exe
+        sha256: 04d6ed3a3ec1062e3106f94d2a6a03f87ae5f623437180c3dbb6a005b4c8375f
+        size: 100732928
       - name: arm64
         url: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-win-arm64.exe
         arch: arm64
         type: exe
+        sha256: 74d15fd7dd622f2daceadfb3476645f81ac5d39b82c2fefd0d4aa5ea30e4fbd5
+        size: 89039872
   linux:
     version: 0.30.0
     artifacts:
@@ -24,10 +28,14 @@ platforms:
         url: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-linux-x64
         arch: x64
         type: other
+        sha256: 7db24140a3c2a8b1e1e19aa31bc1152f42a2f9757489665b961febcf607596e3
+        size: 150932672
       - name: arm64
         url: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-linux-arm64
         arch: arm64
         type: other
+        sha256: dccb5be0624695f68136ddccd7392592492eb7ee1e7c1b190b4f9aaeae5c21d6
+        size: 150867072
 checkver:
   type: github-release
   repo: UnblockNeteaseMusic/server

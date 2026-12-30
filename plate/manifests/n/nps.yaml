@@ -13,10 +13,12 @@ platforms:
         url: https://github.com/ehang-io/nps/releases/download/v0.26.10/windows_amd64_server.tar.gz
         arch: x64
         type: tar.gz
+        size: 5734721
       - name: windows_amd64_client.tar.gz
         url: https://github.com/ehang-io/nps/releases/download/v0.26.10/windows_amd64_client.tar.gz
         arch: x64
         type: tar.gz
+        size: 4675422
 checkver:
   type: github-release
   repo: ehang-io/nps

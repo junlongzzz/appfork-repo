@@ -9,9 +9,10 @@ platforms:
   android:
     version: '5.1'
     artifacts:
-      - name: 下载
+      - name: box4_v5.1.zip
         url: https://github.com/CHIZI-0618/box4magisk/releases/download/v5.1/box4_v5.1.zip
         type: zip
+        size: 39555
 checkver:
   type: github-release
   repo: CHIZI-0618/box4magisk

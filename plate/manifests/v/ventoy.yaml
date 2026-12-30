@@ -10,15 +10,19 @@ platforms:
   windows:
     version: 1.1.19
     artifacts:
-      - name: 下载
+      - name: ventoy-1.1.19-windows.zip
         url: https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip
         type: zip
+        sha256: 08c5b2ffabcb81da89eb24fc3607842cb58ada3ee67579f16682208aef685b00
+        size: 16644654
   linux:
     version: 1.1.19
     artifacts:
-      - name: 下载
+      - name: ventoy-1.1.19-linux.tar.gz
         url: https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz
         type: tar.gz
+        sha256: 7eaa775fc5ecaef75ee81b5f0e98c976560db8e1d4032190ea8d70144da1e4a9
+        size: 20287824
 checkver:
   type: github-release
   repo: ventoy/Ventoy

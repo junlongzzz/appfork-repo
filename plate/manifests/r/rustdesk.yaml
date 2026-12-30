@@ -10,10 +10,12 @@ platforms:
   windows:
     version: 1.5.5
     artifacts:
-      - name: 下载
+      - name: rustdesk-1.5.5-x86_64.exe
         url: https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.exe
         arch: x64
         type: exe
+        sha256: 24102101febd3cecd44a31b015c36221bb21bd5369a580435252b43353888cd9
+        size: 26389016
 checkver:
   type: github-release
   repo: rustdesk/rustdesk

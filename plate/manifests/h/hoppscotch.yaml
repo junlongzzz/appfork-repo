@@ -8,12 +8,14 @@ categories:
   - development
 platforms:
   windows:
-    version: 26.11.1-0
+    version: 26.12.0-0
     artifacts:
       - name: Hoppscotch_win_x64.msi
-        url: https://github.com/hoppscotch/releases/releases/download/v26.11.1-0/Hoppscotch_win_x64.msi
+        url: https://github.com/hoppscotch/releases/releases/download/v26.12.0-0/Hoppscotch_win_x64.msi
         arch: x64
         type: msi
+        sha256: 7f0e7f1e04d1db2a320b7eb0d304e392e39e4c34b04a0e8376c9d755f335fad7
+        size: 47489024
       - name: hoppscotch.io
         url: https://hoppscotch.io
         type: other

@@ -14,6 +14,8 @@ platforms:
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-amd64.zip
         arch: x64
         type: zip
+        sha256: 9ac21f14aa2b5e7c9f93109959403fcdbce16932af774e134c34f0ee0da89a47
+        size: 31405525
       - name: sing-box-1.14.12-windows-amd64-legacy.zip
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-amd64-legacy.zip
         arch: x64
@@ -22,6 +24,8 @@ platforms:
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-arm64.zip
         arch: arm64
         type: zip
+        sha256: 06d435793cb06700ce52d8bcc09afbe8107265fc7e7ff733d612bc20720273ee
+        size: 28072420
   mac:
     version: 1.14.12
     artifacts:
@@ -29,6 +33,8 @@ platforms:
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-amd64.tar.gz
         arch: x64
         type: tar.gz
+        sha256: e98badddfa0b9fb19dd877dcf2c880cdd8c45974372abd4ef14b747643e6610b
+        size: 30081242
       - name: sing-box-1.14.12-darwin-amd64-legacy.tar.gz
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-amd64-legacy.tar.gz
         arch: x64
@@ -37,6 +43,8 @@ platforms:
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-arm64.tar.gz
         arch: arm64
         type: tar.gz
+        sha256: 3adef96d98ba1801b4f6af092a43f98d72bfffd773ce5b8a1e1f3b6f055c5e82
+        size: 27787883
       - name: SFM-1.14.12-universal.dmg
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFM-1.14.12-universal.dmg
         arch: universal
@@ -48,10 +56,14 @@ platforms:
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-android-amd64.tar.gz
         arch: x64
         type: tar.gz
+        sha256: 13c91f222d096c40540d4d1619c814fcbae03cbc1d11a762d814a52761f19bb9
+        size: 25894569
       - name: sing-box-1.14.12-android-arm64.tar.gz
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-android-arm64.tar.gz
         arch: arm64
         type: tar.gz
+        sha256: 21ecf9dd0530d0498bd1e1d18a348754c5ee94b3cd0cb0c902b6653e97f4a070
+        size: 24019727
       - name: sing-box-1.14.12-android-armv7.tar.gz
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-android-armv7.tar.gz
         arch: armv7
@@ -60,10 +72,14 @@ platforms:
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-arm64-v8a.apk
         arch: arm64
         type: apk
+        sha256: bef7b8b84a56b253f847cbdc3710071318a8609afcca96c50950b71c488cffbb
+        size: 37728648
       - name: SFA-1.14.12-armeabi-v7a.apk
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-armeabi-v7a.apk
         arch: armv7
         type: apk
+        sha256: 23dbbd2e751595cc32c9144d4c2344a6ae979e1a6741652ad3e78140447dec77
+        size: 37616426
       - name: SFA-1.14.12-foss-universal.apk
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-foss-universal.apk
         arch: universal
@@ -72,14 +88,20 @@ platforms:
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-universal.apk
         arch: universal
         type: apk
+        sha256: 58f69f0ee8bc638b5fea0e480f24a4c1da12016781b8a6f64079b334bd90e635
+        size: 130554985
       - name: SFA-1.14.12-x86.apk
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-x86.apk
         arch: x86
         type: apk
+        sha256: 3975391f3738f93cb808f5e13dc9466b16e6caeef661183591ae833ad01a7775
+        size: 40728098
       - name: SFA-1.14.12-x86_64.apk
         url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-x86_64.apk
         arch: x64
         type: apk
+        sha256: 1aa3accfbb86aa982b61f36b6f9a58e44d4ea3dbbfae10c2880e58b5c4f5dca5
+        size: 39743247
 checkver:
   type: github-release
   repo: SagerNet/sing-box

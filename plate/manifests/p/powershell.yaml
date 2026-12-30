@@ -22,14 +22,20 @@ platforms:
         url: https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-x64.zip
         arch: x64
         type: zip
+        sha256: 8f4c3878c8da9a5a599c23294fd585ab3c4269a4ec140cf18b7904cdca132a48
+        size: 115465936
       - name: PowerShell-7.7.1-win-x86.zip
         url: https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-x86.zip
         arch: x86
         type: zip
+        sha256: d97b3dec79b63bfb5f6bd31f6ee9cf03d4dd8fa5ad1ee352be4e4b8d8dc48cd7
+        size: 107337540
       - name: PowerShell-7.7.1-win-arm64.zip
         url: https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-arm64.zip
         arch: arm64
         type: zip
+        sha256: b0717912547d5ec7c1cf02ab61543fe1034ac6d1e91a4bba96d317cab5b9fe42
+        size: 107954303
       - name: PowerShell-7.7.1-win-arm32.zip
         url: https://github.com/PowerShell/PowerShell/releases/download/v7.7.1/PowerShell-7.7.1-win-arm32.zip
         arch: armv7

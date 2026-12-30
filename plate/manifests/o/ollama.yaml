@@ -13,14 +13,20 @@ platforms:
       - name: OllamaSetup.exe
         url: https://github.com/ollama/ollama/releases/download/v0.40.26/OllamaSetup.exe
         type: exe
+        sha256: c9863bd8abebee1edc956b10513ee80e553e8a9e23c23b3b2ba342e9d4ffcd66
+        size: 2109369192
       - name: ollama-windows-amd64.zip
         url: https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-amd64.zip
         arch: x64
         type: zip
+        sha256: 29af00634c3e9122d0c48bc4973b96b5a1fd62ce359b0a25043c36c522bfc891
+        size: 1812044673
       - name: ollama-windows-arm64.zip
         url: https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-arm64.zip
         arch: arm64
         type: zip
+        sha256: fe1fd4d173883f2f4cc2dee2b33df05412afdc7ca4635690a3048aaa67687984
+        size: 467698014
 checkver:
   type: github-release
   repo: ollama/ollama

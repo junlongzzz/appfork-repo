@@ -13,23 +13,67 @@ platforms:
       - name: v2rayN-windows-64-desktop.zip
         url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64-desktop.zip
         type: zip
+        sha256: defb18a16dac1d44659c30d0b8934f8b085cf540133574b892919ea29b083b00
+        size: 144735873
+      - name: v2rayN-windows-64-desktop.zip.sig
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64-desktop.zip.sig
+        type: other
+        sha256: 11572d7cbfd5e1e84f9d2fee92fe1f896d8ed8fa30d881de0da430b26dd61791
+        size: 297
       - name: v2rayN-windows-64.zip
         url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip
         type: zip
+        sha256: 9b94718c2a214a246b04dec84b9a27f1f0ced8489c2dd25eb80a0fbb806bd13f
+        size: 168730000
+      - name: v2rayN-windows-64.zip.sig
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip.sig
+        type: other
+        sha256: c9dddbf7a353135fd22fcdc5f4a9557e0a161dd13f97a62f245382aef2d488c1
+        size: 297
       - name: v2rayN-windows-86-desktop.zip
         url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86-desktop.zip
         type: zip
+        sha256: 7a4d09030c6dbf918e4f73ab270c96d44ad2b2820024893aaf02dbf557353f9e
+        size: 145408272
+      - name: v2rayN-windows-86-desktop.zip.sig
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86-desktop.zip.sig
+        type: other
+        sha256: 60391d05a4d4703877af537c457f986ff48de8c0b4707fd6494306bde48abe4e
+        size: 297
       - name: v2rayN-windows-86.zip
         url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86.zip
         type: zip
+        sha256: 3efce98448f61d9ec46c0f7a8d34222b1a5be6a2aed43f6d1165cbc516db7405
+        size: 141128830
+      - name: v2rayN-windows-86.zip.sig
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86.zip.sig
+        type: other
+        sha256: 1c405c13a278ecd374b6bd789c8aeac0d1dfe24006f2aa040db065e7431abe46
+        size: 297
       - name: v2rayN-windows-arm64-desktop.zip
         url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64-desktop.zip
         arch: arm64
         type: zip
+        sha256: acc25498500fb2a1f44d93e266d42850dc2f8a86b84dd09f03da49086cb5a6c1
+        size: 134940538
+      - name: v2rayN-windows-arm64-desktop.zip.sig
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64-desktop.zip.sig
+        arch: arm64
+        type: other
+        sha256: 74d28ade3b3029adf5dabcc55e1792590cb15a982a89314c08ee6f8eed6deb95
+        size: 297
       - name: v2rayN-windows-arm64.zip
         url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64.zip
         arch: arm64
         type: zip
+        sha256: 4f01badc9bb3a1fd805104192d54f06d69b0d122ffbff884f521242619ad42f3
+        size: 155862162
+      - name: v2rayN-windows-arm64.zip.sig
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64.zip.sig
+        arch: arm64
+        type: other
+        sha256: 2bbd1f746cd73d6f8d86de77df3fd4a861ef2cc20d925ede6c03dc64fa6ec01c
+        size: 297
 checkver:
   type: github-release
   repo: 2dust/v2rayN

@@ -8,46 +8,62 @@ categories:
   - development
 platforms:
   windows:
-    version: 2026.12.21
+    version: 2026.12.22
     artifacts:
-      - name: mise-v2026.12.21-windows-x64.exe
-        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-windows-x64.exe
+      - name: mise-v2026.12.22-windows-x64.exe
+        url: https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-windows-x64.exe
         arch: x64
         type: exe
-      - name: mise-v2026.12.21-windows-arm64.exe
-        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-windows-arm64.exe
+        sha256: 890f1e5c380765abcfeef037e7fa8bc9612e73236077533c111f0188cf9f97d5
+        size: 341425152
+      - name: mise-v2026.12.22-windows-arm64.exe
+        url: https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-windows-arm64.exe
         arch: arm64
         type: exe
+        sha256: 278b4f584e8a14f5de337678638d60f941ba6e085aa8e3770721df536717c3dc
+        size: 283302400
   linux:
-    version: 2026.12.21
+    version: 2026.12.22
     artifacts:
-      - name: mise-v2026.12.21-linux-x64
-        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-x64
+      - name: mise-v2026.12.22-linux-x64
+        url: https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-linux-x64
         arch: x64
         type: other
-      - name: mise-v2026.12.21-linux-x64-musl
-        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-x64-musl
+        sha256: 6fccfeffe5fc872215209080c227cd2fd7705eb6d586fec0b4508f8fe06ce0ed
+        size: 258304448
+      - name: mise-v2026.12.22-linux-x64-musl
+        url: https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-linux-x64-musl
         arch: x64
         type: other
-      - name: mise-v2026.12.21-linux-arm64
-        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-arm64
+        sha256: 2c5f0c40ef7b77390a0ac91ea868308142a3a8121897382e8ba8e532e7a89610
+        size: 235018712
+      - name: mise-v2026.12.22-linux-arm64
+        url: https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-linux-arm64
         arch: arm64
         type: other
-      - name: mise-v2026.12.21-linux-arm64-musl
-        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-arm64-musl
+        sha256: bd96a50b5d339bd5e95792fb179036ac97fcd42ae2dbe751ca84bfd8a614aa41
+        size: 222282168
+      - name: mise-v2026.12.22-linux-arm64-musl
+        url: https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-linux-arm64-musl
         arch: arm64
         type: other
+        sha256: c3a6aeb30ac1340b407a4c86befe58814fcd91a4c0479e01f09b53c85db178ab
+        size: 222959752
   mac:
-    version: 2026.12.21
+    version: 2026.12.22
     artifacts:
-      - name: mise-v2026.12.21-macos-arm64
-        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-macos-arm64
+      - name: mise-v2026.12.22-macos-arm64
+        url: https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-macos-arm64
         arch: arm64
         type: other
-      - name: mise-v2026.12.21-macos-x64
-        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-macos-x64
+        sha256: 5c0511fd41caaf74e774a1dc87d6058ea179b0e1002a361902c54a3d9acec7d1
+        size: 193169216
+      - name: mise-v2026.12.22-macos-x64
+        url: https://github.com/jdx/mise/releases/download/v2026.12.22/mise-v2026.12.22-macos-x64
         arch: x64
         type: other
+        sha256: 9017264b433617d345d56618fee7c6b1200076326e0fd903026e88a6e8685da8
+        size: 236841584
 checkver:
   type: github-release
   repo: jdx/mise

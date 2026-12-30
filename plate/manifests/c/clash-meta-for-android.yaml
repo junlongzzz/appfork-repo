@@ -14,22 +14,32 @@ platforms:
         url: https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.39/cmfa-2.11.39-meta-arm64-v8a-release.apk
         arch: arm64
         type: apk
+        sha256: 1c35ee84dde491883e0a9df8200bb76a29481156333c3328ebe3c7b26033736b
+        size: 50107935
       - name: cmfa-2.11.39-meta-armeabi-v7a-release.apk
         url: https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.39/cmfa-2.11.39-meta-armeabi-v7a-release.apk
         arch: armv7
         type: apk
+        sha256: 77b8802286a6a7e20bd069a556075ae2056826f7e1a46e36609409d922e2c683
+        size: 50113159
       - name: cmfa-2.11.39-meta-universal-release.apk
         url: https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.39/cmfa-2.11.39-meta-universal-release.apk
         arch: universal
         type: apk
+        sha256: a67c69c290692f3b9fb6e97671e8b61d0b7e31c8acdaccfcc038f3f077149149
+        size: 131599159
       - name: cmfa-2.11.39-meta-x86-release.apk
         url: https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.39/cmfa-2.11.39-meta-x86-release.apk
         arch: x86
         type: apk
+        sha256: 5b9a7985acceba853a41d89ec98a3f4edf313a3e959006606665a35451db4787
+        size: 52445024
       - name: cmfa-2.11.39-meta-x86_64-release.apk
         url: https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.39/cmfa-2.11.39-meta-x86_64-release.apk
         arch: x64
         type: apk
+        sha256: ca9e0dbd2f6534ebc856e252b7b9ae18f33728d6fa0fcc14c39635401ef0d0e7
+        size: 52161460
       - name: Get it on F-Droid
         url: https://f-droid.org/packages/com.github.metacubex.clash.meta/
         type: other

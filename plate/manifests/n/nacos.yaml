@@ -12,9 +12,13 @@ platforms:
       - name: nacos-server-3.3.2.tar.gz
         url: https://github.com/alibaba/nacos/releases/download/3.3.2/nacos-server-3.3.2.tar.gz
         type: tar.gz
+        sha256: a562d5e5239d555a4a9f491d47718e45cdc161bbf85ca00fb7677b47358020f5
+        size: 234426780
       - name: nacos-server-3.3.2.zip
         url: https://github.com/alibaba/nacos/releases/download/3.3.2/nacos-server-3.3.2.zip
         type: zip
+        sha256: 17fe3082448ec9c94e6dca48f39e8f6da800efe744531e03ead4297b125a9c0f
+        size: 234442333
 checkver:
   type: github-release
   repo: alibaba/nacos

@@ -14,10 +14,14 @@ platforms:
         url: https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.msi
         arch: x64
         type: msi
+        sha256: 26599896b3fba3e3017c2e823a3fbb286a8a7b8a76f7dd05069e1a731f514513
+        size: 116097024
       - name: OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip
         url: https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip
         arch: x64
         type: zip
+        sha256: 849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b
+        size: 141295462
   linux:
     version: 25.0.5.1+2
     artifacts:
@@ -25,10 +29,14 @@ platforms:
         url: https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz
         arch: arm64
         type: tar.gz
+        sha256: c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984
+        size: 140197557
       - name: OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz
         url: https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz
         arch: x64
         type: tar.gz
+        sha256: 760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0
+        size: 141362230
 checkver:
   type: github-release
   repo: adoptium/temurin25-binaries

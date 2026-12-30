@@ -13,17 +13,25 @@ platforms:
         url: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_x64.zip
         arch: x64
         type: zip
+        sha256: 46ec9ce3b2a5ab413bd16136302b8213fd56a2ea7d5f94a9f6a3866ff31ede52
+        size: 12129669
       - name: x86-zip
         url: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_x86.zip
         arch: x86
         type: zip
+        sha256: 7d25631af8766a94261179d79248ec340f2d9178ad40b8cfcae943fb44fe252e
+        size: 10972944
       - name: arm64-zip
         url: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_arm64.zip
         arch: arm64
         type: zip
+        sha256: af287833369cff29707c47591c644e7f56375a9c5cef8ce0382fdb040b4d6025
+        size: 12247934
       - name: msixbundle
         url: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle
         type: msix
+        sha256: c55eefd61f33dd4c5d76308de5894d38e117c75ea5f47837cfba760ff3b32854
+        size: 23815669
       - name: Get it on Microsoft Store
         url: https://aka.ms/terminal
         type: other

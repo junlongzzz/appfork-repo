@@ -13,18 +13,26 @@ platforms:
       - name: AListF-v1.25.062801.apk
         url: https://github.com/jing332/AListFlutter/releases/download/1.25.062801/AListF-v1.25.062801.apk
         type: apk
+        sha256: 46ef2a2590a2ebeb9ead205f08876c818fa52099947cbc9a1254359b7a21744d
+        size: 153869407
       - name: AListF-v1.25.062801_arm64-v8a.apk
         url: https://github.com/jing332/AListFlutter/releases/download/1.25.062801/AListF-v1.25.062801_arm64-v8a.apk
         arch: arm64
         type: apk
+        sha256: 3d8f1c4edd6faf765f4f75920ba843bf44f462658c94da6d1661ffb5104fbf95
+        size: 41220976
       - name: AListF-v1.25.062801_armeabi-v7a.apk
         url: https://github.com/jing332/AListFlutter/releases/download/1.25.062801/AListF-v1.25.062801_armeabi-v7a.apk
         arch: armv7
         type: apk
+        sha256: af692d6ce42544e96da0f5a7bcba2598ba65127894fba145aaa28cdf477c76ec
+        size: 40302195
       - name: AListF-v1.25.062801_x86_64.apk
         url: https://github.com/jing332/AListFlutter/releases/download/1.25.062801/AListF-v1.25.062801_x86_64.apk
         arch: x64
         type: apk
+        sha256: 31c3405f1a5fe56909558494600fcd4de5e555d3e5d4885ccc570dd2c84630a3
+        size: 42740253
 checkver:
   type: github-release
   repo: jing332/AListFlutter

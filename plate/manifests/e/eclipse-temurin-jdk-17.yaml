@@ -14,10 +14,14 @@ platforms:
         url: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.msi
         arch: x64
         type: msi
+        sha256: 28ef9ba7e252c9b16534694a070e0810fdcc7cdb26b72e7b1663c42f6453d45d
+        size: 168755200
       - name: OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip
         url: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_windows_hotspot_17.0.21.1_2.zip
         arch: x64
         type: zip
+        sha256: eafba0944f777abdc74d5aad16049c9b5a1275b6ce99e2939ba9f7f3e6f08c87
+        size: 191150540
   linux:
     version: 17.0.21.1+2
     artifacts:
@@ -25,10 +29,14 @@ platforms:
         url: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_aarch64_linux_hotspot_17.0.21.1_2.tar.gz
         arch: arm64
         type: tar.gz
+        sha256: 1d808f4b558e9de63d8ba3ead21ffc8b9de204894eff3c19d52c1480aa17cc58
+        size: 192348076
       - name: OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz
         url: https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz
         arch: x64
         type: tar.gz
+        sha256: 0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4
+        size: 193630735
 checkver:
   type: github-release
   repo: adoptium/temurin17-binaries

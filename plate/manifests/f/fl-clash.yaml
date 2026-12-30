@@ -13,6 +13,8 @@ platforms:
         url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-setup.exe
         arch: x64
         type: exe
+        sha256: b7049d04a152ab7b0d8649eacf803b3ea4f8257c7417828e0506f33322c4efa0
+        size: 38246079
       - name: FlClash-0.9.7-windows-amd64.zip
         url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64.zip
         arch: x64
@@ -24,14 +26,20 @@ platforms:
         url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.deb
         arch: x64
         type: deb
+        sha256: e4a6f40e77fd4d8653c98675012f2290602e8af73bde0f6e3750c62de740a999
+        size: 35560296
       - name: FlClash-0.9.7-linux-amd64.rpm
         url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.rpm
         arch: x64
         type: rpm
+        sha256: 3c011d84d799c746cb03e75124a49f8730f2cb59eb2a854c5151c0e3b775fb2a
+        size: 49879079
       - name: FlClash-0.9.7-linux-amd64.AppImage
         url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.AppImage
         arch: x64
         type: appimage
+        sha256: d1aebb78ad5048439cd6a7db1cbe7db3bd1c472f37d2e792b8d43692db25711b
+        size: 58590400
   mac:
     version: 0.9.7
     artifacts:
@@ -39,10 +47,14 @@ platforms:
         url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-amd64.dmg
         arch: x64
         type: dmg
+        sha256: b7cf75e422c5605ada6684858513569447968ee8c4623a4b5a0867fd2582712b
+        size: 49920166
       - name: FlClash-0.9.7-macos-arm64.dmg
         url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-arm64.dmg
         arch: arm64
         type: dmg
+        sha256: d7af796411493b5dbdd0771d48d7eb83bb2677da3470134a8255a466c889a498
+        size: 46557472
   android:
     version: 0.9.7
     artifacts:

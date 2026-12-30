@@ -9,16 +9,20 @@ platforms:
   windows:
     version: 1.7.6
     artifacts:
-      - name: 下载
+      - name: Another-Redis-Desktop-Manager-win-1.7.6.exe
         url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-win-1.7.6.exe
         type: exe
+        sha256: 13c60f621f791671d760c9323324dcec1b52c2496199706fdd36aaf3fdb8fe0a
+        size: 126139535
   linux:
     version: 1.7.6
     artifacts:
-      - name: 下载
+      - name: Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage
         url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage
         arch: x64
         type: appimage
+        sha256: 6ee51c3ed14bfacbb184373c61d3f6130088441426a1d0113a95afb8738e434f
+        size: 84483169
   mac:
     version: 1.7.6
     artifacts:
@@ -26,10 +30,14 @@ platforms:
         url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-x64.dmg
         arch: x64
         type: dmg
+        sha256: ebec845bd1f19a9aad78705b351a51b27d7df9d76f612e94cbe112af945e2b5d
+        size: 86954104
       - name: M1 Chip
         url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-arm64.dmg
         arch: arm64
         type: dmg
+        sha256: 8300c994b183f300d922afed2b223d14af04240b627bd40672239968d0186a50
+        size: 87386065
 checkver:
   type: github-release
   repo: qishibo/AnotherRedisDesktopManager

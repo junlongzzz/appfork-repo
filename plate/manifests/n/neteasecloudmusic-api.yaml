@@ -12,9 +12,6 @@ platforms:
       - name: npm
         url: https://www.npmjs.com/package/NeteaseCloudMusicApi
         type: other
-      - name: Docker Image
-        url: https://hub.docker.com/r/binaryify/netease_cloud_music_api
-        type: other
 checkver:
   type: http
   url: https://cdn.jsdelivr.net/npm/NeteaseCloudMusicApi/package.json

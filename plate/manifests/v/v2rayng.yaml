@@ -14,14 +14,20 @@ platforms:
         url: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86_64.apk
         arch: x64
         type: apk
+        sha256: 6c5276597d913c1330334b99d03b273201834cf475ab6aa709f7413097613bd5
+        size: 33514283
       - name: v2rayNG_2.3.15_x86.apk
         url: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86.apk
         arch: x86
         type: apk
+        sha256: 78447f3ecef0cc6c1431df8f49b55702f8d2906e93d2df9b4316f12c0dbb712a
+        size: 34031194
       - name: v2rayNG_2.3.15_armeabi-v7a.apk
         url: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_armeabi-v7a.apk
         arch: armv7
         type: apk
+        sha256: 6380a1d5c8b604b10390d4b59591da6df7345ea981b73500a5a2773e1aab156a
+        size: 33004314
       - name: v2rayNG_2.3.15.apk
         url: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15.apk
         type: apk
@@ -29,6 +35,8 @@ platforms:
         url: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_arm64-v8a.apk
         arch: arm64
         type: apk
+        sha256: ec53590f042ebb3998169506164ca72eeb84de938d6ed8e888d3b10031f548e3
+        size: 32462468
 checkver:
   type: github-release
   repo: 2dust/v2rayNG

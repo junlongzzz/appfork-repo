@@ -8,18 +8,18 @@ categories:
   - network
 platforms:
   windows:
-    version: alpha-a3ef353
+    version: alpha-c37e1a3
     artifacts:
-      - name: mihomo-windows-amd64-alpha-a3ef353.zip
-        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-a3ef353.zip
+      - name: mihomo-windows-amd64-alpha-c37e1a3.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-c37e1a3.zip
         arch: x64
         type: zip
-      - name: mihomo-windows-amd64-compatible-alpha-a3ef353.zip
-        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-alpha-a3ef353.zip
+      - name: mihomo-windows-amd64-compatible-alpha-c37e1a3.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-alpha-c37e1a3.zip
         arch: x64
         type: zip
-      - name: mihomo-windows-arm64-alpha-a3ef353.zip
-        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-a3ef353.zip
+      - name: mihomo-windows-arm64-alpha-c37e1a3.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-c37e1a3.zip
         arch: arm64
         type: zip
 checkver:

@@ -14,10 +14,14 @@ platforms:
         url: https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_x64-setup.exe
         arch: x64
         type: exe
+        sha256: 823084c8833add90c5ffd35bf38f49d2b9867f054920b2f22e00662b88a05750
+        size: 46732096
       - name: Yaak_2026.9.1_arm64-setup.exe
         url: https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_arm64-setup.exe
         arch: arm64
         type: exe
+        sha256: 85ec061096a0b1eb6f9d14ac1295a38b2557ebd2a9d5a60f071a4f6310efd824
+        size: 41822440
 checkver:
   type: github-release
   repo: mountain-loop/yaak

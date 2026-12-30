@@ -13,9 +13,13 @@ platforms:
       - name: CC-Switch-v4.0.65-Windows.msi
         url: https://github.com/farion1231/cc-switch/releases/download/v4.0.65/CC-Switch-v4.0.65-Windows.msi
         type: msi
+        sha256: 0e80539a356f379b5d41bb377df19e04b440a5497c3936594fbece031dff3efa
+        size: 21446656
       - name: CC-Switch-v4.0.65-Windows-Portable.zip
         url: https://github.com/farion1231/cc-switch/releases/download/v4.0.65/CC-Switch-v4.0.65-Windows-Portable.zip
         type: zip
+        sha256: 153bba336f0b1b8cd6074115defc1940ad5a993c267b0b8b2334361410941800
+        size: 21604275
 checkver:
   type: github-release
   repo: farion1231/cc-switch

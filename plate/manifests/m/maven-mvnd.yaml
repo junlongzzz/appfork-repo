@@ -13,10 +13,14 @@ platforms:
         url: https://github.com/apache/maven-mvnd/releases/download/1.1.0/maven-mvnd-1.1.0-windows-amd64.zip
         arch: x64
         type: zip
+        sha256: b6a102a37de1224bc9ec6dcac0784ac1357311152da48b54a6f32aaf9b7691cf
+        size: 24658131
       - name: maven-mvnd-1.1.0-windows-amd64.tar.gz
         url: https://github.com/apache/maven-mvnd/releases/download/1.1.0/maven-mvnd-1.1.0-windows-amd64.tar.gz
         arch: x64
         type: tar.gz
+        sha256: 8a15a098d2a75ac2311fc6aa0704b785b3b5a35c005f392b36e4f740e3b50b02
+        size: 24604052
 checkver:
   type: github-release
   repo: apache/maven-mvnd

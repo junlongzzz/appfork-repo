@@ -14,10 +14,14 @@ platforms:
         url: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_windows_amd64.zip
         arch: x64
         type: zip
+        sha256: 18626c57d72e3f073db84d1a4db3f2dc3087a170ca5639cb163dd989be9b0fe8
+        size: 40357967
       - name: cloudreve_4.20.0_windows_arm64.zip
         url: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_windows_arm64.zip
         arch: arm64
         type: zip
+        sha256: 0463f488aa5d5b22a3b805ab7ff4f43c7b04b98c9baa893254c7a4aab7899828
+        size: 37673002
   linux:
     version: 4.20.0
     artifacts:
@@ -25,10 +29,14 @@ platforms:
         url: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_linux_amd64.tar.gz
         arch: x64
         type: tar.gz
+        sha256: 162494ef4a0f388d2e88684a97cc2910d4aaeee540aee12c41daa10b68f6dd64
+        size: 39935659
       - name: cloudreve_4.20.0_linux_arm64.tar.gz
         url: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_linux_arm64.tar.gz
         arch: arm64
         type: tar.gz
+        sha256: fac3c61fe7dfbabb7db4f2e5029acd0f74113511b48faa0c0d8f6f0538ff9b86
+        size: 37604992
 checkver:
   type: github-release
   repo: cloudreve/Cloudreve

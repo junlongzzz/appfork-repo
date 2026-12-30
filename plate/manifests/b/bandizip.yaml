@@ -12,7 +12,7 @@ platforms:
   windows:
     version: '8.03'
     artifacts:
-      - name: 下载
+      - name: dl.php
         url: https://www.bandisoft.com/bandizip/dl.php?web
         type: other
 checkver:

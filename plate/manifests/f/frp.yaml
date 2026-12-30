@@ -13,10 +13,14 @@ platforms:
         url: https://github.com/fatedier/frp/releases/download/v0.73.0/frp_0.73.0_windows_amd64.zip
         arch: x64
         type: zip
+        sha256: 446f015639edb81cb8eb9da14b5f12801fa16f3e29b697f0961e269a120444c8
+        size: 14692534
       - name: frp_0.73.0_windows_arm64.zip
         url: https://github.com/fatedier/frp/releases/download/v0.73.0/frp_0.73.0_windows_arm64.zip
         arch: arm64
         type: zip
+        sha256: e279d289e83736f12c6b47c0f7a3d20623b9493ce7a0335f3b55413247b98d38
+        size: 12884434
 checkver:
   type: github-release
   repo: fatedier/frp

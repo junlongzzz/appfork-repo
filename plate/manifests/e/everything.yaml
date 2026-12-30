@@ -10,7 +10,7 @@ platforms:
   windows:
     version: 1.4.1.1032
     artifacts:
-      - name: 下载
+      - name: Everything-1.4.1.1032.x64-Setup.exe
         url: https://www.voidtools.com/Everything-1.4.1.1032.x64-Setup.exe
         arch: x64
         type: exe

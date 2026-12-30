@@ -14,6 +14,8 @@ platforms:
         url: https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v2.0.1/Clash.Nyanpasu_2.0.1_x64-setup.exe
         arch: x64
         type: exe
+        sha256: c0614aa0df4749068bf8fc9a9d3fcd3e8632843af454a8b649c47f2b38797a41
+        size: 98575666
       - name: Clash.Nyanpasu_2.0.1_x64_portable.zip
         url: https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v2.0.1/Clash.Nyanpasu_2.0.1_x64_portable.zip
         arch: x64

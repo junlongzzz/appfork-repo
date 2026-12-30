@@ -14,10 +14,14 @@ platforms:
         url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-x64.exe
         arch: x64
         type: exe
+        sha256: e1081e9bf16df07e0db2b3bd590081a57af90f6439c8d815442aaf3059ef9397
+        size: 435886144
       - name: T3-Code-0.1.18-arm64.exe
         url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.exe
         arch: arm64
         type: exe
+        sha256: 81485a5528e14fee179c6f2eb677ce14a84ddb599415a3260274ca35ada83e92
+        size: 402010824
   linux:
     version: 0.1.18
     artifacts:
@@ -25,18 +29,26 @@ platforms:
         url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-amd64.deb
         arch: x64
         type: deb
+        sha256: 177b6ca73a4383200121d9f120a6d1120274c203c673d6f61b0d7e38d6a2c0c5
+        size: 225077396
       - name: T3-Code-0.1.18-arm64.deb
         url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.deb
         arch: arm64
         type: deb
+        sha256: 7aae330df9c76f5cd32a2cbc1acc56a996d16cf713ca82d5419f085116fc2b1a
+        size: 208766236
       - name: T3-Code-x86_64.AppImage
         url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-x86_64.AppImage
         arch: x64
         type: appimage
+        sha256: 763559cd32832d1b64bbe29feecfdacb300a4bc51b1a2794e177c458f1c1f68c
+        size: 267989345
       - name: T3-Code-arm64.AppImage
         url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-arm64.AppImage
         arch: arm64
         type: appimage
+        sha256: e665236e114e9917ac4be5b6b85ee13cc889b50e05fa5e62dda6b0d0f36e4dea
+        size: 253997173
   mac:
     version: 0.1.18
     artifacts:
@@ -44,10 +56,14 @@ platforms:
         url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.dmg
         arch: arm64
         type: dmg
+        sha256: aef1837580457409aa11b1d5ff4fdc140286e70f0287114512e75e7d8d242adf
+        size: 248193216
       - name: T3-Code-0.1.18-x64.dmg
         url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-x64.dmg
         arch: x64
         type: dmg
+        sha256: 4a06f0a46830f91c418a84604835e0c030ae1dbf0eb5253deaacae0bfe0969c3
+        size: 244591746
 checkver:
   type: github-release
   repo: pingdotgg/t3code

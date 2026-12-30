@@ -15,9 +15,11 @@ platforms:
       - name: resp-2022.5-src.zip
         url: https://github.com/lework/RedisDesktopManager-Windows/releases/download/2022.5/resp-2022.5-src.zip
         type: zip
+        size: 253154567
       - name: resp-2022.5.zip
         url: https://github.com/lework/RedisDesktopManager-Windows/releases/download/2022.5/resp-2022.5.zip
         type: zip
+        size: 22374672
 checkver:
   type: github-release
   repo: lework/RedisDesktopManager-Windows

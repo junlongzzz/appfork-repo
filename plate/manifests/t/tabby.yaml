@@ -14,18 +14,26 @@ platforms:
         url: https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-setup-arm64.exe
         arch: arm64
         type: exe
+        sha256: 12da48a8b7dca68ff7910f6d12d986e80d06f642f43693854da18e04e764f09f
+        size: 150590024
       - name: tabby-1.0.238-setup-x64.exe
         url: https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-setup-x64.exe
         arch: x64
         type: exe
+        sha256: 55d15ddd2ed4307d13359a5f9f79ea0728cead4c5c723d4a5029715ccfb7886b
+        size: 169744184
       - name: tabby-1.0.238-portable-x64.zip
         url: https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-portable-x64.zip
         arch: x64
         type: zip
+        sha256: 56de045fbb5a74d586903367d3f7227276d538281b0068d8132de3318cdd5019
+        size: 185884613
       - name: tabby-1.0.238-portable-arm64.zip
         url: https://github.com/Eugeny/tabby/releases/download/v1.0.238/tabby-1.0.238-portable-arm64.zip
         arch: arm64
         type: zip
+        sha256: 4634d3b0b3bd7b5d9935ccdbf3d7dec597ac508791e00780878dffc7ec6bce7f
+        size: 184261614
 checkver:
   type: github-release
   repo: Eugeny/tabby

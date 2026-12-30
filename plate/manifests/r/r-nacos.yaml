@@ -13,9 +13,6 @@ platforms:
       - name: via GitHub Release
         url: https://github.com/nacos-group/r-nacos/releases/latest
         type: other
-      - name: via Docker
-        url: https://hub.docker.com/r/qingpan/rnacos
-        type: other
 checkver:
   type: github-release
   repo: nacos-group/r-nacos

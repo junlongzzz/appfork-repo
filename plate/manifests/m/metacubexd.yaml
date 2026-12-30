@@ -13,6 +13,8 @@ platforms:
       - name: compressed-dist.tgz
         url: https://github.com/MetaCubeX/metacubexd/releases/download/v1.281.1/compressed-dist.tgz
         type: tgz
+        sha256: fc9da9bdeebfad817584379cb955d38188417a961e3ba2f0a345de1cdf9b0b1e
+        size: 2602421
       - name: Official
         url: https://d.metacubex.one
         type: other

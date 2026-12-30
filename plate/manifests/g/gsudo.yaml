@@ -13,18 +13,26 @@ platforms:
       - name: gsudo.portable.zip
         url: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.portable.zip
         type: zip
+        sha256: 21130bf178d7b9891207f00bff56f05b6b363ce9cec7b2d084e45fb12ee51f44
+        size: 5998522
       - name: gsudo.setup.arm64.msi
         url: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.setup.arm64.msi
         arch: arm64
         type: msi
+        sha256: 540c245c73b64cafb682182e020ec9b6f0ad2b5402dd0066e13a253a12c7e278
+        size: 1966080
       - name: gsudo.setup.x64.msi
         url: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.setup.x64.msi
         arch: x64
         type: msi
+        sha256: a0049fd974f1a1e7e133ec31fbd420843e75d49459391ec343b6e7883bfcb895
+        size: 2002944
       - name: gsudo.setup.x86.msi
         url: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.setup.x86.msi
         arch: x86
         type: msi
+        sha256: 3f8856ece8d045d8bc8c172a374a7ee643aa064d559aa6a67edf9cf1771ff09e
+        size: 1847296
 checkver:
   type: github-release
   repo: gerardog/gsudo

@@ -10,13 +10,13 @@ platforms:
   windows:
     version: 3.1.30.205130
     artifacts:
-      - name: 下载
+      - name: NeteaseCloudMusic_Music_official_3.1.30.205130_64.exe
         url: https://d8.music.126.net/dmusic2/NeteaseCloudMusic_Music_official_3.1.30.205130_64.exe
         type: exe
   linux:
     version: 3.1.30.205130
     artifacts:
-      - name: 下载
+      - name: NeteaseCloudMusic_Music_official_3.1.30.205130_64.exe
         url: https://d8.music.126.net/dmusic2/NeteaseCloudMusic_Music_official_3.1.30.205130_64.exe
         type: exe
 checkver:

@@ -14,6 +14,8 @@ platforms:
         url: https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-windows-x64.zip
         arch: x64
         type: zip
+        sha256: f4c6984bf4c2a1992ddaba521ffb6d2010928257b625a73c503f7f793c0dd7fa
+        size: 132624136
       - name: opencode-desktop-windows-x64.exe
         url: https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-desktop-windows-x64.exe
         arch: x64

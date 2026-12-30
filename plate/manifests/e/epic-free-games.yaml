@@ -7,10 +7,10 @@ categories:
   - games
 platforms:
   other:
-    version: 2026-12-31 00:00:00 (1798646400)
+    version: 2027-01-01 00:00:00 (1798732800)
     artifacts:
-      - name: The Survivalists [2026-12-31 00:00:00]
-        url: https://store.epicgames.com/zh-CN/p/the-survivalists-a43bfc
+      - name: Another Crab's Treasure [2027-01-01 00:00:00]
+        url: https://store.epicgames.com/zh-CN/p/another-crabs-treasure-643c46
         type: other
 checkver:
   type: script

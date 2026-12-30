@@ -12,9 +12,6 @@ platforms:
       - name: npm
         url: https://www.npmjs.com/package/@neteasecloudmusicapienhanced/api
         type: other
-      - name: Docker Image
-        url: https://hub.docker.com/r/moefurina/ncm-api
-        type: other
 checkver:
   type: http
   url: https://cdn.jsdelivr.net/npm/@neteasecloudmusicapienhanced/api/package.json

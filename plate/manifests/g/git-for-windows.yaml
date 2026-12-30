@@ -14,18 +14,26 @@ platforms:
         url: https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-64-bit.exe
         arch: x64
         type: exe
+        sha256: 4666c08263a3d9e2b2631cc27a4b4b4fac67ce9815470b8fe10219dc09bd8b1f
+        size: 75244576
       - name: Git-2.56.1.2-arm64.exe
         url: https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/Git-2.56.1.2-arm64.exe
         arch: arm64
         type: exe
+        sha256: 5ff5bb442ad5cfead030b4a3e490dc7e7d74b83f3a6b1ed85c8e66529c36cbff
+        size: 72881112
       - name: PortableGit-2.56.1.2-64-bit.7z.exe
         url: https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/PortableGit-2.56.1.2-64-bit.7z.exe
         arch: x64
         type: exe
+        sha256: 61c3b2828a05e801c8b0f70abfd6df3d8af8c25dfd117d96aadb28f6f326f391
+        size: 69576064
       - name: PortableGit-2.56.1.2-arm64.7z.exe
         url: https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/PortableGit-2.56.1.2-arm64.7z.exe
         arch: arm64
         type: exe
+        sha256: 6f417e0941afd7fb2db81ffea2984bb77b8df23e595cb183bc38fb3b6d43e30e
+        size: 66947504
 checkver:
   type: github-release
   repo: git-for-windows/git

@@ -14,10 +14,14 @@ platforms:
         url: https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_x64_win.exe
         arch: x64
         type: exe
+        sha256: ad351e149ff9b435d01457c0b6a01005b3620dba22a4023b30f02cd63e8706aa
+        size: 149932640
       - name: bruno_4.4.0_x64_win.zip
         url: https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_x64_win.zip
         arch: x64
         type: zip
+        sha256: 6a81d51c8fe9f3d2bbb63febff95d93871b48b2340d0f73c65f162522a522821
+        size: 214580475
 checkver:
   type: github-release
   repo: usebruno/bruno

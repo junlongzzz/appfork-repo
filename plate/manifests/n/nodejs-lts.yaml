@@ -34,9 +34,6 @@ platforms:
         url: https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-arm64.zip
         arch: arm64
         type: zip
-      - name: Official Docker Image
-        url: https://hub.docker.com/_/node/
-        type: other
 checkver:
   type: http
   url: https://nodejs.org/dist/index.json

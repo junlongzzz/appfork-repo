@@ -14,10 +14,14 @@ platforms:
         url: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi
         arch: x64
         type: msi
+        sha256: 6ac94e5559cda472e867800a18d56afbfb24d9f1220bed1d16bafe1849fa25ca
+        size: 88911872
       - name: OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip
         url: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip
         arch: x64
         type: zip
+        sha256: c26f8d03fdebd096851fd1affedf1bffea065073931caa898ea4af64d06e8a47
+        size: 106534452
   linux:
     version: jdk8u514-b01
     artifacts:
@@ -25,10 +29,14 @@ platforms:
         url: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_aarch64_linux_hotspot_8u514b01.tar.gz
         arch: arm64
         type: tar.gz
+        sha256: 41e3284f630ba8d3543e7f7395ae433406bedff926c23ce70a97373aa8930f92
+        size: 102672241
       - name: OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz
         url: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz
         arch: x64
         type: tar.gz
+        sha256: 27eda854481d20806d918b30cdd417c6bed4fd15882e24f3595dc8ae7fb5d095
+        size: 103576533
 checkver:
   type: github-release
   repo: adoptium/temurin8-binaries

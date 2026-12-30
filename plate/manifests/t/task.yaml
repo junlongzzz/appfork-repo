@@ -14,13 +14,19 @@ platforms:
         url: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_amd64.zip
         arch: x64
         type: zip
+        sha256: f2f584bb9707daddd351c60e95f18ccee0d9215e95153364a09d78a08a9e5a4c
+        size: 18861146
       - name: task_windows_386.zip
         url: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_386.zip
         type: zip
+        sha256: 1eed31587649ad8d0bf11847b263d8dd9193864d1cc7d7507a5a13d6a4e7f837
+        size: 18021355
       - name: task_windows_arm64.zip
         url: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm64.zip
         arch: arm64
         type: zip
+        sha256: ff3c3a8b317c83b44f170a2fedf0eca9968320298b65d256d86c42c061149fa7
+        size: 16736213
       - name: task_windows_arm.zip
         url: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm.zip
         type: zip

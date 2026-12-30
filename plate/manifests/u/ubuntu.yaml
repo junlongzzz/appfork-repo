@@ -10,7 +10,7 @@ platforms:
   linux:
     version: '26.10'
     artifacts:
-      - name: 下载
+      - name: ubuntu-26.10-desktop-amd64.iso
         url: https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/26.10/ubuntu-26.10-desktop-amd64.iso
         arch: x64
         type: iso

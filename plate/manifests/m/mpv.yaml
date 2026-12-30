@@ -14,10 +14,14 @@ platforms:
         url: https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-x86_64-pc-windows-msvc.zip
         arch: x64
         type: zip
+        sha256: 8dd69cbab079086765fa5d873c09513b2834b85d146c1301718a757e8c0595ef
+        size: 28696222
       - name: mpv-v0.42.0-aarch64-pc-windows-msvc.zip
         url: https://github.com/mpv-player/mpv/releases/download/v0.42.0/mpv-v0.42.0-aarch64-pc-windows-msvc.zip
         arch: arm64
         type: zip
+        sha256: 8e7d12a532dea783d891ee97eeee2c3c052be71e5644abad6dffb615396c035d
+        size: 26137532
 checkver:
   type: github-release
   repo: mpv-player/mpv

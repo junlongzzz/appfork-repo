@@ -16,7 +16,7 @@ platforms:
   mac:
     version: 1.0.4
     artifacts:
-      - name: 下载
+      - name: 360zip_v1.0.4.dmg
         url: http://se.360.cn/mys/web/360zip_v1.0.4.dmg
         type: dmg
 checkver:

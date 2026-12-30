@@ -15,18 +15,26 @@ platforms:
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-windows-amd64-setup.exe
         arch: x64
         type: exe
+        sha256: b24ac16bed757b38d95eec1d6ef893231d5fbc9bfdfe0e6e4c7091b26311c867
+        size: 23449768
       - name: Windows x64 Portable
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-windows-amd64.zip
         arch: x64
         type: zip
+        sha256: 527296a38d540b36547396a8942447df5ae43b61b6c4bbc4458a64a9174885b2
+        size: 32355608
       - name: Windows arm64 Installer
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-windows-arm64-setup.exe
         arch: arm64
         type: exe
+        sha256: 03820c57eab2f7c6d1db4c0db9e8ac57033a6e75b67c57e4acb6999bb1e5c3d2
+        size: 19953928
       - name: Windows arm64 Portable
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-windows-arm64.zip
         arch: arm64
         type: zip
+        sha256: d22e997e24f6415610ff3a760170fcd769cf54271a3f45914fd046433989a6bc
+        size: 29282899
   linux:
     version: 0.5.20
     artifacts:
@@ -34,34 +42,50 @@ platforms:
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-linux-amd64.AppImage
         arch: x64
         type: appimage
+        sha256: 90bc961c17ee112f74fe9628b02b7239499f47527e163e994393bcc95cf0f2a8
+        size: 32221688
       - name: Linux x64 tar.gz
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-linux-amd64.tar.gz
         arch: x64
         type: tar.gz
+        sha256: 99bb2dfb78b3bea543812e8fc52636cb7f7572c2ebd3ac32a630289333deda1d
+        size: 30861913
       - name: Linux x64 deb
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty_0.5.20_amd64.deb
         arch: x64
         type: deb
+        sha256: 0e8c0fd92d770d9c10ceceab78c1492fa6ab4d7199a9b4e224665b539d869b4b
+        size: 30869690
       - name: Linux x64 rpm
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-1.x86_64.rpm
         arch: x64
         type: rpm
+        sha256: 336577a7ee06943ff09d63cef0dd331c2cdb409d8cd18a57b9f6e4c92d6eef6e
+        size: 30871512
       - name: Linux arm64 AppImage
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-linux-arm64.AppImage
         arch: arm64
         type: appimage
+        sha256: a779760bc2d3abfb3455e21011e6a9dd7158ad8621701ae76a62949b58ab760f
+        size: 30083592
       - name: Linux arm64 tar.gz
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-linux-arm64.tar.gz
         arch: arm64
         type: tar.gz
+        sha256: c4b33fb49d7d9a516e4b67da39b5a6eaa0bbbf3e43b331d68715f9532af5c438
+        size: 28750271
       - name: Linux arm64 deb
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty_0.5.20_arm64.deb
         arch: arm64
         type: deb
+        sha256: 02de929015aa292be6ee18e4495bf5218aff7ca2eff27d16899de338bb9b9002
+        size: 28759552
       - name: Linux arm64 rpm
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-1.aarch64.rpm
         arch: arm64
         type: rpm
+        sha256: 704104c9ea1ad224bc4a3a91a557584c818ce8b5633d2c82ceab84503c64b33b
+        size: 28761173
   mac:
     version: 0.5.20
     artifacts:
@@ -69,18 +93,26 @@ platforms:
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-darwin-amd64.dmg
         arch: x64
         type: dmg
+        sha256: 93f63b0a93db8a1cb0efe327d73dff0ab8959ec5b2a96398e9d8051511875a36
+        size: 30326808
       - name: macOS x64 ZIP
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-darwin-amd64.zip
         arch: x64
         type: zip
+        sha256: 0cb4bf8d831745f3228e6cd69dbc7cbe8c39626bb75bb65e1a2e907511fdb1f6
+        size: 31165011
       - name: macOS arm64 DMG
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-darwin-arm64.dmg
         arch: arm64
         type: dmg
+        sha256: 076e734318a5ade406a981b9d8a432e89d73aee0a295a6ad03e5231e6791cba1
+        size: 28059795
       - name: macOS arm64 ZIP
         url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-darwin-arm64.zip
         arch: arm64
         type: zip
+        sha256: 8ad85d6dd442de6b9c8b6612f442862ee47a3cbb3a52a44ad19b9a1a07cbf4c8
+        size: 29048183
 checkver:
   type: github-release
   repo: t8y2/motty

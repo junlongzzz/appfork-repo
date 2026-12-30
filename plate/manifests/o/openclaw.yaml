@@ -10,9 +10,6 @@ platforms:
   other:
     version: 2026.12.23
     artifacts:
-      - name: Documentation
-        url: https://docs.openclaw.ai
-        type: other
       - name: ClawHub
         url: https://clawhub.ai
         type: other

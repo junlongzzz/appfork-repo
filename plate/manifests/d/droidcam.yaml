@@ -13,6 +13,8 @@ platforms:
       - name: DroidCam.Setup.6.5.3.exe
         url: https://files.dev47apps.net/win/DroidCam.Setup.6.5.3.exe
         type: exe
+        sha256: 9b5eb0b62cc60e63fe61a1f724d15d9e6bdc8493ec0dbe7610ecd5f9bb57783c
+        size: 16830088
       - name: Android App on Google Play
         url: https://play.google.com/store/apps/developer?id=Dev47Apps
         type: other
@@ -43,6 +45,8 @@ platforms:
       - name: droidcam_2.2.0.zip
         url: https://files.dev47apps.net/linux/droidcam_2.2.0.zip
         type: zip
+        sha256: f7cc6efb61075bfd76130e2fd4558f3140c0a990e36c01513d51dda7d64f6a56
+        size: 3134085
       - name: Android App on Google Play
         url: https://play.google.com/store/apps/developer?id=Dev47Apps
         type: other

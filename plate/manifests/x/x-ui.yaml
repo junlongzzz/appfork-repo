@@ -13,10 +13,14 @@ platforms:
         url: https://github.com/alireza0/x-ui/releases/download/1.16.0/x-ui-linux-amd64.tar.gz
         arch: x64
         type: tar.gz
+        sha256: 3585d730aa55fa91a4818496bc65d4442c1f3270de83b8f557df920ae1eb3266
+        size: 48402597
       - name: x-ui-linux-arm64.tar.gz
         url: https://github.com/alireza0/x-ui/releases/download/1.16.0/x-ui-linux-arm64.tar.gz
         arch: arm64
         type: tar.gz
+        sha256: 02cd8140a3e95965eb82260bd337b8a66f85092b27b337183aacfc5acf57347f
+        size: 44919039
 checkver:
   type: github-release
   repo: alireza0/x-ui
