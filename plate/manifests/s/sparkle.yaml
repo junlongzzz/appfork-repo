@@ -1,3 +1,4 @@
+id: sparkle
 name: Sparkle
 author: xishang0128
 homepage: https://github.com/xishang0128/sparkle
@@ -7,16 +8,41 @@ categories:
 platforms:
   windows:
     version: 1.26.11
-    url:
-      - https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-x64-setup.exe
-      - https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-x64-portable.7z
-      - https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-arm64-setup.exe
-      - https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-arm64-portable.7z
-script:
-  args:
-    autoupdate:
-      - https://github.com/xishang0128/sparkle/releases/download/${version}/sparkle-windows-${version}-x64-setup.exe
-      - https://github.com/xishang0128/sparkle/releases/download/${version}/sparkle-windows-${version}-x64-portable.7z
-      - https://github.com/xishang0128/sparkle/releases/download/${version}/sparkle-windows-${version}-arm64-setup.exe
-      - https://github.com/xishang0128/sparkle/releases/download/${version}/sparkle-windows-${version}-arm64-portable.7z
-  name: appfork-check-update
+    artifacts:
+      - name: sparkle-windows-1.26.11-x64-setup.exe
+        url: https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-x64-setup.exe
+        arch: x64
+        type: exe
+      - name: sparkle-windows-1.26.11-x64-portable.7z
+        url: https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-x64-portable.7z
+        arch: x64
+        type: 7z
+      - name: sparkle-windows-1.26.11-arm64-setup.exe
+        url: https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-arm64-setup.exe
+        arch: arm64
+        type: exe
+      - name: sparkle-windows-1.26.11-arm64-portable.7z
+        url: https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-arm64-portable.7z
+        arch: arm64
+        type: 7z
+checkver:
+  type: github-release
+  repo: xishang0128/sparkle
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/xishang0128/sparkle/releases/download/${version}/sparkle-windows-${version}-x64-setup.exe
+        arch: x64
+        type: exe
+      - url: https://github.com/xishang0128/sparkle/releases/download/${version}/sparkle-windows-${version}-x64-portable.7z
+        arch: x64
+        type: 7z
+      - url: https://github.com/xishang0128/sparkle/releases/download/${version}/sparkle-windows-${version}-arm64-setup.exe
+        arch: arm64
+        type: exe
+      - url: https://github.com/xishang0128/sparkle/releases/download/${version}/sparkle-windows-${version}-arm64-portable.7z
+        arch: arm64
+        type: 7z
+  checksum:
+    type: github-asset-digest

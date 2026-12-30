@@ -1,3 +1,4 @@
+id: wechat
 name: 微信
 author: Tencent
 homepage: https://pc.weixin.qq.com
@@ -8,9 +9,11 @@ categories:
 platforms:
   windows:
     version: 4.2.2.13
-    url:
-      前往下载: https://pc.qq.com/detail/8/detail_11488.html
-script:
-  args:
-    url: tsc://8/11488
-  name: appfork-check-update
+    artifacts:
+      - name: 前往下载
+        url: https://pc.qq.com/detail/8/detail_11488.html
+        type: other
+checkver:
+  type: tencent-software
+  category: '8'
+  app: '11488'

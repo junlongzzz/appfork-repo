@@ -1,3 +1,4 @@
+id: graalvm-jdk
 name: GraalVM Community Edition
 author: Oracle GraalVM
 homepage: https://www.graalvm.org/
@@ -6,26 +7,34 @@ logo: https://www.graalvm.org/resources/img/home/logo_mobile_openmenu.svg
 categories:
   - development
 platforms:
-  linux:
-    version: 25.0.2
-    url:
-      graalvm-community-jdk-25.0.2_linux-aarch64_bin.tar.gz: https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-25.0.2/graalvm-community-jdk-25.0.2_linux-aarch64_bin.tar.gz
-      graalvm-community-jdk-25.0.2_linux-x64_bin.tar.gz: https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-25.0.2/graalvm-community-jdk-25.0.2_linux-x64_bin.tar.gz
-    script:
-      args:
-        url: github://graalvm/graalvm-ce-builds
-        regex: '"tag_name":\s*"jdk-(?<version>[^"]+)"'
-        gh:
-          assets_jsonpath: $.assets[?(@.name =~ /graalvm-community-jdk-[\d.]+_linux-(x64|aarch64)_bin\.tar\.gz$/i)]
-      name: appfork-check-update
   windows:
     version: 25.0.2
-    url:
-      graalvm-community-jdk-25.0.2_windows-x64_bin.zip: https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-25.0.2/graalvm-community-jdk-25.0.2_windows-x64_bin.zip
-    script:
-      args:
-        url: github://graalvm/graalvm-ce-builds
-        regex: '"tag_name":\s*"jdk-(?<version>[^"]+)"'
-        gh:
-          assets_jsonpath: $.assets[?(@.name =~ /graalvm-community-jdk-[\d.]+_windows-x64_bin\.zip$/i)]
-      name: appfork-check-update
+    artifacts:
+      - name: graalvm-community-jdk-25.0.2_windows-x64_bin.zip
+        url: https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-25.0.2/graalvm-community-jdk-25.0.2_windows-x64_bin.zip
+        arch: x64
+        type: zip
+  linux:
+    version: 25.0.2
+    artifacts:
+      - name: graalvm-community-jdk-25.0.2_linux-aarch64_bin.tar.gz
+        url: https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-25.0.2/graalvm-community-jdk-25.0.2_linux-aarch64_bin.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: graalvm-community-jdk-25.0.2_linux-x64_bin.tar.gz
+        url: https://github.com/graalvm/graalvm-ce-builds/releases/download/jdk-25.0.2/graalvm-community-jdk-25.0.2_linux-x64_bin.tar.gz
+        arch: x64
+        type: tar.gz
+checkver:
+  type: github-release
+  repo: graalvm/graalvm-ce-builds
+  tagRegex: jdk-(?<version>[^"]+)
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - assetPattern: (?i)graalvm-community-jdk-[\d.]+_windows-x64_bin\.zip$
+    linux:
+      - assetPattern: (?i)graalvm-community-jdk-[\d.]+_linux-(x64|aarch64)_bin\.tar\.gz$
+  checksum:
+    type: github-asset-digest

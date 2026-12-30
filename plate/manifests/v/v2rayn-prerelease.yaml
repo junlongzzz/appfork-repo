@@ -1,3 +1,4 @@
+id: v2rayn-prerelease
 name: v2rayN (Pre-release)
 author: 2dust
 homepage: https://github.com/2dust/v2rayN
@@ -6,43 +7,91 @@ logo: https://raw.githubusercontent.com/2dust/v2rayN/master/v2rayN/v2rayN/Resour
 categories:
   - network
 platforms:
-  linux:
-    version: 8.0.7
-    url:
-      v2rayN-linux-64-aot.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-aot.zip
-      v2rayN-linux-64-WebAPI-update.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-WebAPI-update.zip
-      v2rayN-linux-64-WebAPI.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-WebAPI.zip
-      v2rayN-linux-64.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64.zip
-      v2rayN-linux-arm64-aot.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-aot.zip
-      v2rayN-linux-arm64-WebAPI-update.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-WebAPI-update.zip
-      v2rayN-linux-arm64-WebAPI.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-WebAPI.zip
-      v2rayN-linux-arm64.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64.zip
-    script:
-      args:
-        url: github://2dust/v2rayN
-        gh:
-          prerelease: true
-          assets_jsonpath: $.assets[?(@.name =~ /.*-linux-.*(.zip|.7z)/i)]
-      name: appfork-check-update
   windows:
     version: 8.0.7
-    url:
-      v2rayN-windows-64-desktop-aot.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-desktop-aot.zip
-      v2rayN-windows-64-desktop.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-desktop.zip
-      v2rayN-windows-64-WebAPI-update.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-WebAPI-update.zip
-      v2rayN-windows-64-WebAPI.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-WebAPI.zip
-      v2rayN-windows-64.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64.zip
-      v2rayN-windows-86-desktop.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-86-desktop.zip
-      v2rayN-windows-86.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-86.zip
-      v2rayN-windows-arm64-desktop-aot.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-desktop-aot.zip
-      v2rayN-windows-arm64-desktop.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-desktop.zip
-      v2rayN-windows-arm64-WebAPI-update.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-WebAPI-update.zip
-      v2rayN-windows-arm64-WebAPI.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-WebAPI.zip
-      v2rayN-windows-arm64.zip: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64.zip
-    script:
-      args:
-        url: github://2dust/v2rayN
-        gh:
-          prerelease: true
-          assets_jsonpath: $.assets[?(@.name =~ /.*-windows-.*(.zip|.7z)/i)]
-      name: appfork-check-update
+    artifacts:
+      - name: v2rayN-windows-64-desktop-aot.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-desktop-aot.zip
+        type: zip
+      - name: v2rayN-windows-64-desktop.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-desktop.zip
+        type: zip
+      - name: v2rayN-windows-64-WebAPI-update.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-WebAPI-update.zip
+        type: zip
+      - name: v2rayN-windows-64-WebAPI.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-WebAPI.zip
+        type: zip
+      - name: v2rayN-windows-64.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64.zip
+        type: zip
+      - name: v2rayN-windows-86-desktop.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-86-desktop.zip
+        type: zip
+      - name: v2rayN-windows-86.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-86.zip
+        type: zip
+      - name: v2rayN-windows-arm64-desktop-aot.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-desktop-aot.zip
+        arch: arm64
+        type: zip
+      - name: v2rayN-windows-arm64-desktop.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-desktop.zip
+        arch: arm64
+        type: zip
+      - name: v2rayN-windows-arm64-WebAPI-update.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-WebAPI-update.zip
+        arch: arm64
+        type: zip
+      - name: v2rayN-windows-arm64-WebAPI.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-WebAPI.zip
+        arch: arm64
+        type: zip
+      - name: v2rayN-windows-arm64.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64.zip
+        arch: arm64
+        type: zip
+  linux:
+    version: 8.0.7
+    artifacts:
+      - name: v2rayN-linux-64-aot.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-aot.zip
+        type: zip
+      - name: v2rayN-linux-64-WebAPI-update.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-WebAPI-update.zip
+        type: zip
+      - name: v2rayN-linux-64-WebAPI.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-WebAPI.zip
+        type: zip
+      - name: v2rayN-linux-64.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64.zip
+        type: zip
+      - name: v2rayN-linux-arm64-aot.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-aot.zip
+        arch: arm64
+        type: zip
+      - name: v2rayN-linux-arm64-WebAPI-update.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-WebAPI-update.zip
+        arch: arm64
+        type: zip
+      - name: v2rayN-linux-arm64-WebAPI.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-WebAPI.zip
+        arch: arm64
+        type: zip
+      - name: v2rayN-linux-arm64.zip
+        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: github-release
+  repo: 2dust/v2rayN
+  prerelease: true
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - assetPattern: (?i).*-windows-.*(.zip|.7z)
+    linux:
+      - assetPattern: (?i).*-linux-.*(.zip|.7z)
+  checksum:
+    type: github-asset-digest

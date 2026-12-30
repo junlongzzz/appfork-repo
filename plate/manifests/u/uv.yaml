@@ -1,3 +1,4 @@
+id: uv
 name: uv
 author: Astral
 homepage: https://github.com/astral-sh/uv
@@ -8,12 +9,27 @@ categories:
 platforms:
   windows:
     version: 0.14.0
-    url:
-      - https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip
-      - https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-pc-windows-msvc.zip
-script:
-  args:
-    autoupdate:
-      - https://github.com/astral-sh/uv/releases/download/${version}/uv-x86_64-pc-windows-msvc.zip
-      - https://github.com/astral-sh/uv/releases/download/${version}/uv-aarch64-pc-windows-msvc.zip
-  name: appfork-check-update
+    artifacts:
+      - name: uv-x86_64-pc-windows-msvc.zip
+        url: https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip
+        arch: x64
+        type: zip
+      - name: uv-aarch64-pc-windows-msvc.zip
+        url: https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-pc-windows-msvc.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: github-release
+  repo: astral-sh/uv
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/astral-sh/uv/releases/download/${version}/uv-x86_64-pc-windows-msvc.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/astral-sh/uv/releases/download/${version}/uv-aarch64-pc-windows-msvc.zip
+        arch: arm64
+        type: zip
+  checksum:
+    type: github-asset-digest

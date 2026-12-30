@@ -1,3 +1,4 @@
+id: hoppscotch
 name: Hoppscotch
 author: Open Source Software
 homepage: https://hoppscotch.com
@@ -8,13 +9,25 @@ categories:
 platforms:
   windows:
     version: 26.11.1-0
-    url:
-      - https://github.com/hoppscotch/releases/releases/download/v26.11.1-0/Hoppscotch_win_x64.msi
-      - https://hoppscotch.io
-script:
-  args:
-    autoupdate:
-      - https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_win_x64.msi
-      - https://hoppscotch.io
-    url: github://hoppscotch/releases
-  name: appfork-check-update
+    artifacts:
+      - name: Hoppscotch_win_x64.msi
+        url: https://github.com/hoppscotch/releases/releases/download/v26.11.1-0/Hoppscotch_win_x64.msi
+        arch: x64
+        type: msi
+      - name: hoppscotch.io
+        url: https://hoppscotch.io
+        type: other
+checkver:
+  type: github-release
+  repo: hoppscotch/releases
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_win_x64.msi
+        arch: x64
+        type: msi
+      - url: https://hoppscotch.io
+        type: other
+  checksum:
+    type: github-asset-digest

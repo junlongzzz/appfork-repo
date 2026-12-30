@@ -1,3 +1,4 @@
+id: mihomo
 name: Mihomo
 author: MetaCubeX
 homepage: https://github.com/MetaCubeX/mihomo
@@ -8,16 +9,34 @@ categories:
 platforms:
   windows:
     version: 1.19.36
-    url:
-      - https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-windows-amd64-v1.19.36.zip
-      - https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-windows-amd64-compatible-v1.19.36.zip
-      - https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-windows-arm64-v1.19.36.zip
-script:
-  args:
-    autoupdate:
-      - https://github.com/MetaCubeX/mihomo/releases/download/v${version}/mihomo-windows-amd64-v${version}.zip
-      - https://github.com/MetaCubeX/mihomo/releases/download/v${version}/mihomo-windows-amd64-compatible-v${version}.zip
-      - https://github.com/MetaCubeX/mihomo/releases/download/v${version}/mihomo-windows-arm64-v${version}.zip
-    _url: https://github.com/MetaCubeX/mihomo/releases/latest/download/version.txt
-    _regex: v(?<version>[\d.]+)
-  name: appfork-check-update
+    artifacts:
+      - name: mihomo-windows-amd64-v1.19.36.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-windows-amd64-v1.19.36.zip
+        arch: x64
+        type: zip
+      - name: mihomo-windows-amd64-compatible-v1.19.36.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-windows-amd64-compatible-v1.19.36.zip
+        arch: x64
+        type: zip
+      - name: mihomo-windows-arm64-v1.19.36.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-windows-arm64-v1.19.36.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: http
+  url: https://github.com/MetaCubeX/mihomo/releases/latest/download/version.txt
+  extract:
+    regex: v(?<version>[\d.]+)
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/MetaCubeX/mihomo/releases/download/v${version}/mihomo-windows-amd64-v${version}.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/MetaCubeX/mihomo/releases/download/v${version}/mihomo-windows-amd64-compatible-v${version}.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/MetaCubeX/mihomo/releases/download/v${version}/mihomo-windows-arm64-v${version}.zip
+        arch: arm64
+        type: zip

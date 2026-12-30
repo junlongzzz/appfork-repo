@@ -1,3 +1,4 @@
+id: task
 name: Task
 author: open source project
 homepage: https://taskfile.dev
@@ -8,17 +9,41 @@ categories:
 platforms:
   windows:
     version: 3.55.0
-    url:
-      task_windows_amd64.zip: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_amd64.zip
-      task_windows_386.zip: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_386.zip
-      task_windows_arm64.zip: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm64.zip
-      task_windows_arm.zip: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm.zip
-script:
-  args:
-    url: github://go-task/task
-    autoupdate:
-      task_windows_amd64.zip: https://github.com/go-task/task/releases/download/v${version}/task_windows_amd64.zip
-      task_windows_386.zip: https://github.com/go-task/task/releases/download/v${version}/task_windows_386.zip
-      task_windows_arm64.zip: https://github.com/go-task/task/releases/download/v${version}/task_windows_arm64.zip
-      task_windows_arm.zip: https://github.com/go-task/task/releases/download/v${version}/task_windows_arm.zip
-  name: appfork-check-update
+    artifacts:
+      - name: task_windows_amd64.zip
+        url: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_amd64.zip
+        arch: x64
+        type: zip
+      - name: task_windows_386.zip
+        url: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_386.zip
+        type: zip
+      - name: task_windows_arm64.zip
+        url: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm64.zip
+        arch: arm64
+        type: zip
+      - name: task_windows_arm.zip
+        url: https://github.com/go-task/task/releases/download/v3.55.0/task_windows_arm.zip
+        type: zip
+checkver:
+  type: github-release
+  repo: go-task/task
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: task_windows_amd64.zip
+        url: https://github.com/go-task/task/releases/download/v${version}/task_windows_amd64.zip
+        arch: x64
+        type: zip
+      - name: task_windows_386.zip
+        url: https://github.com/go-task/task/releases/download/v${version}/task_windows_386.zip
+        type: zip
+      - name: task_windows_arm64.zip
+        url: https://github.com/go-task/task/releases/download/v${version}/task_windows_arm64.zip
+        arch: arm64
+        type: zip
+      - name: task_windows_arm.zip
+        url: https://github.com/go-task/task/releases/download/v${version}/task_windows_arm.zip
+        type: zip
+  checksum:
+    type: github-asset-digest

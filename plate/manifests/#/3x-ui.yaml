@@ -1,3 +1,4 @@
+id: 3x-ui
 name: 3X-UI
 author: MHSanaei
 homepage: https://github.com/MHSanaei/3x-ui
@@ -8,12 +9,27 @@ categories:
 platforms:
   linux:
     version: 3.13.5
-    url:
-      - https://github.com/MHSanaei/3x-ui/releases/download/v3.13.5/x-ui-linux-amd64.tar.gz
-      - https://github.com/MHSanaei/3x-ui/releases/download/v3.13.5/x-ui-linux-arm64.tar.gz
-script:
-  args:
-    autoupdate:
-      - https://github.com/MHSanaei/3x-ui/releases/download/v${version}/x-ui-linux-amd64.tar.gz
-      - https://github.com/MHSanaei/3x-ui/releases/download/v${version}/x-ui-linux-arm64.tar.gz
-  name: appfork-check-update
+    artifacts:
+      - name: x-ui-linux-amd64.tar.gz
+        url: https://github.com/MHSanaei/3x-ui/releases/download/v3.13.5/x-ui-linux-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: x-ui-linux-arm64.tar.gz
+        url: https://github.com/MHSanaei/3x-ui/releases/download/v3.13.5/x-ui-linux-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+checkver:
+  type: github-release
+  repo: MHSanaei/3x-ui
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    linux:
+      - url: https://github.com/MHSanaei/3x-ui/releases/download/v${version}/x-ui-linux-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - url: https://github.com/MHSanaei/3x-ui/releases/download/v${version}/x-ui-linux-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+  checksum:
+    type: github-asset-digest

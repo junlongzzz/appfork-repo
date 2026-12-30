@@ -1,3 +1,4 @@
+id: ollama
 name: Ollama
 author: Ollama
 homepage: https://ollama.com
@@ -8,15 +9,32 @@ categories:
 platforms:
   windows:
     version: 0.40.26
-    url:
-      - https://github.com/ollama/ollama/releases/download/v0.40.26/OllamaSetup.exe
-      - https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-amd64.zip
-      - https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-arm64.zip
-script:
-  args:
-    autoupdate:
-      - https://github.com/ollama/ollama/releases/download/v${version}/OllamaSetup.exe
-      - https://github.com/ollama/ollama/releases/download/v${version}/ollama-windows-amd64.zip
-      - https://github.com/ollama/ollama/releases/download/v${version}/ollama-windows-arm64.zip
-    url: github://ollama/ollama
-  name: appfork-check-update
+    artifacts:
+      - name: OllamaSetup.exe
+        url: https://github.com/ollama/ollama/releases/download/v0.40.26/OllamaSetup.exe
+        type: exe
+      - name: ollama-windows-amd64.zip
+        url: https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: ollama-windows-arm64.zip
+        url: https://github.com/ollama/ollama/releases/download/v0.40.26/ollama-windows-arm64.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: github-release
+  repo: ollama/ollama
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/ollama/ollama/releases/download/v${version}/OllamaSetup.exe
+        type: exe
+      - url: https://github.com/ollama/ollama/releases/download/v${version}/ollama-windows-amd64.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/ollama/ollama/releases/download/v${version}/ollama-windows-arm64.zip
+        arch: arm64
+        type: zip
+  checksum:
+    type: github-asset-digest

@@ -1,3 +1,4 @@
+id: yaak
 name: Yaak
 author: Mountain Loop Labs
 homepage: https://yaak.app
@@ -8,13 +9,27 @@ categories:
 platforms:
   windows:
     version: 2026.9.1
-    url:
-      - https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_x64-setup.exe
-      - https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_arm64-setup.exe
-script:
-  args:
-    url: github://mountain-loop/yaak
-    autoupdate:
-      - https://github.com/mountain-loop/yaak/releases/download/v${version}/Yaak_${version}_x64-setup.exe
-      - https://github.com/mountain-loop/yaak/releases/download/v${version}/Yaak_${version}_arm64-setup.exe
-  name: appfork-check-update
+    artifacts:
+      - name: Yaak_2026.9.1_x64-setup.exe
+        url: https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_x64-setup.exe
+        arch: x64
+        type: exe
+      - name: Yaak_2026.9.1_arm64-setup.exe
+        url: https://github.com/mountain-loop/yaak/releases/download/v2026.9.1/Yaak_2026.9.1_arm64-setup.exe
+        arch: arm64
+        type: exe
+checkver:
+  type: github-release
+  repo: mountain-loop/yaak
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/mountain-loop/yaak/releases/download/v${version}/Yaak_${version}_x64-setup.exe
+        arch: x64
+        type: exe
+      - url: https://github.com/mountain-loop/yaak/releases/download/v${version}/Yaak_${version}_arm64-setup.exe
+        arch: arm64
+        type: exe
+  checksum:
+    type: github-asset-digest

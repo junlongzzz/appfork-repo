@@ -1,3 +1,4 @@
+id: typora
 name: Typora
 author: appmakes Team
 homepage: https://typoraio.cn
@@ -6,12 +7,26 @@ logo: https://typoraio.cn/img/favicon-128.png
 categories:
   - reading
 platforms:
-  linux:
-    version: 1.14.9
-    url: https://download2.typoraio.cn/linux/Typora-linux-x64-1.14.9.tar.gz
-  mac:
-    version: 1.14.18
-    url: https://download2.typoraio.cn/mac/Typora-1.14.18.dmg
   windows:
     version: 1.14.18
-    url: https://download2.typoraio.cn/windows/typora-setup-x64-1.14.18.exe
+    artifacts:
+      - name: 下载
+        url: https://download2.typoraio.cn/windows/typora-setup-x64-1.14.18.exe
+        arch: x64
+        type: exe
+  linux:
+    version: 1.14.9
+    artifacts:
+      - name: 下载
+        url: https://download2.typoraio.cn/linux/Typora-linux-x64-1.14.9.tar.gz
+        arch: x64
+        type: tar.gz
+  mac:
+    version: 1.14.18
+    artifacts:
+      - name: 下载
+        url: https://download2.typoraio.cn/mac/Typora-1.14.18.dmg
+        type: dmg
+checkver:
+  type: script
+  script: typora

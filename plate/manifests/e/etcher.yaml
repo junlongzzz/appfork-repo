@@ -1,3 +1,4 @@
+id: etcher
 name: Etcher
 author: Balena
 homepage: https://etcher.balena.io
@@ -10,13 +11,25 @@ categories:
 platforms:
   windows:
     version: 2.1.12
-    url:
-      - https://github.com/balena-io/etcher/releases/download/v2.1.12/balenaEtcher-2.1.12.Setup.exe
-      - https://github.com/balena-io/etcher/releases/download/v2.1.12/balenaEtcher-win32-x64-2.1.12.zip
-script:
-  args:
-    url: github://balena-io/etcher
-    autoupdate:
-      - https://github.com/balena-io/etcher/releases/download/v${version}/balenaEtcher-${version}.Setup.exe
-      - https://github.com/balena-io/etcher/releases/download/v${version}/balenaEtcher-win32-x64-${version}.zip
-  name: appfork-check-update
+    artifacts:
+      - name: balenaEtcher-2.1.12.Setup.exe
+        url: https://github.com/balena-io/etcher/releases/download/v2.1.12/balenaEtcher-2.1.12.Setup.exe
+        type: exe
+      - name: balenaEtcher-win32-x64-2.1.12.zip
+        url: https://github.com/balena-io/etcher/releases/download/v2.1.12/balenaEtcher-win32-x64-2.1.12.zip
+        arch: x64
+        type: zip
+checkver:
+  type: github-release
+  repo: balena-io/etcher
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/balena-io/etcher/releases/download/v${version}/balenaEtcher-${version}.Setup.exe
+        type: exe
+      - url: https://github.com/balena-io/etcher/releases/download/v${version}/balenaEtcher-win32-x64-${version}.zip
+        arch: x64
+        type: zip
+  checksum:
+    type: github-asset-digest

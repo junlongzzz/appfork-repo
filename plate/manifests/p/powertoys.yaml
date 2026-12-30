@@ -1,3 +1,4 @@
+id: powertoys
 name: PowerToys
 author: 微软Microsoft
 homepage: https://github.com/microsoft/PowerToys
@@ -7,19 +8,51 @@ categories:
 platforms:
   windows:
     version: 0.103.3622
-    url:
-      PowerToysSetup-0.103.3622-x64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysSetup-0.103.3622-x64.exe
-      PowerToysSetup-0.103.3622-arm64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysSetup-0.103.3622-arm64.exe
-      PowerToysUserSetup-0.103.3622-x64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysUserSetup-0.103.3622-x64.exe
-      PowerToysUserSetup-0.103.3622-arm64.exe: https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysUserSetup-0.103.3622-arm64.exe
-      Get it on Microsoft Store: https://aka.ms/getPowertoys
-script:
-  args:
-    autoupdate:
-      PowerToysSetup-${version}-x64.exe: https://github.com/microsoft/PowerToys/releases/download/v${version}/PowerToysSetup-${version}-x64.exe
-      PowerToysSetup-${version}-arm64.exe: https://github.com/microsoft/PowerToys/releases/download/v${version}/PowerToysSetup-${version}-arm64.exe
-      PowerToysUserSetup-${version}-x64.exe: https://github.com/microsoft/PowerToys/releases/download/v${version}/PowerToysUserSetup-${version}-x64.exe
-      PowerToysUserSetup-${version}-arm64.exe: https://github.com/microsoft/PowerToys/releases/download/v${version}/PowerToysUserSetup-${version}-arm64.exe
-      Get it on Microsoft Store: https://aka.ms/getPowertoys
-    url: gh://microsoft/PowerToys
-  name: appfork-check-update
+    artifacts:
+      - name: PowerToysSetup-0.103.3622-x64.exe
+        url: https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysSetup-0.103.3622-x64.exe
+        arch: x64
+        type: exe
+      - name: PowerToysSetup-0.103.3622-arm64.exe
+        url: https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysSetup-0.103.3622-arm64.exe
+        arch: arm64
+        type: exe
+      - name: PowerToysUserSetup-0.103.3622-x64.exe
+        url: https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysUserSetup-0.103.3622-x64.exe
+        arch: x64
+        type: exe
+      - name: PowerToysUserSetup-0.103.3622-arm64.exe
+        url: https://github.com/microsoft/PowerToys/releases/download/v0.103.3622/PowerToysUserSetup-0.103.3622-arm64.exe
+        arch: arm64
+        type: exe
+      - name: Get it on Microsoft Store
+        url: https://aka.ms/getPowertoys
+        type: other
+checkver:
+  type: github-release
+  repo: microsoft/PowerToys
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: PowerToysSetup-${version}-x64.exe
+        url: https://github.com/microsoft/PowerToys/releases/download/v${version}/PowerToysSetup-${version}-x64.exe
+        arch: x64
+        type: exe
+      - name: PowerToysSetup-${version}-arm64.exe
+        url: https://github.com/microsoft/PowerToys/releases/download/v${version}/PowerToysSetup-${version}-arm64.exe
+        arch: arm64
+        type: exe
+      - name: PowerToysUserSetup-${version}-x64.exe
+        url: https://github.com/microsoft/PowerToys/releases/download/v${version}/PowerToysUserSetup-${version}-x64.exe
+        arch: x64
+        type: exe
+      - name: PowerToysUserSetup-${version}-arm64.exe
+        url: https://github.com/microsoft/PowerToys/releases/download/v${version}/PowerToysUserSetup-${version}-arm64.exe
+        arch: arm64
+        type: exe
+      - name: Get it on Microsoft Store
+        url: https://aka.ms/getPowertoys
+        type: other
+  checksum:
+    type: github-asset-digest

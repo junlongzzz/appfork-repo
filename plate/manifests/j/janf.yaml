@@ -1,3 +1,4 @@
+id: janf
 name: ja-netfilter
 author: ja-netfilter
 homepage: https://gitee.com/ja-netfilter/ja-netfilter
@@ -7,9 +8,16 @@ categories:
 platforms:
   other:
     version: 2025.3.0
-    url: https://gitee.com/ja-netfilter/ja-netfilter/releases/download/2025.3.0/ja-netfilter-2025.3.0.zip
-script:
-  args:
-    autoupdate: https://gitee.com/ja-netfilter/ja-netfilter/releases/download/${version}/ja-netfilter-${version}.zip
-    url: gitee://ja-netfilter/ja-netfilter
-  name: appfork-check-update
+    artifacts:
+      - name: 下载
+        url: https://gitee.com/ja-netfilter/ja-netfilter/releases/download/2025.3.0/ja-netfilter-2025.3.0.zip
+        type: zip
+checkver:
+  type: gitee-release
+  repo: ja-netfilter/ja-netfilter
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    other:
+      - url: https://gitee.com/ja-netfilter/ja-netfilter/releases/download/${version}/ja-netfilter-${version}.zip
+        type: zip

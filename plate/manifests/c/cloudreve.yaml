@@ -1,3 +1,4 @@
+id: cloudreve
 name: Cloudreve
 author: Cloudreve
 homepage: https://github.com/cloudreve/Cloudreve
@@ -6,27 +7,51 @@ logo: https://cloudreve.org/favicon.ico
 categories:
   - network
 platforms:
-  linux:
-    version: 4.20.0
-    url:
-      cloudreve_4.20.0_linux_amd64.tar.gz: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_linux_amd64.tar.gz
-      cloudreve_4.20.0_linux_arm64.tar.gz: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_linux_arm64.tar.gz
-    script:
-      args:
-        autoupdate:
-          cloudreve_${version}_linux_amd64.tar.gz: https://github.com/cloudreve/Cloudreve/releases/download/${version}/cloudreve_${version}_linux_amd64.tar.gz
-          cloudreve_${version}_linux_arm64.tar.gz: https://github.com/cloudreve/Cloudreve/releases/download/${version}/cloudreve_${version}_linux_arm64.tar.gz
-        url: gh://cloudreve/Cloudreve
-      name: appfork-check-update
   windows:
     version: 4.20.0
-    url:
-      cloudreve_4.20.0_windows_amd64.zip: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_windows_amd64.zip
-      cloudreve_4.20.0_windows_arm64.zip: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_windows_arm64.zip
-    script:
-      args:
-        autoupdate:
-          cloudreve_${version}_windows_amd64.zip: https://github.com/cloudreve/Cloudreve/releases/download/${version}/cloudreve_${version}_windows_amd64.zip
-          cloudreve_${version}_windows_arm64.zip: https://github.com/cloudreve/Cloudreve/releases/download/${version}/cloudreve_${version}_windows_arm64.zip
-        url: gh://cloudreve/Cloudreve
-      name: appfork-check-update
+    artifacts:
+      - name: cloudreve_4.20.0_windows_amd64.zip
+        url: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_windows_amd64.zip
+        arch: x64
+        type: zip
+      - name: cloudreve_4.20.0_windows_arm64.zip
+        url: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_windows_arm64.zip
+        arch: arm64
+        type: zip
+  linux:
+    version: 4.20.0
+    artifacts:
+      - name: cloudreve_4.20.0_linux_amd64.tar.gz
+        url: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_linux_amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: cloudreve_4.20.0_linux_arm64.tar.gz
+        url: https://github.com/cloudreve/Cloudreve/releases/download/4.20.0/cloudreve_4.20.0_linux_arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+checkver:
+  type: github-release
+  repo: cloudreve/Cloudreve
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: cloudreve_${version}_windows_amd64.zip
+        url: https://github.com/cloudreve/Cloudreve/releases/download/${version}/cloudreve_${version}_windows_amd64.zip
+        arch: x64
+        type: zip
+      - name: cloudreve_${version}_windows_arm64.zip
+        url: https://github.com/cloudreve/Cloudreve/releases/download/${version}/cloudreve_${version}_windows_arm64.zip
+        arch: arm64
+        type: zip
+    linux:
+      - name: cloudreve_${version}_linux_amd64.tar.gz
+        url: https://github.com/cloudreve/Cloudreve/releases/download/${version}/cloudreve_${version}_linux_amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: cloudreve_${version}_linux_arm64.tar.gz
+        url: https://github.com/cloudreve/Cloudreve/releases/download/${version}/cloudreve_${version}_linux_arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+  checksum:
+    type: github-asset-digest

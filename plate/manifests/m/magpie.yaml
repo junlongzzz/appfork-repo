@@ -1,3 +1,4 @@
+id: magpie
 name: magpie
 author: yetone
 homepage: https://usemagpie.ai
@@ -8,37 +9,63 @@ categories:
 platforms:
   windows:
     version: 0.1.8056
-    url:
-      - https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-windows-amd64.exe
-      - https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-windows-arm64.exe
-    script:
-      name: appfork-check-update
-      args:
-        url: gh://yetone/magpie-releases
-        autoupdate:
-          - https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-windows-amd64.exe
-          - https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-windows-arm64.exe
-  mac:
-    version: 0.1.8056
-    url:
-      - https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-darwin-arm64.dmg
-      - https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-darwin-amd64.dmg
-    script:
-      name: appfork-check-update
-      args:
-        url: gh://yetone/magpie-releases
-        autoupdate:
-          - https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-darwin-arm64.dmg
-          - https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-darwin-amd64.dmg
+    artifacts:
+      - name: magpie-windows-amd64.exe
+        url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-windows-amd64.exe
+        arch: x64
+        type: exe
+      - name: magpie-windows-arm64.exe
+        url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-windows-arm64.exe
+        arch: arm64
+        type: exe
   linux:
     version: 0.1.8056
-    url:
-      - https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-linux-amd64
-      - https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-linux-arm64
-    script:
-      name: appfork-check-update
-      args:
-        url: gh://yetone/magpie-releases
-        autoupdate:
-          - https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-linux-amd64
-          - https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-linux-arm64
+    artifacts:
+      - name: magpie-linux-amd64
+        url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-linux-amd64
+        arch: x64
+        type: other
+      - name: magpie-linux-arm64
+        url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-linux-arm64
+        arch: arm64
+        type: other
+  mac:
+    version: 0.1.8056
+    artifacts:
+      - name: magpie-darwin-arm64.dmg
+        url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-darwin-arm64.dmg
+        arch: arm64
+        type: dmg
+      - name: magpie-darwin-amd64.dmg
+        url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8056/magpie-darwin-amd64.dmg
+        arch: x64
+        type: dmg
+checkver:
+  type: github-release
+  repo: yetone/magpie-releases
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-windows-amd64.exe
+        arch: x64
+        type: exe
+      - url: https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-windows-arm64.exe
+        arch: arm64
+        type: exe
+    linux:
+      - url: https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-linux-amd64
+        arch: x64
+        type: other
+      - url: https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-linux-arm64
+        arch: arm64
+        type: other
+    mac:
+      - url: https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-darwin-arm64.dmg
+        arch: arm64
+        type: dmg
+      - url: https://github.com/yetone/magpie-releases/releases/download/v${version}/magpie-darwin-amd64.dmg
+        arch: x64
+        type: dmg
+  checksum:
+    type: github-asset-digest

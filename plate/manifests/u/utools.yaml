@@ -1,3 +1,4 @@
+id: utools
 name: uTools
 author: 福州猿力信息科技有限公司
 homepage: https://www.u-tools.cn
@@ -6,40 +7,65 @@ logo: https://www.u-tools.cn/assets/favicon.png
 categories:
   - tools
 platforms:
-  linux:
-    version: 8.1.2
-    url:
-      - https://open.u-tools.cn/download/utools_8.1.2_amd64.deb
-    script:
-      args:
-        regex: utools_([\d.]+)_amd64\.deb
-        autoupdate:
-          - https://open.u-tools.cn/download/utools_${version}_amd64.deb
-        url: https://www.u-tools.cn/download/
-      name: appfork-check-update
-  mac:
-    version: 8.1.2
-    url:
-      - https://open.u-tools.cn/download/uTools-8.1.2.dmg
-      - https://open.u-tools.cn/download/uTools-8.1.2-arm64.dmg
-    script:
-      args:
-        regex: uTools-([\d.]+)(?:-arm64)?\.dmg
-        autoupdate:
-          - https://open.u-tools.cn/download/uTools-${version}.dmg
-          - https://open.u-tools.cn/download/uTools-${version}-arm64.dmg
-        url: https://www.u-tools.cn/download/
-      name: appfork-check-update
   windows:
     version: 8.1.2
-    url:
-      - https://open.u-tools.cn/download/uTools-8.1.2.exe
-      - https://open.u-tools.cn/download/uTools-8.1.2-ia32.exe
-    script:
-      args:
+    artifacts:
+      - name: uTools-8.1.2.exe
+        url: https://open.u-tools.cn/download/uTools-8.1.2.exe
+        type: exe
+      - name: uTools-8.1.2-ia32.exe
+        url: https://open.u-tools.cn/download/uTools-8.1.2-ia32.exe
+        type: exe
+    checkver:
+      type: http
+      url: https://www.u-tools.cn/download/
+      extract:
         regex: uTools-([\d.]+)(?:-ia32)?\.exe
-        autoupdate:
-          - https://open.u-tools.cn/download/uTools-${version}.exe
-          - https://open.u-tools.cn/download/uTools-${version}-ia32.exe
-        url: https://www.u-tools.cn/download/
-      name: appfork-check-update
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - url: https://open.u-tools.cn/download/uTools-${version}.exe
+          type: exe
+        - url: https://open.u-tools.cn/download/uTools-${version}-ia32.exe
+          type: exe
+  linux:
+    version: 8.1.2
+    artifacts:
+      - name: utools_8.1.2_amd64.deb
+        url: https://open.u-tools.cn/download/utools_8.1.2_amd64.deb
+        arch: x64
+        type: deb
+    checkver:
+      type: http
+      url: https://www.u-tools.cn/download/
+      extract:
+        regex: utools_([\d.]+)_amd64\.deb
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - url: https://open.u-tools.cn/download/utools_${version}_amd64.deb
+          arch: x64
+          type: deb
+  mac:
+    version: 8.1.2
+    artifacts:
+      - name: uTools-8.1.2.dmg
+        url: https://open.u-tools.cn/download/uTools-8.1.2.dmg
+        type: dmg
+      - name: uTools-8.1.2-arm64.dmg
+        url: https://open.u-tools.cn/download/uTools-8.1.2-arm64.dmg
+        arch: arm64
+        type: dmg
+    checkver:
+      type: http
+      url: https://www.u-tools.cn/download/
+      extract:
+        regex: uTools-([\d.]+)(?:-arm64)?\.dmg
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - url: https://open.u-tools.cn/download/uTools-${version}.dmg
+          type: dmg
+        - url: https://open.u-tools.cn/download/uTools-${version}-arm64.dmg
+          arch: arm64
+          type: dmg

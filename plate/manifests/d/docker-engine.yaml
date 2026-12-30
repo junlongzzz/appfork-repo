@@ -1,3 +1,4 @@
+id: docker-engine
 name: Docker Engine
 author: Docker Inc.
 homepage: https://www.docker.com
@@ -7,12 +8,12 @@ categories:
   - development
 platforms:
   linux:
-    version: docker-v29.10.2
-    url:
-      Install Docker Engine: https://docs.docker.com/engine/install/
-script:
-  args:
-    autoupdate:
-      Install Docker Engine: https://docs.docker.com/engine/install/
-    url: github://moby/moby
-  name: appfork-check-update
+    version: 29.10.2
+    artifacts:
+      - name: Install Docker Engine
+        url: https://docs.docker.com/engine/install/
+        type: other
+checkver:
+  type: github-release
+  repo: moby/moby
+  tagRegex: docker-v(?<version>.+)

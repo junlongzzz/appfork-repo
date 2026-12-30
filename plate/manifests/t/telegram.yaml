@@ -1,3 +1,4 @@
+id: telegram
 name: Telegram
 author: tdesktop Contributors
 homepage: https://telegram.org
@@ -6,31 +7,60 @@ logo: https://avatars.githubusercontent.com/u/6113871?s=200&v=4
 categories:
   - chat
 platforms:
-  android:
-    version: 13.5.0
-    url:
-      Apk Installer: https://telegram.org/dl/android/apk
-      Download from Google Play: https://telegram.org/dl/android
-    script:
-      args:
-        url: https://raw.githubusercontent.com/DrKLO/Telegram/master/gradle.properties
-        regex: APP_VERSION_NAME=([\d.]+)
-        autoupdate:
-          Apk Installer: https://telegram.org/dl/android/apk
-          Download from Google Play: https://telegram.org/dl/android
-      name: appfork-check-update
   windows:
     version: 7.6.0
-    url:
-      'Windows on ARM: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-portable-win-arm-7.6.0.zip
-      'Windows 64 bit: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-portable-win-x64-7.6.0.zip
-      'Windows 32 bit: Portable': https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-portable-win-x86-7.6.0.zip
-      'Windows on ARM: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-setup-win-arm-7.6.0.exe
-      'Windows 64 bit: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-setup-win-x64-7.6.0.exe
-      'Windows 32 bit: Installer': https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-setup-win-x86-7.6.0.exe
-    script:
-      args:
-        url: gh://telegramdesktop/tdesktop
-        gh:
-          assets_jsonpath: $.assets[?(@.label =~ /windows.*/i)]
-      name: appfork-check-update
+    artifacts:
+      - name: 'Windows on ARM: Portable'
+        url: https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-portable-win-arm-7.6.0.zip
+        type: zip
+      - name: 'Windows 64 bit: Portable'
+        url: https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-portable-win-x64-7.6.0.zip
+        arch: x64
+        type: zip
+      - name: 'Windows 32 bit: Portable'
+        url: https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-portable-win-x86-7.6.0.zip
+        arch: x86
+        type: zip
+      - name: 'Windows on ARM: Installer'
+        url: https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-setup-win-arm-7.6.0.exe
+        type: exe
+      - name: 'Windows 64 bit: Installer'
+        url: https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-setup-win-x64-7.6.0.exe
+        arch: x64
+        type: exe
+      - name: 'Windows 32 bit: Installer'
+        url: https://github.com/telegramdesktop/tdesktop/releases/download/v7.6.0/td-setup-win-x86-7.6.0.exe
+        arch: x86
+        type: exe
+    checkver:
+      type: github-release
+      repo: telegramdesktop/tdesktop
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - assetPattern: (?i)windows.*
+      checksum:
+        type: github-asset-digest
+  android:
+    version: 13.5.0
+    artifacts:
+      - name: Apk Installer
+        url: https://telegram.org/dl/android/apk
+        type: other
+      - name: Download from Google Play
+        url: https://telegram.org/dl/android
+        type: other
+    checkver:
+      type: http
+      url: https://raw.githubusercontent.com/DrKLO/Telegram/master/gradle.properties
+      extract:
+        regex: APP_VERSION_NAME=([\d.]+)
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - name: Apk Installer
+          url: https://telegram.org/dl/android/apk
+          type: other
+        - name: Download from Google Play
+          url: https://telegram.org/dl/android
+          type: other

@@ -1,3 +1,4 @@
+id: oracle-jdk-21
 name: Oracle JDK 21
 author: Oracle
 homepage: https://www.oracle.com/java/technologies/downloads/#java21
@@ -6,37 +7,83 @@ logo: https://avatars.githubusercontent.com/u/4430336?s=200&v=4
 categories:
   - development
 platforms:
-  linux:
-    version: 21.0.13.1
-    url:
-      x64 (tar.gz): https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.tar.gz
-      x64 (rpm): https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.rpm
-      x64 (deb): https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.deb
-      aarch64 (tar.gz): https://download.oracle.com/java/21/latest/jdk-21_linux-aarch64_bin.tar.gz
-      aarch64 (rpm): https://download.oracle.com/java/21/latest/jdk-21_linux-aarch64_bin.rpm
-    script:
-      args:
-        regex: Java SE Development Kit (21[\d.]+) downloads
-        autoupdate:
-          x64 (tar.gz): https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.tar.gz
-          x64 (rpm): https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.rpm
-          x64 (deb): https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.deb
-          aarch64 (tar.gz): https://download.oracle.com/java/21/latest/jdk-21_linux-aarch64_bin.tar.gz
-          aarch64 (rpm): https://download.oracle.com/java/21/latest/jdk-21_linux-aarch64_bin.rpm
-        url: https://www.oracle.com/java/technologies/downloads/
-      name: appfork-check-update
   windows:
     version: 21.0.13.1
-    url:
-      x64 (zip): https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.zip
-      x64 (exe): https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.exe
-      x64 (msi): https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.msi
-    script:
-      args:
-        regex: Java SE Development Kit (21[\d.]+) downloads
-        autoupdate:
-          x64 (zip): https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.zip
-          x64 (exe): https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.exe
-          x64 (msi): https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.msi
-        url: https://www.oracle.com/java/technologies/downloads/
-      name: appfork-check-update
+    artifacts:
+      - name: x64 (zip)
+        url: https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.zip
+        arch: x64
+        type: zip
+      - name: x64 (exe)
+        url: https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.exe
+        arch: x64
+        type: exe
+      - name: x64 (msi)
+        url: https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.msi
+        arch: x64
+        type: msi
+  linux:
+    version: 21.0.13.1
+    artifacts:
+      - name: x64 (tar.gz)
+        url: https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: x64 (rpm)
+        url: https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.rpm
+        arch: x64
+        type: rpm
+      - name: x64 (deb)
+        url: https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.deb
+        arch: x64
+        type: deb
+      - name: aarch64 (tar.gz)
+        url: https://download.oracle.com/java/21/latest/jdk-21_linux-aarch64_bin.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: aarch64 (rpm)
+        url: https://download.oracle.com/java/21/latest/jdk-21_linux-aarch64_bin.rpm
+        arch: arm64
+        type: rpm
+checkver:
+  type: http
+  url: https://www.oracle.com/java/technologies/downloads/
+  extract:
+    regex: Java SE Development Kit (21[\d.]+) downloads
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: x64 (zip)
+        url: https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.zip
+        arch: x64
+        type: zip
+      - name: x64 (exe)
+        url: https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.exe
+        arch: x64
+        type: exe
+      - name: x64 (msi)
+        url: https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.msi
+        arch: x64
+        type: msi
+    linux:
+      - name: x64 (tar.gz)
+        url: https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: x64 (rpm)
+        url: https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.rpm
+        arch: x64
+        type: rpm
+      - name: x64 (deb)
+        url: https://download.oracle.com/java/21/latest/jdk-21_linux-x64_bin.deb
+        arch: x64
+        type: deb
+      - name: aarch64 (tar.gz)
+        url: https://download.oracle.com/java/21/latest/jdk-21_linux-aarch64_bin.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: aarch64 (rpm)
+        url: https://download.oracle.com/java/21/latest/jdk-21_linux-aarch64_bin.rpm
+        arch: arm64
+        type: rpm

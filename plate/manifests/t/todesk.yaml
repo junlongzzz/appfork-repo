@@ -1,3 +1,4 @@
+id: todesk
 name: ToDesk
 author: 海南有趣科技有限公司
 homepage: https://www.todesk.com
@@ -6,29 +7,77 @@ logo: https://www.todesk.com/dist/img/71cec72.svg
 categories:
   - tools
 platforms:
-  android:
-    version: 4.8.1.3
-    url: https://dl.todesk.com/android/ToDesk_4.8.1.3.apk
-  linux:
-    version: 5.2.4.0
-    url:
-      todesk-v5.2.4.0-amd64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-amd64.deb
-      todesk-v5.2.4.0-x86_64.rpm: https://dl.todesk.com/linux/todesk-v5.2.4.0-x86_64.rpm
-      todesk-v5.2.4.0-uos-amd64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-uos-amd64.deb
-      todesk-v5.2.4.0-kylin-amd64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-kylin-amd64.deb
-      todesk-v5.2.4.0-nfschina-amd64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-nfschina-amd64.deb
-      todesk-v5.2.4.0-uos-arm64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-uos-arm64.deb
-      todesk-v5.2.4.0-kylin-arm64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-kylin-arm64.deb
-      todesk-v5.2.4.0-nfschina-arm64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-nfschina-arm64.deb
-      todesk-v5.2.4.0-arm64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-arm64.deb
-      todesk-v5.2.4.0-arm64.rpm: https://dl.todesk.com/linux/todesk-v5.2.4.0-arm64.rpm
-      todesk-v5.2.4.0-uos-hisi-arm64.deb: https://dl.todesk.com/linux/todesk-v5.2.4.0-uos-hisi-arm64.deb
-  mac:
-    version: 4.8.1.0
-    url: https://dl.todesk.com/macos/ToDesk_4.8.1.0.pkg
   windows:
     version: 5.5.3.0
-    url:
-      在线安装包: https://dl.todesk.com/windows/ToDesk.exe
-      离线安装包: https://dl.todesk.com/windows/ToDesk_Setup.exe
-      精简版: https://dl.todesk.com/windows/ToDesk_Lite.exe
+    artifacts:
+      - name: 在线安装包
+        url: https://dl.todesk.com/windows/ToDesk.exe
+        type: exe
+      - name: 离线安装包
+        url: https://dl.todesk.com/windows/ToDesk_Setup.exe
+        type: exe
+      - name: 精简版
+        url: https://dl.todesk.com/windows/ToDesk_Lite.exe
+        type: exe
+  linux:
+    version: 5.2.4.0
+    artifacts:
+      - name: todesk-v5.2.4.0-amd64.deb
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-amd64.deb
+        arch: x64
+        type: deb
+      - name: todesk-v5.2.4.0-x86_64.rpm
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-x86_64.rpm
+        arch: x64
+        type: rpm
+      - name: todesk-v5.2.4.0-uos-amd64.deb
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-uos-amd64.deb
+        arch: x64
+        type: deb
+      - name: todesk-v5.2.4.0-kylin-amd64.deb
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-kylin-amd64.deb
+        arch: x64
+        type: deb
+      - name: todesk-v5.2.4.0-nfschina-amd64.deb
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-nfschina-amd64.deb
+        arch: x64
+        type: deb
+      - name: todesk-v5.2.4.0-uos-arm64.deb
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-uos-arm64.deb
+        arch: arm64
+        type: deb
+      - name: todesk-v5.2.4.0-kylin-arm64.deb
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-kylin-arm64.deb
+        arch: arm64
+        type: deb
+      - name: todesk-v5.2.4.0-nfschina-arm64.deb
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-nfschina-arm64.deb
+        arch: arm64
+        type: deb
+      - name: todesk-v5.2.4.0-arm64.deb
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-arm64.deb
+        arch: arm64
+        type: deb
+      - name: todesk-v5.2.4.0-arm64.rpm
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-arm64.rpm
+        arch: arm64
+        type: rpm
+      - name: todesk-v5.2.4.0-uos-hisi-arm64.deb
+        url: https://dl.todesk.com/linux/todesk-v5.2.4.0-uos-hisi-arm64.deb
+        arch: arm64
+        type: deb
+  mac:
+    version: 4.8.1.0
+    artifacts:
+      - name: 下载
+        url: https://dl.todesk.com/macos/ToDesk_4.8.1.0.pkg
+        type: pkg
+  android:
+    version: 4.8.1.3
+    artifacts:
+      - name: 下载
+        url: https://dl.todesk.com/android/ToDesk_4.8.1.3.apk
+        type: apk
+checkver:
+  type: script
+  script: todesk

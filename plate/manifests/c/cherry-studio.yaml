@@ -1,3 +1,4 @@
+id: cherry-studio
 name: Cherry Studio
 author: Cherry Studio Team
 homepage: https://cherry-ai.com
@@ -8,17 +9,41 @@ categories:
 platforms:
   windows:
     version: 2.2.12
-    url:
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-x64-setup.exe
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-x64-portable.exe
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-arm64-setup.exe
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-arm64-portable.exe
-script:
-  name: appfork-check-update
-  args:
-    url: github://CherryHQ/cherry-studio
-    autoupdate:
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-x64-setup.exe
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-x64-portable.exe
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-arm64-setup.exe
-      - https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-arm64-portable.exe
+    artifacts:
+      - name: Cherry-Studio-2.2.12-x64-setup.exe
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-x64-setup.exe
+        arch: x64
+        type: exe
+      - name: Cherry-Studio-2.2.12-x64-portable.exe
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-x64-portable.exe
+        arch: x64
+        type: exe
+      - name: Cherry-Studio-2.2.12-arm64-setup.exe
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-arm64-setup.exe
+        arch: arm64
+        type: exe
+      - name: Cherry-Studio-2.2.12-arm64-portable.exe
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-arm64-portable.exe
+        arch: arm64
+        type: exe
+checkver:
+  type: github-release
+  repo: CherryHQ/cherry-studio
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-x64-setup.exe
+        arch: x64
+        type: exe
+      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-x64-portable.exe
+        arch: x64
+        type: exe
+      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-arm64-setup.exe
+        arch: arm64
+        type: exe
+      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-arm64-portable.exe
+        arch: arm64
+        type: exe
+  checksum:
+    type: github-asset-digest

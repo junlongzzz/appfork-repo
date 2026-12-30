@@ -1,3 +1,4 @@
+id: proxybridge
 name: ProxyBridge
 author: InterceptSuite
 homepage: https://github.com/InterceptSuite/ProxyBridge
@@ -6,33 +7,40 @@ logo: https://raw.githubusercontent.com/InterceptSuite/ProxyBridge/master/img/lo
 categories:
   - network
 platforms:
-  linux:
-    version: 4.2.0_Linux
-    url:
-      - https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-Linux-v4.2.0_Linux.tar.gz
-    script:
-      args:
-        url: github://InterceptSuite/ProxyBridge
-        autoupdate:
-          - https://github.com/InterceptSuite/ProxyBridge/releases/download/v${version}/ProxyBridge-Linux-v${version}.tar.gz
-      name: appfork-check-update
-  mac:
-    version: 4.2.0_Linux
-    url:
-      - https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-v4.2.0_Linux-Universal-Installer.pkg
-    script:
-      args:
-        url: github://InterceptSuite/ProxyBridge
-        autoupdate:
-          - https://github.com/InterceptSuite/ProxyBridge/releases/download/v${version}/ProxyBridge-v${version}-Universal-Installer.pkg
-      name: appfork-check-update
   windows:
     version: 4.2.0_Linux
-    url:
-      - https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-Setup-4.2.0_Linux.exe
-    script:
-      args:
-        url: github://InterceptSuite/ProxyBridge
-        autoupdate:
-          - https://github.com/InterceptSuite/ProxyBridge/releases/download/v${version}/ProxyBridge-Setup-${version}.exe
-      name: appfork-check-update
+    artifacts:
+      - name: ProxyBridge-Setup-4.2.0_Linux.exe
+        url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-Setup-4.2.0_Linux.exe
+        type: exe
+  linux:
+    version: 4.2.0_Linux
+    artifacts:
+      - name: ProxyBridge-Linux-v4.2.0_Linux.tar.gz
+        url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-Linux-v4.2.0_Linux.tar.gz
+        type: tar.gz
+  mac:
+    version: 4.2.0_Linux
+    artifacts:
+      - name: ProxyBridge-v4.2.0_Linux-Universal-Installer.pkg
+        url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-v4.2.0_Linux-Universal-Installer.pkg
+        arch: universal
+        type: pkg
+checkver:
+  type: github-release
+  repo: InterceptSuite/ProxyBridge
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v${version}/ProxyBridge-Setup-${version}.exe
+        type: exe
+    linux:
+      - url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v${version}/ProxyBridge-Linux-v${version}.tar.gz
+        type: tar.gz
+    mac:
+      - url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v${version}/ProxyBridge-v${version}-Universal-Installer.pkg
+        arch: universal
+        type: pkg
+  checksum:
+    type: github-asset-digest

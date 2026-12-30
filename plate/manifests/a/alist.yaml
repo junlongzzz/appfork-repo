@@ -1,3 +1,4 @@
+id: alist
 name: AList
 author: AList
 homepage: https://alistgo.com
@@ -8,15 +9,32 @@ categories:
 platforms:
   windows:
     version: 3.70.0
-    url:
-      - https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-windows-amd64.zip
-      - https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-windows-arm64.zip
-      - https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-windows-386.zip
-script:
-  args:
-    url: github://AlistGo/alist
-    autoupdate:
-      - https://github.com/AlistGo/alist/releases/download/v${version}/alist-windows-amd64.zip
-      - https://github.com/AlistGo/alist/releases/download/v${version}/alist-windows-arm64.zip
-      - https://github.com/AlistGo/alist/releases/download/v${version}/alist-windows-386.zip
-  name: appfork-check-update
+    artifacts:
+      - name: alist-windows-amd64.zip
+        url: https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: alist-windows-arm64.zip
+        url: https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-windows-arm64.zip
+        arch: arm64
+        type: zip
+      - name: alist-windows-386.zip
+        url: https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-windows-386.zip
+        type: zip
+checkver:
+  type: github-release
+  repo: AlistGo/alist
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/AlistGo/alist/releases/download/v${version}/alist-windows-amd64.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/AlistGo/alist/releases/download/v${version}/alist-windows-arm64.zip
+        arch: arm64
+        type: zip
+      - url: https://github.com/AlistGo/alist/releases/download/v${version}/alist-windows-386.zip
+        type: zip
+  checksum:
+    type: github-asset-digest

@@ -1,3 +1,4 @@
+id: gui.for.singbox
 name: GUI.for.SingBox
 author: GUI-for-Cores
 homepage: https://gui-for-cores.github.io
@@ -8,15 +9,35 @@ categories:
 platforms:
   windows:
     version: 2.0.0-dev
-    url:
-      GUI.for.SingBox-windows-amd64.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v2.0.0-dev/GUI.for.SingBox-windows-amd64.exe
-      GUI.for.SingBox-windows-arm64.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v2.0.0-dev/GUI.for.SingBox-windows-arm64.exe
-      GUI.for.SingBox-windows-386.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v2.0.0-dev/GUI.for.SingBox-windows-386.exe
-script:
-  args:
-    autoupdate:
-      GUI.for.SingBox-windows-amd64.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v${version}/GUI.for.SingBox-windows-amd64.exe
-      GUI.for.SingBox-windows-arm64.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v${version}/GUI.for.SingBox-windows-arm64.exe
-      GUI.for.SingBox-windows-386.exe: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v${version}/GUI.for.SingBox-windows-386.exe
-    url: gh://GUI-for-Cores/GUI.for.SingBox
-  name: appfork-check-update
+    artifacts:
+      - name: GUI.for.SingBox-windows-amd64.exe
+        url: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v2.0.0-dev/GUI.for.SingBox-windows-amd64.exe
+        arch: x64
+        type: exe
+      - name: GUI.for.SingBox-windows-arm64.exe
+        url: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v2.0.0-dev/GUI.for.SingBox-windows-arm64.exe
+        arch: arm64
+        type: exe
+      - name: GUI.for.SingBox-windows-386.exe
+        url: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v2.0.0-dev/GUI.for.SingBox-windows-386.exe
+        type: exe
+checkver:
+  type: github-release
+  repo: GUI-for-Cores/GUI.for.SingBox
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: GUI.for.SingBox-windows-amd64.exe
+        url: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v${version}/GUI.for.SingBox-windows-amd64.exe
+        arch: x64
+        type: exe
+      - name: GUI.for.SingBox-windows-arm64.exe
+        url: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v${version}/GUI.for.SingBox-windows-arm64.exe
+        arch: arm64
+        type: exe
+      - name: GUI.for.SingBox-windows-386.exe
+        url: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v${version}/GUI.for.SingBox-windows-386.exe
+        type: exe
+  checksum:
+    type: github-asset-digest

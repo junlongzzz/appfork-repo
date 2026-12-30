@@ -1,3 +1,4 @@
+id: windows-terminal
 name: Windows Terminal
 author: 微软Microsoft
 homepage: https://github.com/microsoft/terminal
@@ -7,19 +8,49 @@ categories:
 platforms:
   windows:
     version: 1.25.3551.0
-    url:
-      x64-zip: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_x64.zip
-      x86-zip: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_x86.zip
-      arm64-zip: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_arm64.zip
-      msixbundle: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle
-      Get it on Microsoft Store: https://aka.ms/terminal
-script:
-  args:
-    autoupdate:
-      x64-zip: https://github.com/microsoft/terminal/releases/download/v${version}/Microsoft.WindowsTerminal_${version}_x64.zip
-      x86-zip: https://github.com/microsoft/terminal/releases/download/v${version}/Microsoft.WindowsTerminal_${version}_x86.zip
-      arm64-zip: https://github.com/microsoft/terminal/releases/download/v${version}/Microsoft.WindowsTerminal_${version}_arm64.zip
-      msixbundle: https://github.com/microsoft/terminal/releases/download/v${version}/Microsoft.WindowsTerminal_${version}_8wekyb3d8bbwe.msixbundle
-      Get it on Microsoft Store: https://aka.ms/terminal
-    url: gh://microsoft/terminal
-  name: appfork-check-update
+    artifacts:
+      - name: x64-zip
+        url: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_x64.zip
+        arch: x64
+        type: zip
+      - name: x86-zip
+        url: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_x86.zip
+        arch: x86
+        type: zip
+      - name: arm64-zip
+        url: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_arm64.zip
+        arch: arm64
+        type: zip
+      - name: msixbundle
+        url: https://github.com/microsoft/terminal/releases/download/v1.25.3551.0/Microsoft.WindowsTerminal_1.25.3551.0_8wekyb3d8bbwe.msixbundle
+        type: msix
+      - name: Get it on Microsoft Store
+        url: https://aka.ms/terminal
+        type: other
+checkver:
+  type: github-release
+  repo: microsoft/terminal
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: x64-zip
+        url: https://github.com/microsoft/terminal/releases/download/v${version}/Microsoft.WindowsTerminal_${version}_x64.zip
+        arch: x64
+        type: zip
+      - name: x86-zip
+        url: https://github.com/microsoft/terminal/releases/download/v${version}/Microsoft.WindowsTerminal_${version}_x86.zip
+        arch: x86
+        type: zip
+      - name: arm64-zip
+        url: https://github.com/microsoft/terminal/releases/download/v${version}/Microsoft.WindowsTerminal_${version}_arm64.zip
+        arch: arm64
+        type: zip
+      - name: msixbundle
+        url: https://github.com/microsoft/terminal/releases/download/v${version}/Microsoft.WindowsTerminal_${version}_8wekyb3d8bbwe.msixbundle
+        type: msix
+      - name: Get it on Microsoft Store
+        url: https://aka.ms/terminal
+        type: other
+  checksum:
+    type: github-asset-digest

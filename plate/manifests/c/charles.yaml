@@ -1,3 +1,4 @@
+id: charles
 name: Charles
 author: XK72
 homepage: https://www.charlesproxy.com
@@ -7,14 +8,27 @@ categories:
 platforms:
   windows:
     version: 5.2.4
-    url:
-      - https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4-win-x86_64.appx
-      - https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4-win-arm64.appx
-script:
-  args:
-    url: https://www.charlesproxy.com/download/
+    artifacts:
+      - name: charles-proxy-5.2.4-win-x86_64.appx
+        url: https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4-win-x86_64.appx
+        arch: x64
+        type: other
+      - name: charles-proxy-5.2.4-win-arm64.appx
+        url: https://www.charlesproxy.com/assets/release/5.2.4/charles-proxy-5.2.4-win-arm64.appx
+        arch: arm64
+        type: other
+checkver:
+  type: http
+  url: https://www.charlesproxy.com/download/
+  extract:
     regex: The latest version of Charles is ([\d.]+)\.
-    autoupdate:
-      - https://www.charlesproxy.com/assets/release/${version}/charles-proxy-${version}-win-x86_64.appx
-      - https://www.charlesproxy.com/assets/release/${version}/charles-proxy-${version}-win-arm64.appx
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://www.charlesproxy.com/assets/release/${version}/charles-proxy-${version}-win-x86_64.appx
+        arch: x64
+        type: other
+      - url: https://www.charlesproxy.com/assets/release/${version}/charles-proxy-${version}-win-arm64.appx
+        arch: arm64
+        type: other

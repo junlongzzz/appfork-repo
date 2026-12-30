@@ -1,3 +1,4 @@
+id: clion
 name: CLion
 author: JetBrains
 homepage: https://www.jetbrains.com/zh-cn/clion/
@@ -6,23 +7,41 @@ logo: https://resources.jetbrains.com/storage/logos/web/clion/clion.svg
 categories:
   - development
 platforms:
-  linux:
-    version: 2026.3.2.1(263.9005.122)
-    url:
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.tar.gz
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1.tar.gz
-  mac:
-    version: 2026.3.2.1(263.9005.122)
-    url:
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1.dmg
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.dmg
   windows:
     version: 2026.3.2.1(263.9005.122)
-    url:
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1.exe
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1.win.zip
-      - https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.exe
-script:
+    artifacts:
+      - name: CLion-2026.3.2.1.exe
+        url: https://download.jetbrains.com/cpp/CLion-2026.3.2.1.exe
+        type: exe
+      - name: CLion-2026.3.2.1.win.zip
+        url: https://download.jetbrains.com/cpp/CLion-2026.3.2.1.win.zip
+        type: zip
+      - name: CLion-2026.3.2.1-aarch64.exe
+        url: https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.exe
+        arch: arm64
+        type: exe
+  linux:
+    version: 2026.3.2.1(263.9005.122)
+    artifacts:
+      - name: CLion-2026.3.2.1-aarch64.tar.gz
+        url: https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: CLion-2026.3.2.1.tar.gz
+        url: https://download.jetbrains.com/cpp/CLion-2026.3.2.1.tar.gz
+        type: tar.gz
+  mac:
+    version: 2026.3.2.1(263.9005.122)
+    artifacts:
+      - name: CLion-2026.3.2.1.dmg
+        url: https://download.jetbrains.com/cpp/CLion-2026.3.2.1.dmg
+        type: dmg
+      - name: CLion-2026.3.2.1-aarch64.dmg
+        url: https://download.jetbrains.com/cpp/CLion-2026.3.2.1-aarch64.dmg
+        arch: arm64
+        type: dmg
+checkver:
+  type: script
+  script: jetbrains-product
   args:
     codes: CL
-  name: jetbrains-product

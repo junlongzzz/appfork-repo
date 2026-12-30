@@ -1,3 +1,4 @@
+id: unblockneteasemusic
 name: UnblockNeteaseMusic
 author: Unblock Netease Music 维护小组
 homepage: https://github.com/UnblockNeteaseMusic/server
@@ -5,27 +6,51 @@ description: Revive unavailable songs for Netease Cloud Music (Refactored & Enha
 categories:
   - music
 platforms:
-  linux:
-    version: 0.30.0
-    url:
-      amd64: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-linux-x64
-      arm64: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-linux-arm64
-    script:
-      args:
-        autoupdate:
-          amd64: https://github.com/UnblockNeteaseMusic/server/releases/download/v${version}/unblockneteasemusic-linux-x64
-          arm64: https://github.com/UnblockNeteaseMusic/server/releases/download/v${version}/unblockneteasemusic-linux-arm64
-        url: gh://UnblockNeteaseMusic/server
-      name: appfork-check-update
   windows:
     version: 0.30.0
-    url:
-      amd64: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-win-x64.exe
-      arm64: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-win-arm64.exe
-    script:
-      args:
-        autoupdate:
-          amd64: https://github.com/UnblockNeteaseMusic/server/releases/download/v${version}/unblockneteasemusic-win-x64.exe
-          arm64: https://github.com/UnblockNeteaseMusic/server/releases/download/v${version}/unblockneteasemusic-win-arm64.exe
-        url: gh://UnblockNeteaseMusic/server
-      name: appfork-check-update
+    artifacts:
+      - name: amd64
+        url: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-win-x64.exe
+        arch: x64
+        type: exe
+      - name: arm64
+        url: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-win-arm64.exe
+        arch: arm64
+        type: exe
+  linux:
+    version: 0.30.0
+    artifacts:
+      - name: amd64
+        url: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-linux-x64
+        arch: x64
+        type: other
+      - name: arm64
+        url: https://github.com/UnblockNeteaseMusic/server/releases/download/v0.30.0/unblockneteasemusic-linux-arm64
+        arch: arm64
+        type: other
+checkver:
+  type: github-release
+  repo: UnblockNeteaseMusic/server
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: amd64
+        url: https://github.com/UnblockNeteaseMusic/server/releases/download/v${version}/unblockneteasemusic-win-x64.exe
+        arch: x64
+        type: exe
+      - name: arm64
+        url: https://github.com/UnblockNeteaseMusic/server/releases/download/v${version}/unblockneteasemusic-win-arm64.exe
+        arch: arm64
+        type: exe
+    linux:
+      - name: amd64
+        url: https://github.com/UnblockNeteaseMusic/server/releases/download/v${version}/unblockneteasemusic-linux-x64
+        arch: x64
+        type: other
+      - name: arm64
+        url: https://github.com/UnblockNeteaseMusic/server/releases/download/v${version}/unblockneteasemusic-linux-arm64
+        arch: arm64
+        type: other
+  checksum:
+    type: github-asset-digest

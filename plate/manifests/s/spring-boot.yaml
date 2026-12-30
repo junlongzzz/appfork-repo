@@ -1,3 +1,4 @@
+id: spring-boot
 name: Spring Boot
 author: VMware, Inc.
 homepage: https://spring.io/projects/spring-boot
@@ -8,12 +9,12 @@ categories:
 platforms:
   other:
     version: 4.2.1
-    url:
-      Spring Initializr: https://start.spring.io
-script:
-  args:
+    artifacts:
+      - name: Spring Initializr
+        url: https://start.spring.io
+        type: other
+checkver:
+  type: http
+  url: https://repo1.maven.org/maven2/org/springframework/boot/spring-boot/maven-metadata.xml
+  extract:
     xpath: /metadata/versioning/release
-    other:
-      Spring Initializr: https://start.spring.io
-    url: https://repo1.maven.org/maven2/org/springframework/boot/spring-boot/maven-metadata.xml
-  name: appfork-check-update

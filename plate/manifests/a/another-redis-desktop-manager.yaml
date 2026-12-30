@@ -1,3 +1,4 @@
+id: another-redis-desktop-manager
 name: Another Redis Desktop Manager
 author: Qii <shiboqi123@gmail.com>
 homepage: https://github.com/qishibo/AnotherRedisDesktopManager
@@ -5,31 +6,51 @@ description: 🚀🚀🚀 更快、更好、更稳定的Redis桌面(GUI)管理�
 categories:
   - development
 platforms:
-  linux:
-    version: 1.7.6
-    url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage
-    script:
-      args:
-        autoupdate: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-linux-${version}-x86_64.AppImage
-        url: gh://qishibo/AnotherRedisDesktopManager
-      name: appfork-check-update
-  mac:
-    version: 1.7.6
-    url:
-      Intel Chip: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-x64.dmg
-      M1 Chip: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-arm64.dmg
-    script:
-      args:
-        autoupdate:
-          Intel Chip: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-mac-${version}-x64.dmg
-          M1 Chip: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-mac-${version}-arm64.dmg
-        url: gh://qishibo/AnotherRedisDesktopManager
-      name: appfork-check-update
   windows:
     version: 1.7.6
-    url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-win-1.7.6.exe
-    script:
-      args:
-        autoupdate: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-win-${version}.exe
-        url: gh://qishibo/AnotherRedisDesktopManager
-      name: appfork-check-update
+    artifacts:
+      - name: 下载
+        url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-win-1.7.6.exe
+        type: exe
+  linux:
+    version: 1.7.6
+    artifacts:
+      - name: 下载
+        url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage
+        arch: x64
+        type: appimage
+  mac:
+    version: 1.7.6
+    artifacts:
+      - name: Intel Chip
+        url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-x64.dmg
+        arch: x64
+        type: dmg
+      - name: M1 Chip
+        url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-mac-1.7.6-arm64.dmg
+        arch: arm64
+        type: dmg
+checkver:
+  type: github-release
+  repo: qishibo/AnotherRedisDesktopManager
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-win-${version}.exe
+        type: exe
+    linux:
+      - url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-linux-${version}-x86_64.AppImage
+        arch: x64
+        type: appimage
+    mac:
+      - name: Intel Chip
+        url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-mac-${version}-x64.dmg
+        arch: x64
+        type: dmg
+      - name: M1 Chip
+        url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v${version}/Another-Redis-Desktop-Manager-mac-${version}-arm64.dmg
+        arch: arm64
+        type: dmg
+  checksum:
+    type: github-asset-digest

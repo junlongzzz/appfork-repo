@@ -1,3 +1,4 @@
+id: jetbrains-toolbox
 name: JetBrains Toolbox App
 author: JetBrains
 homepage: https://www.jetbrains.com/zh-cn/toolbox-app/
@@ -6,22 +7,38 @@ logo: https://resources.jetbrains.com/storage/logos/web/toolbox/toolbox.svg
 categories:
   - development
 platforms:
-  linux:
-    version: 3.10.2.90612
-    url:
-      - https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612-arm64.tar.gz
-      - https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612.tar.gz
-  mac:
-    version: 3.10.2.90612
-    url:
-      - https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612.dmg
-      - https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612-arm64.dmg
   windows:
     version: 3.10.2.90612
-    url:
-      - https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612.exe
-      - https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612-arm64.exe
-script:
+    artifacts:
+      - name: jetbrains-toolbox-3.10.2.90612.exe
+        url: https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612.exe
+        type: exe
+      - name: jetbrains-toolbox-3.10.2.90612-arm64.exe
+        url: https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612-arm64.exe
+        arch: arm64
+        type: exe
+  linux:
+    version: 3.10.2.90612
+    artifacts:
+      - name: jetbrains-toolbox-3.10.2.90612-arm64.tar.gz
+        url: https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: jetbrains-toolbox-3.10.2.90612.tar.gz
+        url: https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612.tar.gz
+        type: tar.gz
+  mac:
+    version: 3.10.2.90612
+    artifacts:
+      - name: jetbrains-toolbox-3.10.2.90612.dmg
+        url: https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612.dmg
+        type: dmg
+      - name: jetbrains-toolbox-3.10.2.90612-arm64.dmg
+        url: https://download.jetbrains.com/toolbox/jetbrains-toolbox-3.10.2.90612-arm64.dmg
+        arch: arm64
+        type: dmg
+checkver:
+  type: script
+  script: jetbrains-product
   args:
     codes: TBA
-  name: jetbrains-product

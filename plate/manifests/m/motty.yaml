@@ -1,0 +1,158 @@
+id: motty
+name: Motty
+author: t8y2
+homepage: https://motty.page
+description: SSH、SFTP、端口转发、VNC/RDP、AI 助手与 MCP 集于一体的原生桌面应用，也可通过 Docker 在浏览器运行。
+logo: https://raw.githubusercontent.com/t8y2/motty/main/assets/icon.png
+categories:
+  - development
+  - network
+platforms:
+  windows:
+    version: 0.5.20
+    artifacts:
+      - name: Windows x64 Installer
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-windows-amd64-setup.exe
+        arch: x64
+        type: exe
+      - name: Windows x64 Portable
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: Windows arm64 Installer
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-windows-arm64-setup.exe
+        arch: arm64
+        type: exe
+      - name: Windows arm64 Portable
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-windows-arm64.zip
+        arch: arm64
+        type: zip
+  linux:
+    version: 0.5.20
+    artifacts:
+      - name: Linux x64 AppImage
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-linux-amd64.AppImage
+        arch: x64
+        type: appimage
+      - name: Linux x64 tar.gz
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-linux-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: Linux x64 deb
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty_0.5.20_amd64.deb
+        arch: x64
+        type: deb
+      - name: Linux x64 rpm
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-1.x86_64.rpm
+        arch: x64
+        type: rpm
+      - name: Linux arm64 AppImage
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-linux-arm64.AppImage
+        arch: arm64
+        type: appimage
+      - name: Linux arm64 tar.gz
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-linux-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: Linux arm64 deb
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty_0.5.20_arm64.deb
+        arch: arm64
+        type: deb
+      - name: Linux arm64 rpm
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-1.aarch64.rpm
+        arch: arm64
+        type: rpm
+  mac:
+    version: 0.5.20
+    artifacts:
+      - name: macOS x64 DMG
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-darwin-amd64.dmg
+        arch: x64
+        type: dmg
+      - name: macOS x64 ZIP
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-darwin-amd64.zip
+        arch: x64
+        type: zip
+      - name: macOS arm64 DMG
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-darwin-arm64.dmg
+        arch: arm64
+        type: dmg
+      - name: macOS arm64 ZIP
+        url: https://github.com/t8y2/motty/releases/download/v0.5.20/motty-0.5.20-darwin-arm64.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: github-release
+  repo: t8y2/motty
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: Windows x64 Installer
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-windows-amd64-setup.exe
+        arch: x64
+        type: exe
+      - name: Windows x64 Portable
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: Windows arm64 Installer
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-windows-arm64-setup.exe
+        arch: arm64
+        type: exe
+      - name: Windows arm64 Portable
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-windows-arm64.zip
+        arch: arm64
+        type: zip
+    linux:
+      - name: Linux x64 AppImage
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-linux-amd64.AppImage
+        arch: x64
+        type: appimage
+      - name: Linux x64 tar.gz
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-linux-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: Linux x64 deb
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty_${version}_amd64.deb
+        arch: x64
+        type: deb
+      - name: Linux x64 rpm
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-1.x86_64.rpm
+        arch: x64
+        type: rpm
+      - name: Linux arm64 AppImage
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-linux-arm64.AppImage
+        arch: arm64
+        type: appimage
+      - name: Linux arm64 tar.gz
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-linux-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: Linux arm64 deb
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty_${version}_arm64.deb
+        arch: arm64
+        type: deb
+      - name: Linux arm64 rpm
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-1.aarch64.rpm
+        arch: arm64
+        type: rpm
+    mac:
+      - name: macOS x64 DMG
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-darwin-amd64.dmg
+        arch: x64
+        type: dmg
+      - name: macOS x64 ZIP
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-darwin-amd64.zip
+        arch: x64
+        type: zip
+      - name: macOS arm64 DMG
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-darwin-arm64.dmg
+        arch: arm64
+        type: dmg
+      - name: macOS arm64 ZIP
+        url: https://github.com/t8y2/motty/releases/download/v${version}/motty-${version}-darwin-arm64.zip
+        arch: arm64
+        type: zip
+  checksum:
+    type: github-asset-digest

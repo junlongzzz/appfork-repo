@@ -36,6 +36,8 @@ jobs:
         run: mvn -B -DskipTests=true package --file pom.xml
 
       - name: Run updater
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           java -Djava.awt.headless=true \
                -Dfile.encoding=UTF-8 \

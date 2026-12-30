@@ -1,3 +1,4 @@
+id: tcping-windows
 name: Tcping
 author: Eli Fulkerson
 homepage: https://www.elifulkerson.com/projects/tcping.php
@@ -7,14 +8,29 @@ categories:
 platforms:
   windows:
     version: '0.39'
-    url:
-      64Bit: https://download.elifulkerson.com/files/tcping/0.39/x64/tcping64.exe
-      32Bit: https://download.elifulkerson.com/files/tcping/0.39/tcping.exe
-script:
-  args:
+    artifacts:
+      - name: 64Bit
+        url: https://download.elifulkerson.com/files/tcping/0.39/x64/tcping64.exe
+        arch: x64
+        type: exe
+      - name: 32Bit
+        url: https://download.elifulkerson.com/files/tcping/0.39/tcping.exe
+        arch: x86
+        type: exe
+checkver:
+  type: http
+  url: https://download.elifulkerson.com/files/tcping/current/
+  extract:
     regex: Index of /files/tcping/([\d.]+)
-    autoupdate:
-      64Bit: https://download.elifulkerson.com/files/tcping/${version}/x64/tcping64.exe
-      32Bit: https://download.elifulkerson.com/files/tcping/${version}/tcping.exe
-    url: https://download.elifulkerson.com/files/tcping/current/
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: 64Bit
+        url: https://download.elifulkerson.com/files/tcping/${version}/x64/tcping64.exe
+        arch: x64
+        type: exe
+      - name: 32Bit
+        url: https://download.elifulkerson.com/files/tcping/${version}/tcping.exe
+        arch: x86
+        type: exe

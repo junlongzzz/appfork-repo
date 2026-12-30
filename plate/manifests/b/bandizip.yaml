@@ -1,3 +1,4 @@
+id: bandizip
 name: Bandizip
 author: Bandisoft
 homepage: https://www.bandisoft.com/bandizip/
@@ -10,10 +11,18 @@ categories:
 platforms:
   windows:
     version: '8.03'
-    url: https://www.bandisoft.com/bandizip/dl.php?web
-script:
-  args:
+    artifacts:
+      - name: 下载
+        url: https://www.bandisoft.com/bandizip/dl.php?web
+        type: other
+checkver:
+  type: http
+  url: https://www.bandisoft.com/bandizip/history/
+  extract:
     regex: '>v([\d.]+)<'
-    windows: https://www.bandisoft.com/bandizip/dl.php?web
-    url: https://www.bandisoft.com/bandizip/history/
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://www.bandisoft.com/bandizip/dl.php?web
+        type: other

@@ -1,3 +1,4 @@
+id: dingtalk
 name: 钉钉
 author: 阿里巴巴集团
 homepage: https://www.dingtalk.com
@@ -8,9 +9,11 @@ categories:
 platforms:
   windows:
     version: 9.0.5.1029
-    url:
-      前往下载: https://pc.qq.com/detail/0/detail_26980.html
-script:
-  args:
-    url: tsc://0/26980
-  name: appfork-check-update
+    artifacts:
+      - name: 前往下载
+        url: https://pc.qq.com/detail/0/detail_26980.html
+        type: other
+checkver:
+  type: tencent-software
+  category: '0'
+  app: '26980'

@@ -1,3 +1,4 @@
+id: rustdesk
 name: RustDesk
 author: open-source
 homepage: https://rustdesk.com
@@ -8,9 +9,20 @@ categories:
 platforms:
   windows:
     version: 1.5.5
-    url: https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.exe
-script:
-  args:
-    autoupdate: https://github.com/rustdesk/rustdesk/releases/download/${version}/rustdesk-${version}-x86_64.exe
-    url: gh://rustdesk/rustdesk
-  name: appfork-check-update
+    artifacts:
+      - name: 下载
+        url: https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.exe
+        arch: x64
+        type: exe
+checkver:
+  type: github-release
+  repo: rustdesk/rustdesk
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/rustdesk/rustdesk/releases/download/${version}/rustdesk-${version}-x86_64.exe
+        arch: x64
+        type: exe
+  checksum:
+    type: github-asset-digest

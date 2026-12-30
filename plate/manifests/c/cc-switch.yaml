@@ -1,3 +1,4 @@
+id: cc-switch
 name: CC Switch
 author: farion1231
 homepage: https://ccswitch.io
@@ -8,13 +9,23 @@ categories:
 platforms:
   windows:
     version: 4.0.65
-    url:
-      - https://github.com/farion1231/cc-switch/releases/download/v4.0.65/CC-Switch-v4.0.65-Windows.msi
-      - https://github.com/farion1231/cc-switch/releases/download/v4.0.65/CC-Switch-v4.0.65-Windows-Portable.zip
-script:
-  name: appfork-check-update
-  args:
-    url: github://farion1231/cc-switch
-    autoupdate:
-      - https://github.com/farion1231/cc-switch/releases/download/v${version}/CC-Switch-v${version}-Windows.msi
-      - https://github.com/farion1231/cc-switch/releases/download/v${version}/CC-Switch-v${version}-Windows-Portable.zip
+    artifacts:
+      - name: CC-Switch-v4.0.65-Windows.msi
+        url: https://github.com/farion1231/cc-switch/releases/download/v4.0.65/CC-Switch-v4.0.65-Windows.msi
+        type: msi
+      - name: CC-Switch-v4.0.65-Windows-Portable.zip
+        url: https://github.com/farion1231/cc-switch/releases/download/v4.0.65/CC-Switch-v4.0.65-Windows-Portable.zip
+        type: zip
+checkver:
+  type: github-release
+  repo: farion1231/cc-switch
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/farion1231/cc-switch/releases/download/v${version}/CC-Switch-v${version}-Windows.msi
+        type: msi
+      - url: https://github.com/farion1231/cc-switch/releases/download/v${version}/CC-Switch-v${version}-Windows-Portable.zip
+        type: zip
+  checksum:
+    type: github-asset-digest

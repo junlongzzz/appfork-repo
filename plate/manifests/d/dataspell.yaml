@@ -1,3 +1,4 @@
+id: dataspell
 name: DataSpell
 author: JetBrains
 homepage: https://www.jetbrains.com/zh-cn/dataspell/
@@ -6,22 +7,38 @@ logo: https://resources.jetbrains.com/storage/logos/web/dataspell/dataspell.svg
 categories:
   - development
 platforms:
-  linux:
-    version: 2026.1.3.3(261.27258.215)
-    url:
-      - https://download.jetbrains.com/python/dataspell-2026.1.3.3-aarch64.tar.gz
-      - https://download.jetbrains.com/python/dataspell-2026.1.3.3.tar.gz
-  mac:
-    version: 2026.1.3.3(261.27258.215)
-    url:
-      - https://download.jetbrains.com/python/dataspell-2026.1.3.3.dmg
-      - https://download.jetbrains.com/python/dataspell-2026.1.3.3-aarch64.dmg
   windows:
     version: 2026.1.3.3(261.27258.215)
-    url:
-      - https://download.jetbrains.com/python/dataspell-2026.1.3.3.exe
-      - https://download.jetbrains.com/python/dataspell-2026.1.3.3-aarch64.exe
-script:
+    artifacts:
+      - name: dataspell-2026.1.3.3.exe
+        url: https://download.jetbrains.com/python/dataspell-2026.1.3.3.exe
+        type: exe
+      - name: dataspell-2026.1.3.3-aarch64.exe
+        url: https://download.jetbrains.com/python/dataspell-2026.1.3.3-aarch64.exe
+        arch: arm64
+        type: exe
+  linux:
+    version: 2026.1.3.3(261.27258.215)
+    artifacts:
+      - name: dataspell-2026.1.3.3-aarch64.tar.gz
+        url: https://download.jetbrains.com/python/dataspell-2026.1.3.3-aarch64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: dataspell-2026.1.3.3.tar.gz
+        url: https://download.jetbrains.com/python/dataspell-2026.1.3.3.tar.gz
+        type: tar.gz
+  mac:
+    version: 2026.1.3.3(261.27258.215)
+    artifacts:
+      - name: dataspell-2026.1.3.3.dmg
+        url: https://download.jetbrains.com/python/dataspell-2026.1.3.3.dmg
+        type: dmg
+      - name: dataspell-2026.1.3.3-aarch64.dmg
+        url: https://download.jetbrains.com/python/dataspell-2026.1.3.3-aarch64.dmg
+        arch: arm64
+        type: dmg
+checkver:
+  type: script
+  script: jetbrains-product
   args:
     codes: DS
-  name: jetbrains-product

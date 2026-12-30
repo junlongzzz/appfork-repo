@@ -1,3 +1,4 @@
+id: lmstudio
 name: LM Studio
 author: LM Studio
 homepage: https://lmstudio.ai
@@ -8,13 +9,27 @@ categories:
 platforms:
   windows:
     version: 0.3.30-2
-    url:
-      - https://installers.lmstudio.ai/win32/x64/0.3.30-2/LM-Studio-0.3.30-2-x64.exe
-      - https://installers.lmstudio.ai/win32/arm64/0.3.30-2/LM-Studio-0.3.30-2-arm64.exe
-script:
-  name: appfork-check-update
-  args:
+    artifacts:
+      - name: LM-Studio-0.3.30-2-x64.exe
+        url: https://installers.lmstudio.ai/win32/x64/0.3.30-2/LM-Studio-0.3.30-2-x64.exe
+        arch: x64
+        type: exe
+      - name: LM-Studio-0.3.30-2-arm64.exe
+        url: https://installers.lmstudio.ai/win32/arm64/0.3.30-2/LM-Studio-0.3.30-2-arm64.exe
+        arch: arm64
+        type: exe
+checkver:
+  type: http
+  url: https://lmstudio.ai
+  extract:
     regex: LM-Studio-(?<version>[\d.-]+)-x64\.exe
-    autoupdate:
-      - https://installers.lmstudio.ai/win32/x64/$version/LM-Studio-$version-x64.exe
-      - https://installers.lmstudio.ai/win32/arm64/$version/LM-Studio-$version-arm64.exe
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://installers.lmstudio.ai/win32/x64/$version/LM-Studio-$version-x64.exe
+        arch: x64
+        type: exe
+      - url: https://installers.lmstudio.ai/win32/arm64/$version/LM-Studio-$version-arm64.exe
+        arch: arm64
+        type: exe

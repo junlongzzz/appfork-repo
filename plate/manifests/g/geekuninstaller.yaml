@@ -1,3 +1,4 @@
+id: geekuninstaller
 name: Geek Uninstaller Free
 author: Thomas Koen <thomas@geekuninstaller.com>
 homepage: https://geekuninstaller.com
@@ -8,14 +9,25 @@ categories:
 platforms:
   windows:
     version: 1.6.1.201
-    url:
-      geek.zip: https://geekuninstaller.com/geek.zip
-      geek.7z: https://geekuninstaller.com/geek.7z
-script:
-  args:
+    artifacts:
+      - name: geek.zip
+        url: https://geekuninstaller.com/geek.zip
+        type: zip
+      - name: geek.7z
+        url: https://geekuninstaller.com/geek.7z
+        type: 7z
+checkver:
+  type: http
+  url: https://geekuninstaller.com/download
+  extract:
     regex: '>([\d.]+)</b>'
+autoupdate:
+  strategy: artifacts
+  artifacts:
     windows:
-      geek.zip: https://geekuninstaller.com/geek.zip
-      geek.7z: https://geekuninstaller.com/geek.7z
-    url: https://geekuninstaller.com/download
-  name: appfork-check-update
+      - name: geek.zip
+        url: https://geekuninstaller.com/geek.zip
+        type: zip
+      - name: geek.7z
+        url: https://geekuninstaller.com/geek.7z
+        type: 7z

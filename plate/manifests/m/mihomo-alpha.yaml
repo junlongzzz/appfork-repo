@@ -1,3 +1,4 @@
+id: mihomo-alpha
 name: Mihomo (Prerelease-Alpha)
 author: MetaCubeX
 homepage: https://github.com/MetaCubeX/mihomo
@@ -8,16 +9,34 @@ categories:
 platforms:
   windows:
     version: alpha-a3ef353
-    url:
-      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-a3ef353.zip
-      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-alpha-a3ef353.zip
-      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-a3ef353.zip
-script:
-  args:
+    artifacts:
+      - name: mihomo-windows-amd64-alpha-a3ef353.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-a3ef353.zip
+        arch: x64
+        type: zip
+      - name: mihomo-windows-amd64-compatible-alpha-a3ef353.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-alpha-a3ef353.zip
+        arch: x64
+        type: zip
+      - name: mihomo-windows-arm64-alpha-a3ef353.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-a3ef353.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: http
+  url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/version.txt
+  extract:
     regex: (?<version>(?i)alpha-[a-f0-9]+)
-    autoupdate:
-      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-${version}.zip
-      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-${version}.zip
-      - https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-${version}.zip
-    url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/version.txt
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-${version}.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-${version}.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-${version}.zip
+        arch: arm64
+        type: zip

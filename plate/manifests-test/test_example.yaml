@@ -1,16 +1,21 @@
-author: Author
+id: test-example
 name: App Name (Yaml)
-logo: '<logo url here>'
+author: Author
+homepage: https://junlong.plus
 description: Description
+logo: https://junlong.plus/logo.png
 categories:
   - others
-homepage: https://junlong.plus
 platforms:
   windows:
     version: beta
-    url: https://junlong.plus/ztool/appfork
-script:
-  name: example
+    artifacts:
+      - name: appfork
+        url: https://junlong.plus/ztool/appfork
+        type: other
+checkver:
+  type: script
+  script: test
   args:
     key: 123
     str: this is yaml format manifest

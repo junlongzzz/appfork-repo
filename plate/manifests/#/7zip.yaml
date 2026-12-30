@@ -1,3 +1,4 @@
+id: 7zip
 name: 7-Zip
 author: Igor Pavlov
 homepage: https://www.7-zip.org
@@ -8,16 +9,35 @@ categories:
 platforms:
   windows:
     version: '26.07'
-    url:
-      7z2607-x64.exe: https://www.7-zip.org/a/7z2607-x64.exe
-      7z2607.exe: https://www.7-zip.org/a/7z2607.exe
-      7z2607-arm64.exe: https://www.7-zip.org/a/7z2607-arm64.exe
-script:
-  args:
+    artifacts:
+      - name: 7z2607-x64.exe
+        url: https://www.7-zip.org/a/7z2607-x64.exe
+        arch: x64
+        type: exe
+      - name: 7z2607.exe
+        url: https://www.7-zip.org/a/7z2607.exe
+        type: exe
+      - name: 7z2607-arm64.exe
+        url: https://www.7-zip.org/a/7z2607-arm64.exe
+        arch: arm64
+        type: exe
+checkver:
+  type: http
+  url: https://www.7-zip.org
+  extract:
     regex: Download 7-Zip ([\d.]+) \(\d{4}-\d{2}-\d{2}\)
-    autoupdate:
-      7z${cleanVersion}-x64.exe: https://www.7-zip.org/a/7z${cleanVersion}-x64.exe
-      7z${cleanVersion}.exe: https://www.7-zip.org/a/7z${cleanVersion}.exe
-      7z${cleanVersion}-arm64.exe: https://www.7-zip.org/a/7z${cleanVersion}-arm64.exe
-    url: https://www.7-zip.org
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: 7z${cleanVersion}-x64.exe
+        url: https://www.7-zip.org/a/7z${cleanVersion}-x64.exe
+        arch: x64
+        type: exe
+      - name: 7z${cleanVersion}.exe
+        url: https://www.7-zip.org/a/7z${cleanVersion}.exe
+        type: exe
+      - name: 7z${cleanVersion}-arm64.exe
+        url: https://www.7-zip.org/a/7z${cleanVersion}-arm64.exe
+        arch: arm64
+        type: exe

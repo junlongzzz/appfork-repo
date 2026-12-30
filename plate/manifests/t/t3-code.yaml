@@ -1,3 +1,4 @@
+id: t3-code
 name: T3 Code
 author: T3 Tools Inc
 homepage: https://t3.codes
@@ -8,41 +9,77 @@ categories:
 platforms:
   windows:
     version: 0.1.18
-    url:
-      - https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-x64.exe
-      - https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.exe
-    script:
-      name: appfork-check-update
-      args:
-        url: gh://pingdotgg/t3code
-        autoupdate:
-          - https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-x64.exe
-          - https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-arm64.exe
-  mac:
-    version: 0.1.18
-    url:
-      - https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.dmg
-      - https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-x64.dmg
-    script:
-      name: appfork-check-update
-      args:
-        url: gh://pingdotgg/t3code
-        autoupdate:
-          - https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-arm64.dmg
-          - https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-x64.dmg
+    artifacts:
+      - name: T3-Code-0.1.18-x64.exe
+        url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-x64.exe
+        arch: x64
+        type: exe
+      - name: T3-Code-0.1.18-arm64.exe
+        url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.exe
+        arch: arm64
+        type: exe
   linux:
     version: 0.1.18
-    url:
-      - https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-amd64.deb
-      - https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.deb
-      - https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-x86_64.AppImage
-      - https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-arm64.AppImage
-    script:
-      name: appfork-check-update
-      args:
-        url: gh://pingdotgg/t3code
-        autoupdate:
-          - https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-amd64.deb
-          - https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-arm64.deb
-          - https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-x86_64.AppImage
-          - https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-arm64.AppImage
+    artifacts:
+      - name: T3-Code-0.1.18-amd64.deb
+        url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-amd64.deb
+        arch: x64
+        type: deb
+      - name: T3-Code-0.1.18-arm64.deb
+        url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.deb
+        arch: arm64
+        type: deb
+      - name: T3-Code-x86_64.AppImage
+        url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-x86_64.AppImage
+        arch: x64
+        type: appimage
+      - name: T3-Code-arm64.AppImage
+        url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-arm64.AppImage
+        arch: arm64
+        type: appimage
+  mac:
+    version: 0.1.18
+    artifacts:
+      - name: T3-Code-0.1.18-arm64.dmg
+        url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-arm64.dmg
+        arch: arm64
+        type: dmg
+      - name: T3-Code-0.1.18-x64.dmg
+        url: https://github.com/pingdotgg/t3code/releases/download/v0.1.18/T3-Code-0.1.18-x64.dmg
+        arch: x64
+        type: dmg
+checkver:
+  type: github-release
+  repo: pingdotgg/t3code
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-x64.exe
+        arch: x64
+        type: exe
+      - url: https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-arm64.exe
+        arch: arm64
+        type: exe
+    linux:
+      - url: https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-amd64.deb
+        arch: x64
+        type: deb
+      - url: https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-arm64.deb
+        arch: arm64
+        type: deb
+      - url: https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-x86_64.AppImage
+        arch: x64
+        type: appimage
+      - url: https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-arm64.AppImage
+        arch: arm64
+        type: appimage
+    mac:
+      - url: https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-arm64.dmg
+        arch: arm64
+        type: dmg
+      - url: https://github.com/pingdotgg/t3code/releases/download/v${version}/T3-Code-${version}-x64.dmg
+        arch: x64
+        type: dmg
+  checksum:
+    type: github-asset-digest

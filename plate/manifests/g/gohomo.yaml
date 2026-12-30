@@ -1,19 +1,57 @@
+id: gohomo
 name: Gohomo
 author: Junlong
 homepage: https://github.com/junlongzzz/gohomo
 description: Wrapper for [Mihomo](https://github.com/MetaCubeX/mihomo) written in [Golang](https://go.dev).
-logo: https://raw.githubusercontent.com/junlongzzz/gohomo/main/logo.png
+logo: https://raw.githubusercontent.com/junlongzzz/gohomo/main/static/logo.png
 categories:
   - network
 platforms:
   windows:
-    version: 1.2.0
-    url:
-      - https://github.com/junlongzzz/gohomo/releases/download/v1.2.0/gohomo-windows-amd64-v1.2.0.zip
-      - https://github.com/junlongzzz/gohomo/releases/download/v1.2.0/gohomo-windows-arm64-v1.2.0.zip
-script:
-  args:
-    autoupdate:
-      - https://github.com/junlongzzz/gohomo/releases/download/v${version}/gohomo-windows-amd64-v${version}.zip
-      - https://github.com/junlongzzz/gohomo/releases/download/v${version}/gohomo-windows-arm64-v${version}.zip
-  name: appfork-check-update
+    version: 1.2.1
+    artifacts:
+      - name: gohomo-windows-amd64-v1.2.1.zip
+        url: https://github.com/junlongzzz/gohomo/releases/download/v1.2.1/gohomo-windows-amd64-v1.2.1.zip
+        arch: x64
+        type: zip
+      - name: gohomo-windows-arm64-v1.2.1.zip
+        url: https://github.com/junlongzzz/gohomo/releases/download/v1.2.1/gohomo-windows-arm64-v1.2.1.zip
+        arch: arm64
+        type: zip
+  linux:
+    version: 1.2.1
+    artifacts:
+      - name: gohomo-linux-amd64-v1.2.1.zip
+        url: https://github.com/junlongzzz/gohomo/releases/download/v1.2.1/gohomo-linux-amd64-v1.2.1.zip
+        arch: x64
+        type: zip
+        sha256: 62c629ade7b07eeb86d9a5ab1a493fb6e9f82d181dbfc1be388b5bba8642faa8
+        size: 4626532
+      - name: gohomo-linux-arm64-v1.2.1.zip
+        url: https://github.com/junlongzzz/gohomo/releases/download/v1.2.1/gohomo-linux-arm64-v1.2.1.zip
+        arch: arm64
+        type: zip
+        sha256: 2f1434fed0a3212f642613ba08c75be46e93fbac69f609dd5f7b1c2a80d6bbb8
+        size: 4164764
+checkver:
+  type: github-release
+  repo: junlongzzz/gohomo
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/junlongzzz/gohomo/releases/download/v${version}/gohomo-windows-amd64-v${version}.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/junlongzzz/gohomo/releases/download/v${version}/gohomo-windows-arm64-v${version}.zip
+        arch: arm64
+        type: zip
+    linux:
+      - url: https://github.com/junlongzzz/gohomo/releases/download/v${version}/gohomo-linux-amd64-v${version}.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/junlongzzz/gohomo/releases/download/v${version}/gohomo-linux-arm64-v${version}.zip
+        arch: arm64
+        type: zip
+  checksum:
+    type: github-asset-digest

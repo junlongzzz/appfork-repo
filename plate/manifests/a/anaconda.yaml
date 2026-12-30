@@ -1,3 +1,4 @@
+id: anaconda
 name: Anaconda
 author: Anaconda Inc.
 homepage: https://www.anaconda.com
@@ -7,12 +8,20 @@ categories:
 platforms:
   windows:
     version: 2026.07-1
-    url:
-      - https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Windows-x86_64.exe
-script:
-  args:
+    artifacts:
+      - name: Anaconda3-2026.07-1-Windows-x86_64.exe
+        url: https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Windows-x86_64.exe
+        arch: x64
+        type: exe
+checkver:
+  type: http
+  url: https://repo.anaconda.com/archive/
+  extract:
     regex: Anaconda3-([\d.-]+)-Windows
-    autoupdate:
-      - https://repo.anaconda.com/archive/Anaconda3-${version}-Windows-x86_64.exe
-    url: https://repo.anaconda.com/archive/
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://repo.anaconda.com/archive/Anaconda3-${version}-Windows-x86_64.exe
+        arch: x64
+        type: exe

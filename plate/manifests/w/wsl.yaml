@@ -1,3 +1,4 @@
+id: wsl
 name: Windows Subsystem for Linux
 author: 微软Microsoft
 homepage: https://docs.microsoft.com/windows/wsl
@@ -7,11 +8,10 @@ categories:
 platforms:
   windows:
     version: 3.0.5
-    url:
-      Docs for WSL: https://docs.microsoft.com/windows/wsl
-script:
-  args:
-    url: gh://microsoft/WSL
-    autoupdate:
-      Docs for WSL: https://docs.microsoft.com/windows/wsl
-  name: appfork-check-update
+    artifacts:
+      - name: Docs for WSL
+        url: https://docs.microsoft.com/windows/wsl
+        type: other
+checkver:
+  type: github-release
+  repo: microsoft/WSL

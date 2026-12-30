@@ -1,3 +1,4 @@
+id: v2rayn
 name: v2rayN
 author: 2dust
 homepage: https://github.com/2dust/v2rayN
@@ -8,16 +9,34 @@ categories:
 platforms:
   windows:
     version: 7.25.6
-    url:
-      v2rayN-windows-64-desktop.zip: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64-desktop.zip
-      v2rayN-windows-64.zip: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip
-      v2rayN-windows-86-desktop.zip: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86-desktop.zip
-      v2rayN-windows-86.zip: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86.zip
-      v2rayN-windows-arm64-desktop.zip: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64-desktop.zip
-      v2rayN-windows-arm64.zip: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64.zip
-script:
-  args:
-    url: github://2dust/v2rayN
-    gh:
-      assets_jsonpath: $.assets[?(@.name =~ /.*-windows-.*(.zip|.7z)/i)]
-  name: appfork-check-update
+    artifacts:
+      - name: v2rayN-windows-64-desktop.zip
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64-desktop.zip
+        type: zip
+      - name: v2rayN-windows-64.zip
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-64.zip
+        type: zip
+      - name: v2rayN-windows-86-desktop.zip
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86-desktop.zip
+        type: zip
+      - name: v2rayN-windows-86.zip
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-86.zip
+        type: zip
+      - name: v2rayN-windows-arm64-desktop.zip
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64-desktop.zip
+        arch: arm64
+        type: zip
+      - name: v2rayN-windows-arm64.zip
+        url: https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: github-release
+  repo: 2dust/v2rayN
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - assetPattern: (?i).*-windows-.*(.zip|.7z)
+  checksum:
+    type: github-asset-digest

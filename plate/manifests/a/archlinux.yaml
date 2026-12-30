@@ -1,3 +1,4 @@
+id: archlinux
 name: Arch Linux
 author: Arch Linux Developers
 homepage: https://archlinux.org
@@ -7,10 +8,20 @@ categories:
 platforms:
   linux:
     version: 2026.12.01
-    url: https://mirrors.tuna.tsinghua.edu.cn/archlinux/iso/latest/archlinux-2026.12.01-x86_64.iso
-script:
-  args:
+    artifacts:
+      - name: 下载
+        url: https://mirrors.tuna.tsinghua.edu.cn/archlinux/iso/latest/archlinux-2026.12.01-x86_64.iso
+        arch: x64
+        type: iso
+checkver:
+  type: http
+  url: https://archlinux.org/releng/releases/
+  extract:
     regex: '>([\d.]+)</a>'
-    autoupdate: https://mirrors.tuna.tsinghua.edu.cn/archlinux/iso/latest/archlinux-${version}-x86_64.iso
-    url: https://archlinux.org/releng/releases/
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    linux:
+      - url: https://mirrors.tuna.tsinghua.edu.cn/archlinux/iso/latest/archlinux-${version}-x86_64.iso
+        arch: x64
+        type: iso

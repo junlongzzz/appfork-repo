@@ -1,3 +1,4 @@
+id: android-studio
 name: Android Studio
 author: Google
 homepage: https://developer.android.com/studio
@@ -5,17 +6,30 @@ description: 用于开发 Android 应用的官方集成开发环境 (IDE)。
 categories:
   - development
 platforms:
-  linux:
-    version: 2026.2.3.7
-    url:
-      Android Studio 2026.2.3.7: https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.3.7/android-studio-rabbit3-patch1-linux.tar.gz
-  mac:
-    version: 2026.2.3.7
-    url:
-      Android Studio 2026.2.3.7: https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.7/android-studio-rabbit3-patch1-mac.dmg
-      Android Studio 2026.2.3.7 (arm): https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.7/android-studio-rabbit3-patch1-mac_arm.dmg
   windows:
     version: 2026.2.3.7
-    url:
-      Android Studio 2026.2.3.7 (zip): https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.3.7/android-studio-rabbit3-patch1-windows.zip
-      Android Studio 2026.2.3.7: https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.7/android-studio-rabbit3-patch1-windows.exe
+    artifacts:
+      - name: Android Studio 2026.2.3.7 (zip)
+        url: https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.3.7/android-studio-rabbit3-patch1-windows.zip
+        type: zip
+      - name: Android Studio 2026.2.3.7
+        url: https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.7/android-studio-rabbit3-patch1-windows.exe
+        type: exe
+  linux:
+    version: 2026.2.3.7
+    artifacts:
+      - name: Android Studio 2026.2.3.7
+        url: https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.3.7/android-studio-rabbit3-patch1-linux.tar.gz
+        type: tar.gz
+  mac:
+    version: 2026.2.3.7
+    artifacts:
+      - name: Android Studio 2026.2.3.7
+        url: https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.7/android-studio-rabbit3-patch1-mac.dmg
+        type: dmg
+      - name: Android Studio 2026.2.3.7 (arm)
+        url: https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.7/android-studio-rabbit3-patch1-mac_arm.dmg
+        type: dmg
+checkver:
+  type: script
+  script: android-studio

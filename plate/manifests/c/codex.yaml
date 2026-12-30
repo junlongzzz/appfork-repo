@@ -1,3 +1,4 @@
+id: codex
 name: Codex
 author: OpenAI
 homepage: https://github.com/openai/codex
@@ -8,14 +9,28 @@ categories:
 platforms:
   windows:
     version: 0.180.0
-    url:
-      - https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-pc-windows-msvc.exe
-      - https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-aarch64-pc-windows-msvc.exe
-script:
-  name: appfork-check-update
-  args:
-    url: github://openai/codex
-    regex: /releases/tag/rust-v(?<version>[\w.-]+)
-    autoupdate:
-      - https://github.com/openai/codex/releases/download/rust-v${version}/codex-x86_64-pc-windows-msvc.exe
-      - https://github.com/openai/codex/releases/download/rust-v${version}/codex-aarch64-pc-windows-msvc.exe
+    artifacts:
+      - name: codex-x86_64-pc-windows-msvc.exe
+        url: https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-pc-windows-msvc.exe
+        arch: x64
+        type: exe
+      - name: codex-aarch64-pc-windows-msvc.exe
+        url: https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-aarch64-pc-windows-msvc.exe
+        arch: arm64
+        type: exe
+checkver:
+  type: github-release
+  repo: openai/codex
+  tagRegex: rust-v(?<version>[\w.-]+)
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/openai/codex/releases/download/rust-v${version}/codex-x86_64-pc-windows-msvc.exe
+        arch: x64
+        type: exe
+      - url: https://github.com/openai/codex/releases/download/rust-v${version}/codex-aarch64-pc-windows-msvc.exe
+        arch: arm64
+        type: exe
+  checksum:
+    type: github-asset-digest

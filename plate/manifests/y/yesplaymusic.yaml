@@ -1,3 +1,4 @@
+id: yesplaymusic
 name: YesPlayMusic
 author: open source project
 homepage: https://github.com/qier222/YesPlayMusic
@@ -8,12 +9,23 @@ categories:
 platforms:
   windows:
     version: 3.2.0
-    url:
-      - https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic.3.2.0.exe
-      - https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic.Setup.3.2.0.exe
-script:
-  args:
-    autoupdate:
-      - https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic.${major}.${minor}.${patch}.exe
-      - https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic.Setup.${major}.${minor}.${patch}.exe
-  name: appfork-check-update
+    artifacts:
+      - name: YesPlayMusic.3.2.0.exe
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic.3.2.0.exe
+        type: exe
+      - name: YesPlayMusic.Setup.3.2.0.exe
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic.Setup.3.2.0.exe
+        type: exe
+checkver:
+  type: github-release
+  repo: qier222/YesPlayMusic
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic.${major}.${minor}.${patch}.exe
+        type: exe
+      - url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic.Setup.${major}.${minor}.${patch}.exe
+        type: exe
+  checksum:
+    type: github-asset-digest

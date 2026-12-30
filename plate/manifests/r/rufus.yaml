@@ -1,3 +1,4 @@
+id: rufus
 name: Rufus
 author: Pete Batard <pete@akeo.ie>
 homepage: https://rufus.ie
@@ -8,19 +9,42 @@ categories:
 platforms:
   windows:
     version: '4.16'
-    url:
-      - https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe
-      - https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe
-      - https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16_x86.exe
-      - https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16_arm.exe
-      - https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16_arm64.exe
-script:
-  args:
-    url: github://pbatard/rufus
-    autoupdate:
-      - https://github.com/pbatard/rufus/releases/download/v${version}/rufus-${version}p.exe
-      - https://github.com/pbatard/rufus/releases/download/v${version}/rufus-${version}.exe
-      - https://github.com/pbatard/rufus/releases/download/v${version}/rufus-${version}_x86.exe
-      - https://github.com/pbatard/rufus/releases/download/v${version}/rufus-${version}_arm.exe
-      - https://github.com/pbatard/rufus/releases/download/v${version}/rufus-${version}_arm64.exe
-  name: appfork-check-update
+    artifacts:
+      - name: rufus-4.16p.exe
+        url: https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe
+        type: exe
+      - name: rufus-4.16.exe
+        url: https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16.exe
+        type: exe
+      - name: rufus-4.16_x86.exe
+        url: https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16_x86.exe
+        arch: x86
+        type: exe
+      - name: rufus-4.16_arm.exe
+        url: https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16_arm.exe
+        type: exe
+      - name: rufus-4.16_arm64.exe
+        url: https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16_arm64.exe
+        arch: arm64
+        type: exe
+checkver:
+  type: github-release
+  repo: pbatard/rufus
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/pbatard/rufus/releases/download/v${version}/rufus-${version}p.exe
+        type: exe
+      - url: https://github.com/pbatard/rufus/releases/download/v${version}/rufus-${version}.exe
+        type: exe
+      - url: https://github.com/pbatard/rufus/releases/download/v${version}/rufus-${version}_x86.exe
+        arch: x86
+        type: exe
+      - url: https://github.com/pbatard/rufus/releases/download/v${version}/rufus-${version}_arm.exe
+        type: exe
+      - url: https://github.com/pbatard/rufus/releases/download/v${version}/rufus-${version}_arm64.exe
+        arch: arm64
+        type: exe
+  checksum:
+    type: github-asset-digest

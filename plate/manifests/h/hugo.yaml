@@ -1,3 +1,4 @@
+id: hugo
 name: Hugo
 author: Open Source Contributors
 homepage: https://gohugo.io
@@ -8,14 +9,30 @@ categories:
 platforms:
   windows:
     version: 0.173.2
-    url:
-      hugo_0.173.2_windows-amd64.zip: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_windows-amd64.zip
-      hugo_0.173.2_windows-arm64.zip: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_windows-arm64.zip
-      hugo_extended_0.173.2_windows-amd64.zip: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_extended_0.173.2_windows-amd64.zip
-      hugo_withdeploy_0.173.2_windows-amd64.zip: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_withdeploy_0.173.2_windows-amd64.zip
-script:
-  args:
-    url: gh://gohugoio/hugo
-    gh:
-      assets_jsonpath: $.assets[?(@.name =~ /.*_windows.*/i)]
-  name: appfork-check-update
+    artifacts:
+      - name: hugo_0.173.2_windows-amd64.zip
+        url: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: hugo_0.173.2_windows-arm64.zip
+        url: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_windows-arm64.zip
+        arch: arm64
+        type: zip
+      - name: hugo_extended_0.173.2_windows-amd64.zip
+        url: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_extended_0.173.2_windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: hugo_withdeploy_0.173.2_windows-amd64.zip
+        url: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_withdeploy_0.173.2_windows-amd64.zip
+        arch: x64
+        type: zip
+checkver:
+  type: github-release
+  repo: gohugoio/hugo
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - assetPattern: (?i).*_windows.*
+  checksum:
+    type: github-asset-digest

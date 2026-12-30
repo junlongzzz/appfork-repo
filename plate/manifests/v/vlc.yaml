@@ -1,3 +1,4 @@
+id: vlc
 name: VLC media player
 author: VideoLAN Organization
 homepage: https://www.videolan.org
@@ -8,20 +9,53 @@ categories:
 platforms:
   windows:
     version: 3.0.24
-    url:
-      7zip package: https://get.videolan.org/vlc/3.0.24/win32/vlc-3.0.24-win32.7z
-      Zip package: https://get.videolan.org/vlc/3.0.24/win32/vlc-3.0.24-win32.zip
-      MSI package: https://get.videolan.org/vlc/3.0.24/win32/vlc-3.0.24-win32.msi
-      Installer for 64bit version: https://get.videolan.org/vlc/3.0.24/win64/vlc-3.0.24-win64.exe
-      MSI package for 64bit version: https://get.videolan.org/vlc/3.0.24/win64/vlc-3.0.24-win64.msi
-script:
-  args:
+    artifacts:
+      - name: 7zip package
+        url: https://get.videolan.org/vlc/3.0.24/win32/vlc-3.0.24-win32.7z
+        arch: x86
+        type: 7z
+      - name: Zip package
+        url: https://get.videolan.org/vlc/3.0.24/win32/vlc-3.0.24-win32.zip
+        arch: x86
+        type: zip
+      - name: MSI package
+        url: https://get.videolan.org/vlc/3.0.24/win32/vlc-3.0.24-win32.msi
+        arch: x86
+        type: msi
+      - name: Installer for 64bit version
+        url: https://get.videolan.org/vlc/3.0.24/win64/vlc-3.0.24-win64.exe
+        arch: x64
+        type: exe
+      - name: MSI package for 64bit version
+        url: https://get.videolan.org/vlc/3.0.24/win64/vlc-3.0.24-win64.msi
+        arch: x64
+        type: msi
+checkver:
+  type: http
+  url: https://www.videolan.org/vlc/download-windows.html
+  extract:
     regex: /vlc-([\d.]+)-win[a-z0-9.]+
-    autoupdate:
-      7zip package: https://get.videolan.org/vlc/${version}/win32/vlc-${version}-win32.7z
-      Zip package: https://get.videolan.org/vlc/${version}/win32/vlc-${version}-win32.zip
-      MSI package: https://get.videolan.org/vlc/${version}/win32/vlc-${version}-win32.msi
-      Installer for 64bit version: https://get.videolan.org/vlc/${version}/win64/vlc-${version}-win64.exe
-      MSI package for 64bit version: https://get.videolan.org/vlc/${version}/win64/vlc-${version}-win64.msi
-    url: https://www.videolan.org/vlc/download-windows.html
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: 7zip package
+        url: https://get.videolan.org/vlc/${version}/win32/vlc-${version}-win32.7z
+        arch: x86
+        type: 7z
+      - name: Zip package
+        url: https://get.videolan.org/vlc/${version}/win32/vlc-${version}-win32.zip
+        arch: x86
+        type: zip
+      - name: MSI package
+        url: https://get.videolan.org/vlc/${version}/win32/vlc-${version}-win32.msi
+        arch: x86
+        type: msi
+      - name: Installer for 64bit version
+        url: https://get.videolan.org/vlc/${version}/win64/vlc-${version}-win64.exe
+        arch: x64
+        type: exe
+      - name: MSI package for 64bit version
+        url: https://get.videolan.org/vlc/${version}/win64/vlc-${version}-win64.msi
+        arch: x64
+        type: msi

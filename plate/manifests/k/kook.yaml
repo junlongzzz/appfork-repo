@@ -1,3 +1,4 @@
+id: kook
 name: KOOK
 author: 北京逍遥一下科技有限公司
 homepage: https://www.kookapp.cn
@@ -6,25 +7,37 @@ logo: https://www.kookapp.cn/favicon.ico
 categories:
   - chat
 platforms:
-  android:
-    version: 1.92.0
-    url:
-      官网下载: https://www.kookapp.cn
-    script:
-      args:
-        autoupdate:
-          官网下载: https://www.kookapp.cn
-        url: https://www.kookapp.cn/api/v2/updates/latest-version?platform=android
-        jsonpath: $.number
-      name: appfork-check-update
   windows:
     version: 0.114.4
-    url:
-      官网下载: https://www.kookapp.cn
-    script:
-      args:
-        autoupdate:
-          官网下载: https://www.kookapp.cn
-        url: https://www.kookapp.cn/api/v2/updates/latest-version?platform=windows
+    artifacts:
+      - name: 官网下载
+        url: https://www.kookapp.cn
+        type: other
+    checkver:
+      type: http
+      url: https://www.kookapp.cn/api/v2/updates/latest-version?platform=windows
+      extract:
         jsonpath: $.number
-      name: appfork-check-update
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - name: 官网下载
+          url: https://www.kookapp.cn
+          type: other
+  android:
+    version: 1.92.0
+    artifacts:
+      - name: 官网下载
+        url: https://www.kookapp.cn
+        type: other
+    checkver:
+      type: http
+      url: https://www.kookapp.cn/api/v2/updates/latest-version?platform=android
+      extract:
+        jsonpath: $.number
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - name: 官网下载
+          url: https://www.kookapp.cn
+          type: other

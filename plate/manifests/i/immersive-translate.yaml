@@ -1,3 +1,4 @@
+id: immersive-translate
 name: 沉浸式翻译
 author: 上海书同文网络科技有限公司
 homepage: https://immersivetranslate.com
@@ -8,17 +9,37 @@ categories:
 platforms:
   extensions:
     version: 1.36.7
-    url:
-      Install on Microsoft Edge: https://microsoftedge.microsoft.com/addons/detail/amkbmndfnliijdhojkpoglbnaaahippg
-      Install on Chrome: https://chrome.google.com/webstore/detail/immersive-translate/bpoadfkcbjbfhfodiogcnhhhpibjhbnh
-      Install on FireFox: https://addons.mozilla.org/firefox/addon/immersive-translate/
-      Install on Safari: https://apps.apple.com/app/immersive-translate/id6447957425
-script:
-  args:
-    url: github://immersive-translate/immersive-translate
-    autoupdate:
-      Install on Microsoft Edge: https://microsoftedge.microsoft.com/addons/detail/amkbmndfnliijdhojkpoglbnaaahippg
-      Install on Chrome: https://chrome.google.com/webstore/detail/immersive-translate/bpoadfkcbjbfhfodiogcnhhhpibjhbnh
-      Install on FireFox: https://addons.mozilla.org/firefox/addon/immersive-translate/
-      Install on Safari: https://apps.apple.com/app/immersive-translate/id6447957425
-  name: appfork-check-update
+    artifacts:
+      - name: Install on Microsoft Edge
+        url: https://microsoftedge.microsoft.com/addons/detail/amkbmndfnliijdhojkpoglbnaaahippg
+        type: other
+      - name: Install on Chrome
+        url: https://chrome.google.com/webstore/detail/immersive-translate/bpoadfkcbjbfhfodiogcnhhhpibjhbnh
+        type: other
+      - name: Install on FireFox
+        url: https://addons.mozilla.org/firefox/addon/immersive-translate/
+        type: other
+      - name: Install on Safari
+        url: https://apps.apple.com/app/immersive-translate/id6447957425
+        type: other
+checkver:
+  type: github-release
+  repo: immersive-translate/immersive-translate
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    extensions:
+      - name: Install on Microsoft Edge
+        url: https://microsoftedge.microsoft.com/addons/detail/amkbmndfnliijdhojkpoglbnaaahippg
+        type: other
+      - name: Install on Chrome
+        url: https://chrome.google.com/webstore/detail/immersive-translate/bpoadfkcbjbfhfodiogcnhhhpibjhbnh
+        type: other
+      - name: Install on FireFox
+        url: https://addons.mozilla.org/firefox/addon/immersive-translate/
+        type: other
+      - name: Install on Safari
+        url: https://apps.apple.com/app/immersive-translate/id6447957425
+        type: other
+  checksum:
+    type: github-asset-digest

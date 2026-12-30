@@ -1,3 +1,4 @@
+id: 1panel
 name: 1Panel
 author: FIT2CLOUD 飞致云
 homepage: https://1panel.cn
@@ -8,11 +9,10 @@ categories:
 platforms:
   linux:
     version: 2.6.2
-    url:
-      在线文档: https://1panel.cn/docs/
-script:
-  args:
-    autoupdate:
-      在线文档: https://1panel.cn/docs/
-    url: github://1Panel-dev/1Panel
-  name: appfork-check-update
+    artifacts:
+      - name: 在线文档
+        url: https://1panel.cn/docs/
+        type: other
+checkver:
+  type: github-release
+  repo: 1Panel-dev/1Panel

@@ -1,3 +1,4 @@
+id: vscode
 name: Visual Studio Code
 author: 微软Microsoft
 homepage: https://code.visualstudio.com
@@ -6,30 +7,87 @@ logo: https://code.visualstudio.com/assets/favicon.ico
 categories:
   - development
 platforms:
-  linux:
-    version: 1.151.1
-    url:
-      Linux .deb (x64): https://update.code.visualstudio.com/1.151.1/linux-deb-x64/stable
-      Linux .rpm (x64): https://update.code.visualstudio.com/1.151.1/linux-rpm-x64/stable
-      Linux .tar.gz (x64): https://update.code.visualstudio.com/1.151.1/linux-x64/stable
-      Linux .tar.gz (Arm32): https://update.code.visualstudio.com/1.151.1/linux-armhf/stable
-      Linux .deb (Arm32): https://update.code.visualstudio.com/1.151.1/linux-deb-armhf/stable
-      Linux .rpm (Arm32): https://update.code.visualstudio.com/1.151.1/linux-rpm-armhf/stable
-      Linux .tar.gz (Arm64): https://update.code.visualstudio.com/1.151.1/linux-arm64/stable
-      Linux .deb (Arm64): https://update.code.visualstudio.com/1.151.1/linux-deb-arm64/stable
-      Linux .rpm (Arm64): https://update.code.visualstudio.com/1.151.1/linux-rpm-arm64/stable
-  mac:
-    version: 1.151.1
-    url:
-      Mac for Apple silicon: https://update.code.visualstudio.com/1.151.1/darwin-arm64-dmg/stable
-      Mac for Intel chip: https://update.code.visualstudio.com/1.151.1/darwin-x64-dmg/stable
-      Mac Universal Build: https://update.code.visualstudio.com/1.151.1/darwin-universal-dmg/stable
   windows:
     version: 1.151.1
-    url:
-      Windows User Installer (x64): https://update.code.visualstudio.com/1.151.1/win32-x64-user/stable
-      Windows System Installer (x64): https://update.code.visualstudio.com/1.151.1/win32-x64/stable
-      Windows .zip (x64): https://update.code.visualstudio.com/1.151.1/win32-x64-archive/stable
-      Windows User Installer (Arm64): https://update.code.visualstudio.com/1.151.1/win32-arm64-user/stable
-      Windows .zip (Arm64): https://update.code.visualstudio.com/1.151.1/win32-arm64-archive/stable
-      Windows System Installer (Arm64): https://update.code.visualstudio.com/1.151.1/win32-arm64/stable
+    artifacts:
+      - name: Windows User Installer (x64)
+        url: https://update.code.visualstudio.com/1.151.1/win32-x64-user/stable
+        arch: x64
+        type: other
+      - name: Windows System Installer (x64)
+        url: https://update.code.visualstudio.com/1.151.1/win32-x64/stable
+        arch: x64
+        type: other
+      - name: Windows .zip (x64)
+        url: https://update.code.visualstudio.com/1.151.1/win32-x64-archive/stable
+        arch: x64
+        type: other
+      - name: Windows User Installer (Arm64)
+        url: https://update.code.visualstudio.com/1.151.1/win32-arm64-user/stable
+        arch: arm64
+        type: other
+      - name: Windows .zip (Arm64)
+        url: https://update.code.visualstudio.com/1.151.1/win32-arm64-archive/stable
+        arch: arm64
+        type: other
+      - name: Windows System Installer (Arm64)
+        url: https://update.code.visualstudio.com/1.151.1/win32-arm64/stable
+        arch: arm64
+        type: other
+  linux:
+    version: 1.151.1
+    artifacts:
+      - name: Linux .deb (x64)
+        url: https://update.code.visualstudio.com/1.151.1/linux-deb-x64/stable
+        arch: x64
+        type: other
+      - name: Linux .rpm (x64)
+        url: https://update.code.visualstudio.com/1.151.1/linux-rpm-x64/stable
+        arch: x64
+        type: other
+      - name: Linux .tar.gz (x64)
+        url: https://update.code.visualstudio.com/1.151.1/linux-x64/stable
+        arch: x64
+        type: other
+      - name: Linux .tar.gz (Arm32)
+        url: https://update.code.visualstudio.com/1.151.1/linux-armhf/stable
+        arch: armv7
+        type: other
+      - name: Linux .deb (Arm32)
+        url: https://update.code.visualstudio.com/1.151.1/linux-deb-armhf/stable
+        arch: armv7
+        type: other
+      - name: Linux .rpm (Arm32)
+        url: https://update.code.visualstudio.com/1.151.1/linux-rpm-armhf/stable
+        arch: armv7
+        type: other
+      - name: Linux .tar.gz (Arm64)
+        url: https://update.code.visualstudio.com/1.151.1/linux-arm64/stable
+        arch: arm64
+        type: other
+      - name: Linux .deb (Arm64)
+        url: https://update.code.visualstudio.com/1.151.1/linux-deb-arm64/stable
+        arch: arm64
+        type: other
+      - name: Linux .rpm (Arm64)
+        url: https://update.code.visualstudio.com/1.151.1/linux-rpm-arm64/stable
+        arch: arm64
+        type: other
+  mac:
+    version: 1.151.1
+    artifacts:
+      - name: Mac for Apple silicon
+        url: https://update.code.visualstudio.com/1.151.1/darwin-arm64-dmg/stable
+        arch: arm64
+        type: other
+      - name: Mac for Intel chip
+        url: https://update.code.visualstudio.com/1.151.1/darwin-x64-dmg/stable
+        arch: x64
+        type: other
+      - name: Mac Universal Build
+        url: https://update.code.visualstudio.com/1.151.1/darwin-universal-dmg/stable
+        arch: universal
+        type: other
+checkver:
+  type: script
+  script: vscode

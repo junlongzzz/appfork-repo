@@ -1,3 +1,4 @@
+id: magisk
 name: Magisk
 author: open source software
 homepage: https://github.com/topjohnwu/Magisk
@@ -8,9 +9,18 @@ categories:
 platforms:
   android:
     version: '31.1'
-    url: https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk
-script:
-  args:
-    autoupdate: https://github.com/topjohnwu/Magisk/releases/download/v${version}/Magisk-v${version}.apk
-    url: github://topjohnwu/Magisk
-  name: appfork-check-update
+    artifacts:
+      - name: 下载
+        url: https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk
+        type: apk
+checkver:
+  type: github-release
+  repo: topjohnwu/Magisk
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    android:
+      - url: https://github.com/topjohnwu/Magisk/releases/download/v${version}/Magisk-v${version}.apk
+        type: apk
+  checksum:
+    type: github-asset-digest

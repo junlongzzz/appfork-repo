@@ -1,0 +1,51 @@
+id: docker-compose
+name: Docker Compose
+author: Docker Inc.
+homepage: https://docs.docker.com/compose/
+description: Docker Compose is a tool for running multi-container applications on Docker defined using the Compose file format.
+logo: https://raw.githubusercontent.com/docker/compose/main/logo.png
+categories:
+  - development
+platforms:
+  linux:
+    version: 5.8.1
+    artifacts:
+      - name: armv6
+        url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv6
+        type: other
+      - name: armv7
+        url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv7
+        arch: armv7
+        type: other
+      - name: aarch64
+        url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64
+        arch: arm64
+        type: other
+      - name: x86_64
+        url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64
+        arch: x64
+        type: other
+checkver:
+  type: github-release
+  repo: docker/compose
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    linux:
+      - name: armv6
+        url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-armv6
+        type: other
+      - name: armv7
+        url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-armv7
+        arch: armv7
+        type: other
+      - name: aarch64
+        url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-aarch64
+        arch: arm64
+        type: other
+      - name: x86_64
+        url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-x86_64
+        arch: x64
+        type: other
+  checksum:
+    type: github-asset-digest

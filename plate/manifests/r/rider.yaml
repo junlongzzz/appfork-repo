@@ -1,3 +1,4 @@
+id: rider
 name: Rider
 author: JetBrains
 homepage: https://www.jetbrains.com/zh-cn/rider/
@@ -6,24 +7,45 @@ logo: https://resources.jetbrains.com/storage/logos/web/rider/rider.svg
 categories:
   - development
 platforms:
-  linux:
-    version: 2026.3.2.1(263.9005.134)
-    url:
-      - https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1-aarch64.tar.gz
-      - https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1.tar.gz
-  mac:
-    version: 2026.3.2.1(263.9005.134)
-    url:
-      - https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1.dmg
-      - https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1-aarch64.dmg
   windows:
     version: 2026.3.2.1(263.9005.134)
-    url:
-      - https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1.exe
-      - https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1.win.zip
-      - https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1-aarch64.exe
-      - https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1-aarch64.win.zip
-script:
+    artifacts:
+      - name: JetBrains.Rider-2026.3.2.1.exe
+        url: https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1.exe
+        type: exe
+      - name: JetBrains.Rider-2026.3.2.1.win.zip
+        url: https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1.win.zip
+        type: zip
+      - name: JetBrains.Rider-2026.3.2.1-aarch64.exe
+        url: https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1-aarch64.exe
+        arch: arm64
+        type: exe
+      - name: JetBrains.Rider-2026.3.2.1-aarch64.win.zip
+        url: https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1-aarch64.win.zip
+        arch: arm64
+        type: zip
+  linux:
+    version: 2026.3.2.1(263.9005.134)
+    artifacts:
+      - name: JetBrains.Rider-2026.3.2.1-aarch64.tar.gz
+        url: https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1-aarch64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: JetBrains.Rider-2026.3.2.1.tar.gz
+        url: https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1.tar.gz
+        type: tar.gz
+  mac:
+    version: 2026.3.2.1(263.9005.134)
+    artifacts:
+      - name: JetBrains.Rider-2026.3.2.1.dmg
+        url: https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1.dmg
+        type: dmg
+      - name: JetBrains.Rider-2026.3.2.1-aarch64.dmg
+        url: https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1-aarch64.dmg
+        arch: arm64
+        type: dmg
+checkver:
+  type: script
+  script: jetbrains-product
   args:
     codes: RD
-  name: jetbrains-product

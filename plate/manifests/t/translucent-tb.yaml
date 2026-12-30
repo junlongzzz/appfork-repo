@@ -1,3 +1,4 @@
+id: translucent-tb
 name: TranslucentTB
 author: open source project
 homepage: https://github.com/TranslucentTB/TranslucentTB
@@ -8,11 +9,19 @@ categories:
 platforms:
   windows:
     version: '2026.4'
-    url:
-      Get it on Microsoft Store: https://apps.microsoft.com/store/detail/9PF4KZ2VN4W9
-script:
-  args:
-    autoupdate:
-      Get it on Microsoft Store: https://apps.microsoft.com/store/detail/9PF4KZ2VN4W9
-    url: gh://TranslucentTB/TranslucentTB
-  name: appfork-check-update
+    artifacts:
+      - name: Get it on Microsoft Store
+        url: https://apps.microsoft.com/store/detail/9PF4KZ2VN4W9
+        type: other
+checkver:
+  type: github-release
+  repo: TranslucentTB/TranslucentTB
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: Get it on Microsoft Store
+        url: https://apps.microsoft.com/store/detail/9PF4KZ2VN4W9
+        type: other
+  checksum:
+    type: github-asset-digest

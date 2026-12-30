@@ -1,3 +1,4 @@
+id: clash-verge-rev
 name: Clash Verge Rev
 author: Open Source Software
 homepage: https://github.com/clash-verge-rev/clash-verge-rev
@@ -8,14 +9,27 @@ categories:
 platforms:
   windows:
     version: 2.6.0
-    url:
-      - https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe
-      - https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_arm64-setup.exe
-script:
-  args:
-    autoupdate:
-      - https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v${version}/Clash.Verge_${version}_x64-setup.exe
-      - https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v${version}/Clash.Verge_${version}_arm64-setup.exe
-    url: https://github.com/clash-verge-rev/clash-verge-rev/releases/latest/download/latest.json
+    artifacts:
+      - name: Clash.Verge_2.6.0_x64-setup.exe
+        url: https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe
+        arch: x64
+        type: exe
+      - name: Clash.Verge_2.6.0_arm64-setup.exe
+        url: https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_arm64-setup.exe
+        arch: arm64
+        type: exe
+checkver:
+  type: http
+  url: https://github.com/clash-verge-rev/clash-verge-rev/releases/latest/download/latest.json
+  extract:
     jsonpath: $.version
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v${version}/Clash.Verge_${version}_x64-setup.exe
+        arch: x64
+        type: exe
+      - url: https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v${version}/Clash.Verge_${version}_arm64-setup.exe
+        arch: arm64
+        type: exe

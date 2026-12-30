@@ -1,3 +1,4 @@
+id: tomcat-10
 name: Apache Tomcat 10
 author: The Apache Software Foundation
 homepage: https://tomcat.apache.org
@@ -8,16 +9,35 @@ categories:
 platforms:
   windows:
     version: 10.1.63
-    url:
-      apache-tomcat-10.1.63.exe: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63.exe
-      apache-tomcat-10.1.63-windows-x64.zip: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63-windows-x64.zip
-      apache-tomcat-10.1.63-windows-x86.zip: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63-windows-x86.zip
-script:
-  args:
-    url: https://archive.apache.org/dist/tomcat/tomcat-10/?C=M;O=D
+    artifacts:
+      - name: apache-tomcat-10.1.63.exe
+        url: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63.exe
+        type: exe
+      - name: apache-tomcat-10.1.63-windows-x64.zip
+        url: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63-windows-x64.zip
+        arch: x64
+        type: zip
+      - name: apache-tomcat-10.1.63-windows-x86.zip
+        url: https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.63/bin/apache-tomcat-10.1.63-windows-x86.zip
+        arch: x86
+        type: zip
+checkver:
+  type: http
+  url: https://archive.apache.org/dist/tomcat/tomcat-10/?C=M;O=D
+  extract:
     regex: v(?<version>[\d.]+)/
-    autoupdate:
-      apache-tomcat-${version}.exe: https://archive.apache.org/dist/tomcat/tomcat-10/v${version}/bin/apache-tomcat-${version}.exe
-      apache-tomcat-${version}-windows-x64.zip: https://archive.apache.org/dist/tomcat/tomcat-10/v${version}/bin/apache-tomcat-${version}-windows-x64.zip
-      apache-tomcat-${version}-windows-x86.zip: https://archive.apache.org/dist/tomcat/tomcat-10/v${version}/bin/apache-tomcat-${version}-windows-x86.zip
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: apache-tomcat-${version}.exe
+        url: https://archive.apache.org/dist/tomcat/tomcat-10/v${version}/bin/apache-tomcat-${version}.exe
+        type: exe
+      - name: apache-tomcat-${version}-windows-x64.zip
+        url: https://archive.apache.org/dist/tomcat/tomcat-10/v${version}/bin/apache-tomcat-${version}-windows-x64.zip
+        arch: x64
+        type: zip
+      - name: apache-tomcat-${version}-windows-x86.zip
+        url: https://archive.apache.org/dist/tomcat/tomcat-10/v${version}/bin/apache-tomcat-${version}-windows-x86.zip
+        arch: x86
+        type: zip

@@ -1,3 +1,4 @@
+id: tampermonkey
 name: Tampermonkey
 author: Jan Biniok
 homepage: https://www.tampermonkey.net
@@ -8,18 +9,37 @@ categories:
 platforms:
   extensions:
     version: 5.5.1
-    url:
-      Install on FireFox: https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/
-      Install on Safari: https://apps.apple.com/app/apple-store/id1482490089
-      Install on Chrome: https://chrome.google.com/webstore/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo
-      Install on Microsoft Edge: https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlepeloendndfphd
-script:
-  args:
-    url: https://www.tampermonkey.net/changelog.php
+    artifacts:
+      - name: Install on FireFox
+        url: https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/
+        type: other
+      - name: Install on Safari
+        url: https://apps.apple.com/app/apple-store/id1482490089
+        type: other
+      - name: Install on Chrome
+        url: https://chrome.google.com/webstore/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo
+        type: other
+      - name: Install on Microsoft Edge
+        url: https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlepeloendndfphd
+        type: other
+checkver:
+  type: http
+  url: https://www.tampermonkey.net/changelog.php
+  extract:
     regex: '>(?<version>[\d.]+)<'
-    autoupdate:
-      Install on FireFox: https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/
-      Install on Safari: https://apps.apple.com/app/apple-store/id1482490089
-      Install on Chrome: https://chrome.google.com/webstore/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo
-      Install on Microsoft Edge: https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlepeloendndfphd
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    extensions:
+      - name: Install on FireFox
+        url: https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/
+        type: other
+      - name: Install on Safari
+        url: https://apps.apple.com/app/apple-store/id1482490089
+        type: other
+      - name: Install on Chrome
+        url: https://chrome.google.com/webstore/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo
+        type: other
+      - name: Install on Microsoft Edge
+        url: https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlepeloendndfphd
+        type: other

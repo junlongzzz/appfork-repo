@@ -1,3 +1,4 @@
+id: retroarch
 name: RetroArch
 author: Libretro
 homepage: https://www.retroarch.com
@@ -8,20 +9,53 @@ categories:
 platforms:
   windows:
     version: 1.22.2
-    url:
-      Installer (64bit): https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/RetroArch-Win64-setup.exe
-      Installer (32bit): https://buildbot.libretro.com/stable/1.22.2/windows/x86/RetroArch-Win32-setup.exe
-      Download (64bit): https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/RetroArch.7z
-      Download (32bit): https://buildbot.libretro.com/stable/1.22.2/windows/x86/RetroArch.7z
-      Nightly (64bit): https://buildbot.libretro.com/nightly/windows/x86_64/RetroArch-Win64-setup.exe
-script:
-  args:
+    artifacts:
+      - name: Installer (64bit)
+        url: https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/RetroArch-Win64-setup.exe
+        arch: x64
+        type: exe
+      - name: Installer (32bit)
+        url: https://buildbot.libretro.com/stable/1.22.2/windows/x86/RetroArch-Win32-setup.exe
+        arch: x86
+        type: exe
+      - name: Download (64bit)
+        url: https://buildbot.libretro.com/stable/1.22.2/windows/x86_64/RetroArch.7z
+        arch: x64
+        type: 7z
+      - name: Download (32bit)
+        url: https://buildbot.libretro.com/stable/1.22.2/windows/x86/RetroArch.7z
+        arch: x86
+        type: 7z
+      - name: Nightly (64bit)
+        url: https://buildbot.libretro.com/nightly/windows/x86_64/RetroArch-Win64-setup.exe
+        arch: x64
+        type: exe
+checkver:
+  type: http
+  url: https://www.retroarch.com/?page=platforms
+  extract:
     regex: The current stable version is:\s+([\d.]+)
+autoupdate:
+  strategy: artifacts
+  artifacts:
     windows:
-      Installer (64bit): https://buildbot.libretro.com/stable/${version}/windows/x86_64/RetroArch-Win64-setup.exe
-      Installer (32bit): https://buildbot.libretro.com/stable/${version}/windows/x86/RetroArch-Win32-setup.exe
-      Download (64bit): https://buildbot.libretro.com/stable/${version}/windows/x86_64/RetroArch.7z
-      Download (32bit): https://buildbot.libretro.com/stable/${version}/windows/x86/RetroArch.7z
-      Nightly (64bit): https://buildbot.libretro.com/nightly/windows/x86_64/RetroArch-Win64-setup.exe
-    url: https://www.retroarch.com/?page=platforms
-  name: appfork-check-update
+      - name: Installer (64bit)
+        url: https://buildbot.libretro.com/stable/${version}/windows/x86_64/RetroArch-Win64-setup.exe
+        arch: x64
+        type: exe
+      - name: Installer (32bit)
+        url: https://buildbot.libretro.com/stable/${version}/windows/x86/RetroArch-Win32-setup.exe
+        arch: x86
+        type: exe
+      - name: Download (64bit)
+        url: https://buildbot.libretro.com/stable/${version}/windows/x86_64/RetroArch.7z
+        arch: x64
+        type: 7z
+      - name: Download (32bit)
+        url: https://buildbot.libretro.com/stable/${version}/windows/x86/RetroArch.7z
+        arch: x86
+        type: 7z
+      - name: Nightly (64bit)
+        url: https://buildbot.libretro.com/nightly/windows/x86_64/RetroArch-Win64-setup.exe
+        arch: x64
+        type: exe

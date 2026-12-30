@@ -1,3 +1,4 @@
+id: obs-studio
 name: OBS Studio
 author: OBS Studio Contributors
 homepage: https://obsproject.com
@@ -8,17 +9,45 @@ categories:
 platforms:
   windows:
     version: 33.1.0
-    url:
-      Installer (32-bit): https://cdn-fastly.obsproject.com/downloads/OBS-Studio-33.1.0-Full-Installer-x86.exe
-      Zip (64-bit): https://cdn-fastly.obsproject.com/downloads/OBS-Studio-33.1.0-Full-x64.zip
-      Installer (64-bit): https://cdn-fastly.obsproject.com/downloads/OBS-Studio-33.1.0-Full-Installer-x64.exe
-      Zip (32-bit): https://cdn-fastly.obsproject.com/downloads/OBS-Studio-33.1.0-Full-x86.zip
-script:
-  args:
-    autoupdate:
-      Installer (32-bit): https://cdn-fastly.obsproject.com/downloads/OBS-Studio-${version}-Full-Installer-x86.exe
-      Zip (64-bit): https://cdn-fastly.obsproject.com/downloads/OBS-Studio-${version}-Full-x64.zip
-      Installer (64-bit): https://cdn-fastly.obsproject.com/downloads/OBS-Studio-${version}-Full-Installer-x64.exe
-      Zip (32-bit): https://cdn-fastly.obsproject.com/downloads/OBS-Studio-${version}-Full-x86.zip
-    url: gh://obsproject/obs-studio
-  name: appfork-check-update
+    artifacts:
+      - name: Installer (32-bit)
+        url: https://cdn-fastly.obsproject.com/downloads/OBS-Studio-33.1.0-Full-Installer-x86.exe
+        arch: x86
+        type: exe
+      - name: Zip (64-bit)
+        url: https://cdn-fastly.obsproject.com/downloads/OBS-Studio-33.1.0-Full-x64.zip
+        arch: x64
+        type: zip
+      - name: Installer (64-bit)
+        url: https://cdn-fastly.obsproject.com/downloads/OBS-Studio-33.1.0-Full-Installer-x64.exe
+        arch: x64
+        type: exe
+      - name: Zip (32-bit)
+        url: https://cdn-fastly.obsproject.com/downloads/OBS-Studio-33.1.0-Full-x86.zip
+        arch: x86
+        type: zip
+checkver:
+  type: github-release
+  repo: obsproject/obs-studio
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: Installer (32-bit)
+        url: https://cdn-fastly.obsproject.com/downloads/OBS-Studio-${version}-Full-Installer-x86.exe
+        arch: x86
+        type: exe
+      - name: Zip (64-bit)
+        url: https://cdn-fastly.obsproject.com/downloads/OBS-Studio-${version}-Full-x64.zip
+        arch: x64
+        type: zip
+      - name: Installer (64-bit)
+        url: https://cdn-fastly.obsproject.com/downloads/OBS-Studio-${version}-Full-Installer-x64.exe
+        arch: x64
+        type: exe
+      - name: Zip (32-bit)
+        url: https://cdn-fastly.obsproject.com/downloads/OBS-Studio-${version}-Full-x86.zip
+        arch: x86
+        type: zip
+  checksum:
+    type: github-asset-digest

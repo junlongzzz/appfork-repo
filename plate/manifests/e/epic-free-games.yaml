@@ -1,3 +1,4 @@
+id: epic-free-games
 name: Epic商城喜加一
 author: Epic Games
 homepage: https://store.epicgames.com/zh-CN/free-games
@@ -7,5 +8,10 @@ categories:
 platforms:
   other:
     version: 2026-12-31 00:00:00 (1798646400)
-    url:
-      The Survivalists [2026-12-31 00:00:00]: https://store.epicgames.com/zh-CN/p/the-survivalists-a43bfc
+    artifacts:
+      - name: The Survivalists [2026-12-31 00:00:00]
+        url: https://store.epicgames.com/zh-CN/p/the-survivalists-a43bfc
+        type: other
+checkver:
+  type: script
+  script: epic-free-games

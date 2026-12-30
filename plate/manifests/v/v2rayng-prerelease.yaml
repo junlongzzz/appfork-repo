@@ -1,3 +1,4 @@
+id: v2rayng-prerelease
 name: v2rayNG (Pre-release)
 author: 2dust
 homepage: https://github.com/2dust/v2rayNG
@@ -8,21 +9,55 @@ categories:
 platforms:
   android:
     version: 2.4.9
-    url:
-      v2rayNG_2.4.9-fdroid_arm64-v8a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_arm64-v8a.apk
-      v2rayNG_2.4.9-fdroid_armeabi-v7a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_armeabi-v7a.apk
-      v2rayNG_2.4.9-fdroid_universal.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_universal.apk
-      v2rayNG_2.4.9-fdroid_x86.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_x86.apk
-      v2rayNG_2.4.9-fdroid_x86_64.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_x86_64.apk
-      v2rayNG_2.4.9_arm64-v8a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_arm64-v8a.apk
-      v2rayNG_2.4.9_armeabi-v7a.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_armeabi-v7a.apk
-      v2rayNG_2.4.9_universal.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_universal.apk
-      v2rayNG_2.4.9_x86.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_x86.apk
-      v2rayNG_2.4.9_x86_64.apk: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_x86_64.apk
-script:
-  args:
-    url: gh://2dust/v2rayNG
-    gh:
-      prerelease: true
-      assets_jsonpath: $.assets[?(@.name =~ /v2rayNG.*apk/i)]
-  name: appfork-check-update
+    artifacts:
+      - name: v2rayNG_2.4.9-fdroid_arm64-v8a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_arm64-v8a.apk
+        arch: arm64
+        type: apk
+      - name: v2rayNG_2.4.9-fdroid_armeabi-v7a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_armeabi-v7a.apk
+        arch: armv7
+        type: apk
+      - name: v2rayNG_2.4.9-fdroid_universal.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_universal.apk
+        arch: universal
+        type: apk
+      - name: v2rayNG_2.4.9-fdroid_x86.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_x86.apk
+        arch: x86
+        type: apk
+      - name: v2rayNG_2.4.9-fdroid_x86_64.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_x86_64.apk
+        arch: x64
+        type: apk
+      - name: v2rayNG_2.4.9_arm64-v8a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_arm64-v8a.apk
+        arch: arm64
+        type: apk
+      - name: v2rayNG_2.4.9_armeabi-v7a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_armeabi-v7a.apk
+        arch: armv7
+        type: apk
+      - name: v2rayNG_2.4.9_universal.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_universal.apk
+        arch: universal
+        type: apk
+      - name: v2rayNG_2.4.9_x86.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_x86.apk
+        arch: x86
+        type: apk
+      - name: v2rayNG_2.4.9_x86_64.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_x86_64.apk
+        arch: x64
+        type: apk
+checkver:
+  type: github-release
+  repo: 2dust/v2rayNG
+  prerelease: true
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    android:
+      - assetPattern: (?i)v2rayNG.*apk
+  checksum:
+    type: github-asset-digest

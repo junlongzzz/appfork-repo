@@ -1,3 +1,4 @@
+id: mise
 name: mise
 author: jdx
 homepage: https://mise.jdx.dev
@@ -8,41 +9,77 @@ categories:
 platforms:
   windows:
     version: 2026.12.21
-    url:
-      - https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-windows-x64.exe
-      - https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-windows-arm64.exe
-    script:
-      name: appfork-check-update
-      args:
-        url: github://jdx/mise
-        autoupdate:
-          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-windows-x64.exe
-          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-windows-arm64.exe
-  mac:
-    version: 2026.12.21
-    url:
-      - https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-macos-arm64
-      - https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-macos-x64
-    script:
-      name: appfork-check-update
-      args:
-        url: github://jdx/mise
-        autoupdate:
-          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-macos-arm64
-          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-macos-x64
+    artifacts:
+      - name: mise-v2026.12.21-windows-x64.exe
+        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-windows-x64.exe
+        arch: x64
+        type: exe
+      - name: mise-v2026.12.21-windows-arm64.exe
+        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-windows-arm64.exe
+        arch: arm64
+        type: exe
   linux:
     version: 2026.12.21
-    url:
-      - https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-x64
-      - https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-x64-musl
-      - https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-arm64
-      - https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-arm64-musl
-    script:
-      name: appfork-check-update
-      args:
-        url: github://jdx/mise
-        autoupdate:
-          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-x64
-          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-x64-musl
-          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-arm64
-          - https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-arm64-musl
+    artifacts:
+      - name: mise-v2026.12.21-linux-x64
+        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-x64
+        arch: x64
+        type: other
+      - name: mise-v2026.12.21-linux-x64-musl
+        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-x64-musl
+        arch: x64
+        type: other
+      - name: mise-v2026.12.21-linux-arm64
+        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-arm64
+        arch: arm64
+        type: other
+      - name: mise-v2026.12.21-linux-arm64-musl
+        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-linux-arm64-musl
+        arch: arm64
+        type: other
+  mac:
+    version: 2026.12.21
+    artifacts:
+      - name: mise-v2026.12.21-macos-arm64
+        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-macos-arm64
+        arch: arm64
+        type: other
+      - name: mise-v2026.12.21-macos-x64
+        url: https://github.com/jdx/mise/releases/download/v2026.12.21/mise-v2026.12.21-macos-x64
+        arch: x64
+        type: other
+checkver:
+  type: github-release
+  repo: jdx/mise
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-windows-x64.exe
+        arch: x64
+        type: exe
+      - url: https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-windows-arm64.exe
+        arch: arm64
+        type: exe
+    linux:
+      - url: https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-x64
+        arch: x64
+        type: other
+      - url: https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-x64-musl
+        arch: x64
+        type: other
+      - url: https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-arm64
+        arch: arm64
+        type: other
+      - url: https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-linux-arm64-musl
+        arch: arm64
+        type: other
+    mac:
+      - url: https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-macos-arm64
+        arch: arm64
+        type: other
+      - url: https://github.com/jdx/mise/releases/download/v${version}/mise-v${version}-macos-x64
+        arch: x64
+        type: other
+  checksum:
+    type: github-asset-digest

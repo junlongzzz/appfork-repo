@@ -1,3 +1,4 @@
+id: r-nacos
 name: R-Nacos
 author: R-Nacos
 homepage: https://github.com/nacos-group/r-nacos
@@ -8,12 +9,22 @@ categories:
 platforms:
   other:
     version: 0.8.10
-    url:
-      via GitHub Release: https://github.com/nacos-group/r-nacos/releases/latest
-      via Docker: https://hub.docker.com/r/qingpan/rnacos
-script:
-  args:
-    autoupdate:
-      via GitHub Release: https://github.com/nacos-group/r-nacos/releases/latest
-      via Docker: https://hub.docker.com/r/qingpan/rnacos
-  name: appfork-check-update
+    artifacts:
+      - name: via GitHub Release
+        url: https://github.com/nacos-group/r-nacos/releases/latest
+        type: other
+      - name: via Docker
+        url: https://hub.docker.com/r/qingpan/rnacos
+        type: other
+checkver:
+  type: github-release
+  repo: nacos-group/r-nacos
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    other:
+      - name: via GitHub Release
+        url: https://github.com/nacos-group/r-nacos/releases/latest
+        type: other
+  checksum:
+    type: github-asset-digest

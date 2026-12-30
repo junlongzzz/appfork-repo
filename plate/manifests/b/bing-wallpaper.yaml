@@ -1,3 +1,4 @@
+id: bing-wallpaper
 name: Bing Wallpaper
 author: 微软Microsoft
 homepage: https://www.microsoft.com/zh-cn/bing/bing-wallpaper
@@ -6,9 +7,15 @@ logo: https://news.thewindowsclub.com/wp-content/uploads/2020/10/Bing-Logo.png
 categories:
   - beautify
 platforms:
-  mac:
-    version: upstream
-    url: https://go.microsoft.com/fwlink/?linkid=2181295&brand=bing&installerType=PKG
   windows:
     version: upstream
-    url: https://go.microsoft.com/fwlink/?linkid=2126594
+    artifacts:
+      - name: 下载
+        url: https://go.microsoft.com/fwlink/?linkid=2126594
+        type: other
+  mac:
+    version: upstream
+    artifacts:
+      - name: 下载
+        url: https://go.microsoft.com/fwlink/?linkid=2181295&brand=bing&installerType=PKG
+        type: other

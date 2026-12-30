@@ -1,3 +1,4 @@
+id: flutter
 name: Flutter SDK
 author: Google
 homepage: https://flutter.cn
@@ -6,16 +7,28 @@ logo: https://files.flutter-io.cn/images/branding/flutterlogo/flutter-cn-logo.pn
 categories:
   - development
 platforms:
-  linux:
-    version: 3.50.4
-    url:
-      - https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz
-  mac:
-    version: 3.50.4
-    url:
-      - https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.50.4-stable.zip
-      - https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_3.50.4-stable.zip
   windows:
     version: 3.50.4
-    url:
-      - https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.4-stable.zip
+    artifacts:
+      - name: flutter_windows_3.50.4-stable.zip
+        url: https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.4-stable.zip
+        type: zip
+  linux:
+    version: 3.50.4
+    artifacts:
+      - name: flutter_linux_3.50.4-stable.tar.xz
+        url: https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz
+        type: tar.xz
+  mac:
+    version: 3.50.4
+    artifacts:
+      - name: flutter_macos_3.50.4-stable.zip
+        url: https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_3.50.4-stable.zip
+        type: zip
+      - name: flutter_macos_arm64_3.50.4-stable.zip
+        url: https://storage.googleapis.com/flutter_infra_release/releases/stable/macos/flutter_macos_arm64_3.50.4-stable.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: script
+  script: flutter

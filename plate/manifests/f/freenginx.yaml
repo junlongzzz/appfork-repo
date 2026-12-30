@@ -1,3 +1,4 @@
+id: freenginx
 name: FreeNginx
 author: freenginx.org
 homepage: https://freenginx.org
@@ -8,6 +9,13 @@ categories:
 platforms:
   windows:
     version: 1.31.7/1.30.4
-    url:
-      freenginx-1.31.7.zip (Mainline): https://freenginx.org/download/freenginx-1.31.7.zip
-      freenginx-1.30.4.zip (Stable): https://freenginx.org/download/freenginx-1.30.4.zip
+    artifacts:
+      - name: freenginx-1.31.7.zip (Mainline)
+        url: https://freenginx.org/download/freenginx-1.31.7.zip
+        type: zip
+      - name: freenginx-1.30.4.zip (Stable)
+        url: https://freenginx.org/download/freenginx-1.30.4.zip
+        type: zip
+checkver:
+  type: script
+  script: freenginx

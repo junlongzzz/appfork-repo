@@ -1,3 +1,4 @@
+id: xray-core
 name: Xray-core
 author: Project X Community
 homepage: https://github.com/XTLS/Xray-core
@@ -7,12 +8,23 @@ categories:
 platforms:
   windows:
     version: 26.12.22
-    url:
-      - https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-32.zip
-      - https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-64.zip
-script:
-  args:
-    autoupdate:
-      - https://github.com/XTLS/Xray-core/releases/download/v${version}/Xray-windows-32.zip
-      - https://github.com/XTLS/Xray-core/releases/download/v${version}/Xray-windows-64.zip
-  name: appfork-check-update
+    artifacts:
+      - name: Xray-windows-32.zip
+        url: https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-32.zip
+        type: zip
+      - name: Xray-windows-64.zip
+        url: https://github.com/XTLS/Xray-core/releases/download/v26.12.22/Xray-windows-64.zip
+        type: zip
+checkver:
+  type: github-release
+  repo: XTLS/Xray-core
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/XTLS/Xray-core/releases/download/v${version}/Xray-windows-32.zip
+        type: zip
+      - url: https://github.com/XTLS/Xray-core/releases/download/v${version}/Xray-windows-64.zip
+        type: zip
+  checksum:
+    type: github-asset-digest

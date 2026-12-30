@@ -1,3 +1,4 @@
+id: multica
 name: Multica
 author: multica-ai
 homepage: https://multica.ai
@@ -6,59 +7,135 @@ logo: https://avatars.githubusercontent.com/u/254743058
 categories:
   - development
 platforms:
-  linux:
-    version: 0.19.0
-    url:
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-amd64.deb
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-arm64.deb
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-x86_64.AppImage
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-x86_64.rpm
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-arm64.AppImage
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-aarch64.rpm
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-linux-amd64.tar.gz
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-linux-arm64.tar.gz
-    script:
-      name: appfork-check-update
-      args:
-        url: github://multica-ai/multica
-        autoupdate:
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-amd64.deb
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-arm64.deb
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-x86_64.AppImage
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-x86_64.rpm
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-arm64.AppImage
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-aarch64.rpm
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-linux-amd64.tar.gz
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-linux-arm64.tar.gz
-  mac:
-    version: 0.19.0
-    url:
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-mac-x64.dmg
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-mac-arm64.dmg
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-darwin-amd64.tar.gz
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-darwin-arm64.tar.gz
-    script:
-      name: appfork-check-update
-      args:
-        url: github://multica-ai/multica
-        autoupdate:
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-mac-x64.dmg
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-mac-arm64.dmg
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-darwin-amd64.tar.gz
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-darwin-arm64.tar.gz
   windows:
     version: 0.19.0
-    url:
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-windows-x64.exe
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-windows-arm64.exe
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-windows-amd64.zip
-      - https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-windows-arm64.zip
-    script:
-      name: appfork-check-update
-      args:
-        url: github://multica-ai/multica
-        autoupdate:
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-windows-x64.exe
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-windows-arm64.exe
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-windows-amd64.zip
-          - https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-windows-arm64.zip
+    artifacts:
+      - name: multica-desktop-0.19.0-windows-x64.exe
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-windows-x64.exe
+        arch: x64
+        type: exe
+      - name: multica-desktop-0.19.0-windows-arm64.exe
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-windows-arm64.exe
+        arch: arm64
+        type: exe
+      - name: multica-cli-0.19.0-windows-amd64.zip
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: multica-cli-0.19.0-windows-arm64.zip
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-windows-arm64.zip
+        arch: arm64
+        type: zip
+  linux:
+    version: 0.19.0
+    artifacts:
+      - name: multica-desktop-0.19.0-linux-amd64.deb
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-amd64.deb
+        arch: x64
+        type: deb
+      - name: multica-desktop-0.19.0-linux-arm64.deb
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-arm64.deb
+        arch: arm64
+        type: deb
+      - name: multica-desktop-0.19.0-linux-x86_64.AppImage
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-x86_64.AppImage
+        arch: x64
+        type: appimage
+      - name: multica-desktop-0.19.0-linux-x86_64.rpm
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-x86_64.rpm
+        arch: x64
+        type: rpm
+      - name: multica-desktop-0.19.0-linux-arm64.AppImage
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-arm64.AppImage
+        arch: arm64
+        type: appimage
+      - name: multica-desktop-0.19.0-linux-aarch64.rpm
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-linux-aarch64.rpm
+        arch: arm64
+        type: rpm
+      - name: multica-cli-0.19.0-linux-amd64.tar.gz
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-linux-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: multica-cli-0.19.0-linux-arm64.tar.gz
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-linux-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+  mac:
+    version: 0.19.0
+    artifacts:
+      - name: multica-desktop-0.19.0-mac-x64.dmg
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-mac-x64.dmg
+        arch: x64
+        type: dmg
+      - name: multica-desktop-0.19.0-mac-arm64.dmg
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-desktop-0.19.0-mac-arm64.dmg
+        arch: arm64
+        type: dmg
+      - name: multica-cli-0.19.0-darwin-amd64.tar.gz
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-darwin-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: multica-cli-0.19.0-darwin-arm64.tar.gz
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.0/multica-cli-0.19.0-darwin-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+checkver:
+  type: github-release
+  repo: multica-ai/multica
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-windows-x64.exe
+        arch: x64
+        type: exe
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-windows-arm64.exe
+        arch: arm64
+        type: exe
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-windows-amd64.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-windows-arm64.zip
+        arch: arm64
+        type: zip
+    linux:
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-amd64.deb
+        arch: x64
+        type: deb
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-arm64.deb
+        arch: arm64
+        type: deb
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-x86_64.AppImage
+        arch: x64
+        type: appimage
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-x86_64.rpm
+        arch: x64
+        type: rpm
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-arm64.AppImage
+        arch: arm64
+        type: appimage
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-linux-aarch64.rpm
+        arch: arm64
+        type: rpm
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-linux-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-linux-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+    mac:
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-mac-x64.dmg
+        arch: x64
+        type: dmg
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-desktop-${version}-mac-arm64.dmg
+        arch: arm64
+        type: dmg
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-darwin-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - url: https://github.com/multica-ai/multica/releases/download/v${version}/multica-cli-${version}-darwin-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+  checksum:
+    type: github-asset-digest

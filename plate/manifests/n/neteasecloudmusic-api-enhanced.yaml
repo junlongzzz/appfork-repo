@@ -1,3 +1,4 @@
+id: neteasecloudmusic-api-enhanced
 name: 网易云音乐 API Enhanced
 author: NeteaseCloudMusicApiEnhanced <ncm-enhanced@focalors.ltd>
 homepage: https://github.com/NeteaseCloudMusicApiEnhanced/api-enhanced
@@ -7,14 +8,22 @@ categories:
 platforms:
   other:
     version: 4.42.0
-    url:
-      npm: https://www.npmjs.com/package/@neteasecloudmusicapienhanced/api
-      Docker Image: https://hub.docker.com/r/moefurina/ncm-api
-script:
-  args:
-    autoupdate:
-      npm: https://www.npmjs.com/package/@neteasecloudmusicapienhanced/api
-      Docker Image: https://hub.docker.com/r/moefurina/ncm-api
-    url: https://cdn.jsdelivr.net/npm/@neteasecloudmusicapienhanced/api/package.json
+    artifacts:
+      - name: npm
+        url: https://www.npmjs.com/package/@neteasecloudmusicapienhanced/api
+        type: other
+      - name: Docker Image
+        url: https://hub.docker.com/r/moefurina/ncm-api
+        type: other
+checkver:
+  type: http
+  url: https://cdn.jsdelivr.net/npm/@neteasecloudmusicapienhanced/api/package.json
+  extract:
     jsonpath: $.version
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    other:
+      - name: npm
+        url: https://www.npmjs.com/package/@neteasecloudmusicapienhanced/api
+        type: other

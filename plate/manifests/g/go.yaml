@@ -1,3 +1,4 @@
+id: go
 name: Golang SDK
 author: Google
 homepage: https://go.dev
@@ -8,18 +9,45 @@ categories:
 platforms:
   windows:
     version: 1.27.5
-    url:
-      amd64_msi: https://dl.google.com/go/go1.27.5.windows-amd64.msi
-      amd64_zip: https://dl.google.com/go/go1.27.5.windows-amd64.zip
-      arm64_msi: https://dl.google.com/go/go1.27.5.windows-arm64.msi
-      arm64_zip: https://dl.google.com/go/go1.27.5.windows-arm64.zip
-script:
-  args:
+    artifacts:
+      - name: amd64_msi
+        url: https://dl.google.com/go/go1.27.5.windows-amd64.msi
+        arch: x64
+        type: msi
+      - name: amd64_zip
+        url: https://dl.google.com/go/go1.27.5.windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: arm64_msi
+        url: https://dl.google.com/go/go1.27.5.windows-arm64.msi
+        arch: arm64
+        type: msi
+      - name: arm64_zip
+        url: https://dl.google.com/go/go1.27.5.windows-arm64.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: http
+  url: https://go.dev/dl/
+  extract:
     regex: go([\d.]+)\.windows-
-    autoupdate:
-      amd64_msi: https://dl.google.com/go/go${version}.windows-amd64.msi
-      amd64_zip: https://dl.google.com/go/go${version}.windows-amd64.zip
-      arm64_msi: https://dl.google.com/go/go${version}.windows-arm64.msi
-      arm64_zip: https://dl.google.com/go/go${version}.windows-arm64.zip
-    url: https://go.dev/dl/
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: amd64_msi
+        url: https://dl.google.com/go/go${version}.windows-amd64.msi
+        arch: x64
+        type: msi
+      - name: amd64_zip
+        url: https://dl.google.com/go/go${version}.windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: arm64_msi
+        url: https://dl.google.com/go/go${version}.windows-arm64.msi
+        arch: arm64
+        type: msi
+      - name: arm64_zip
+        url: https://dl.google.com/go/go${version}.windows-arm64.zip
+        arch: arm64
+        type: zip

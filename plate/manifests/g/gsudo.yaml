@@ -1,3 +1,4 @@
+id: gsudo
 name: gsudo
 author: Gerardo Grignoli <gerardog@gmail.com>
 homepage: https://gerardog.github.io/gsudo
@@ -8,17 +9,43 @@ categories:
 platforms:
   windows:
     version: 2.6.1
-    url:
-      gsudo.portable.zip: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.portable.zip
-      gsudo.setup.arm64.msi: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.setup.arm64.msi
-      gsudo.setup.x64.msi: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.setup.x64.msi
-      gsudo.setup.x86.msi: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.setup.x86.msi
-script:
-  args:
-    autoupdate:
-      gsudo.portable.zip: https://github.com/gerardog/gsudo/releases/download/v${version}/gsudo.portable.zip
-      gsudo.setup.arm64.msi: https://github.com/gerardog/gsudo/releases/download/v${version}/gsudo.setup.arm64.msi
-      gsudo.setup.x64.msi: https://github.com/gerardog/gsudo/releases/download/v${version}/gsudo.setup.x64.msi
-      gsudo.setup.x86.msi: https://github.com/gerardog/gsudo/releases/download/v${version}/gsudo.setup.x86.msi
-    url: github://gerardog/gsudo
-  name: appfork-check-update
+    artifacts:
+      - name: gsudo.portable.zip
+        url: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.portable.zip
+        type: zip
+      - name: gsudo.setup.arm64.msi
+        url: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.setup.arm64.msi
+        arch: arm64
+        type: msi
+      - name: gsudo.setup.x64.msi
+        url: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.setup.x64.msi
+        arch: x64
+        type: msi
+      - name: gsudo.setup.x86.msi
+        url: https://github.com/gerardog/gsudo/releases/download/v2.6.1/gsudo.setup.x86.msi
+        arch: x86
+        type: msi
+checkver:
+  type: github-release
+  repo: gerardog/gsudo
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: gsudo.portable.zip
+        url: https://github.com/gerardog/gsudo/releases/download/v${version}/gsudo.portable.zip
+        type: zip
+      - name: gsudo.setup.arm64.msi
+        url: https://github.com/gerardog/gsudo/releases/download/v${version}/gsudo.setup.arm64.msi
+        arch: arm64
+        type: msi
+      - name: gsudo.setup.x64.msi
+        url: https://github.com/gerardog/gsudo/releases/download/v${version}/gsudo.setup.x64.msi
+        arch: x64
+        type: msi
+      - name: gsudo.setup.x86.msi
+        url: https://github.com/gerardog/gsudo/releases/download/v${version}/gsudo.setup.x86.msi
+        arch: x86
+        type: msi
+  checksum:
+    type: github-asset-digest

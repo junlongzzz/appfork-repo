@@ -8,20 +8,24 @@ AppFork is a CLI repository-updater for software manifests.
 
 - Stack: Java 21, Spring Boot 4.0.2, Maven.
 - Runtime type: non-web (`spring.main.web-application-type: none`).
-- Main job: scan `plate/manifests`, execute Groovy update scripts, and rewrite JSON/YAML manifests when versions/URLs change.
+- Main job: scan `plate/manifests`, run `checkver` sources, expand `autoupdate` artifacts, and rewrite YAML manifests when versions/artifacts change.
 - Concurrency model: virtual threads + bounded concurrency (semaphore) in updater execution.
 
 ## Important Paths
 
 - `src/main/java/plus/junlong/appfork/` - application and updater logic.
+- `src/main/java/plus/junlong/appfork/manifest/` - dictionary, loader, schema + semantic validation, artifact model/inference.
+- `src/main/java/plus/junlong/appfork/source/` - checkver sources (github/gitee/http/tencent/script).
+- `src/main/java/plus/junlong/appfork/writer/ManifestWriter.java` - canonical idempotent YAML output + atomic write.
 - `src/main/java/plus/junlong/appfork/script/` - script API + shared script variables.
-- `src/test/java/plus/junlong/appfork/AppForkTests.java` - all current tests/utilities.
+- `src/test/java/plus/junlong/appfork/AppForkTests.java` - tests.
 - `src/main/resources/application.yml` - default profile + repo path.
 - `src/main/resources/application-test.yml` - test logging config.
 - `src/main/resources/application-prod.yml` - prod logging config.
-- `plate/manifests/` - active app manifests (JSON/YAML, grouped by first letter/`#`).
+- `plate/manifests/` - active app manifests (YAML only, grouped by first letter/`#`).
 - `plate/manifests-test/` - test manifests used when profile is `test`.
-- `plate/scripts/` - Groovy scripts implementing update check logic.
+- `plate/scripts/` - Groovy scripts used only by `checkver.type: script`.
+- `schema/manifest.schema.json` - single source of truth for the manifest contract.
 - `.github/workflows/check-update.yml` - scheduled update runner.
 - `.github/workflows/sync-to-gitee.yml` - mirror workflow.
 
@@ -49,10 +53,10 @@ mvn test
 mvn test -Dtest=AppForkTests
 
 # run a single test method
-mvn test -Dtest=AppForkTests#convertJsonOrYaml
+mvn test -Dtest=AppForkTests#canonicalDumpIsIdempotent
 
-# run the manifest verification method only
-mvn test -Dtest=AppForkTests#verifyManifests
+# validate all manifests against schema (no network)
+java -jar ./target/appfork-repo-updater.jar --spring.profiles.active=prod --config.mode=validate
 
 # clean artifacts
 mvn clean
@@ -72,18 +76,22 @@ Lint/format status:
 ## Architecture Notes
 
 - `AppForkApplication` sets timezone to `Asia/Shanghai` in static initializer and boots Spring.
-- `Updater` (`@Component`, `CommandLineRunner`) is the core orchestrator.
+- `Updater` (`@Component`, `CommandLineRunner`) orchestrates scan, validation and concurrent execution; supports `--config.mode=validate`.
+- `manifest/` - dictionary, YAML loader, JSON Schema + semantic validator.
+- `source/` - update sources: `github-release`, `gitee-release`, `http`, `tencent-software`, `script` (Groovy escape hatch).
+- `writer/ManifestWriter` - fixed field order, idempotent YAML output, atomic write.
+- `UpdateEngine` - runs checkver, expands autoupdate (artifacts/matrix), fills checksums, applies updates with downgrade guard and artifact validation.
 - `ScriptUpdater` is the Groovy script contract: `Object checkUpdate(JSONObject manifest, JSONObject args)`.
-- `ScriptVars` exposes shared constants (`USER_AGENT`, `HTTP_CLIENT`, `newHttpClientBuilder()`).
+- `ScriptVars` exposes shared constants (`USER_AGENT`, `HTTP_CLIENT`, `newHttpClientBuilder`).
 
 Updater flow (high level):
 
-1. Resolve manifest directory (`manifests` or `manifests-test` by profile).
-2. Scan `.json`/`.yaml` files with Hutool `FileUtil.loopFiles`.
-3. Validate manifest-level fields (`categories`, `platforms`) and resolve the top-level default `script`.
-4. For each platform: resolve platform-level `script` (falling back to the top-level one), load the Groovy class with cache and lock protection.
-5. Build a single-platform view (`platform` / `version` / `url`) and execute `checkUpdate`; validate returned values. Platforms are processed serially per manifest.
-6. Write back updated manifest (JSON pretty print or YAML dump options).
+1. Resolve manifest directory (`manifests` or `manifests-test` by profile) and schema (`schema/manifest.schema.json`).
+2. Scan `.yaml` manifests; validate each against schema + semantic rules.
+3. For each platform resolve checkver (platform-level overrides top-level) and fetch version (+ assets) via its source.
+4. Expand autoupdate (`artifacts` templates, `assetPattern`, or `matrix`), fill `sha256`/`size` from checksum config.
+5. Apply changes (skip downgrade / invalid artifact), rewrite manifest canonically only when changed.
+6. Any manifest failure makes the process exit non-zero.
 
 ## Java Style Guidelines
 
@@ -104,10 +112,10 @@ Follow existing style in `Updater` and tests:
 - Null/blank checks: prefer Hutool `StrUtil.isBlank()`.
 - Regex checks: prefer Hutool `ReUtil.isMatch()` with precompiled `Pattern` fields.
 - File I/O: prefer Hutool `FileUtil` over raw JDK utilities for read/write convenience.
-- JSON: use fastjson2 `JSON`, `JSONObject`, and `JSONWriter.Feature.PrettyFormat`.
-- YAML: use SnakeYAML and preserve existing `DumperOptions` settings.
+- JSON: use fastjson2 `JSON` and `JSONObject` for manifest manipulation.
+- YAML: use SnakeYAML; manifest output order and formatting are owned by `ManifestWriter` (keep tests/idempotency passing).
 - Error handling: in concurrent blocks, catch broad `Exception`, log concise cause; restore interrupt flag when catching `InterruptedException`.
-- URL validation: follow existing `Updater.isUrl` regex behavior; do not introduce incompatible URL assumptions.
+- URL validation: use `UrlUtil.isValidUrl` (absolute `http(s)://` only).
 - Reflection/script loading: keep constructor/interface checks when changing script loading logic.
 
 ## Groovy Script Conventions
@@ -118,47 +126,45 @@ Follow existing style in `Updater` and tests:
 - Method signature: `Object checkUpdate(JSONObject manifest, JSONObject args)`.
 - Return conventions:
   - `null` => no update
-  - `[version: 'x.y.z', url: ...]` => update payload
+  - `[version: 'x.y.z', artifacts: [[name, url, type, arch?, scope?, sha256?, size?], ...]]` => preferred update payload
+  - `[version: 'x.y.z', url: ...]` => legacy payload, converted to artifacts by inferring `type`/`arch`
   - `[error: 'message']` => script execution error
-- `url` may be `String`, `Map<String, String>`, or `List<String>`.
+- Legacy `url` may be `String`, `Map<String, String>`, or `List<String>`.
 - Scripts generally avoid explicit `package`; loader injects package automatically when absent.
 - Use `ScriptVars.HTTP_CLIENT` and `ScriptVars.USER_AGENT` for network calls when possible.
 
 ## Manifest Conventions
 
-- Supported formats: `.json` and `.yaml` (`.yaml` is the top priority).
-- Directory pattern: `plate/manifests/<letter-or-#>/<name>.<ext>`; names starting with a digit or any non-letter go under `#/`.
-- One manifest may cover one or more platforms of the same app.
-- Required keys: `name`, `homepage`, `author`, `description`, `categories`, `platforms`.
-  - `categories`: non-empty array of allowed category keys.
-  - `platforms`: non-empty map keyed by platform; each value requires `version` and `url`, and may contain `script`.
-- Optional keys: `logo`, `script` (top-level default for all platforms).
-- `script` can be:
-  - absent (default script = manifest filename without extension),
-  - string script name, or
-  - object with `name` and optional `args`.
-  - A platform-level `script` replaces the top-level one for that platform and uses the same shape.
-- Scripts receive a single-platform view: `platforms` is flattened so `manifest.platform`, `manifest.version`, `manifest.url` belong to the current platform.
-- JSON formatting in repo typically uses tabs and compact key/value spacing.
-- Keep category/platform values aligned with existing allowed sets in `Updater`.
+- Format: YAML only (`.yaml`).
+- Directory pattern: `plate/manifests/<filename-first-letter-or-#>/<name>.yaml`.
+- Stable identity: top-level `id` (lowercase, globally unique) is the app code used by consumers; renaming the file does not change app identity.
+- Contract source of truth: `schema/manifest.schema.json`.
+- Required keys: `id`, `name`, `author`, `homepage`, `description`, `categories`, `platforms`.
+  - `platforms.<p>`: `version` (required), `artifacts` (list of typed artifacts), optional `checkver`/`autoupdate` overrides.
+- Optional top-level: `logo`, `checkver`, `autoupdate`.
+- `artifacts` item: `name`, `url`, `type` required; `arch`/`scope`/`sha256`/`size` optional.
+- `checkver` types: `github-release`, `gitee-release`, `http`, `tencent-software`, `script`.
+- `autoupdate` strategies: `artifacts` (explicit templates or `assetPattern`) and `matrix` (aqua-style `${os}/${arch}/${ext}` expansion with `overrides`/`exclude`).
+- Optional `checksum`: `github-asset-digest` or `file` (`url` + `sha256` text).
+- Download URLs must be absolute `http://` or `https://` URLs.
+- Output is canonical via `ManifestWriter`; tests assert dumped YAML matches files.
 
 ## Testing Guidance
 
 - Framework: JUnit 5 via Spring Boot starter test.
-- Existing tests are in a single class: `AppForkTests`.
-- `verifyManifests` executes scripts and validates returned URLs with HEAD/GET fallback.
-- Network-related timeout/reset errors may be treated as warnings in that test logic.
+- Tests are in `src/test/java/plus/junlong/appfork/AppForkTests.java`.
+- Current tests cover schema validation of all manifests, canonical dump idempotency, update guards, matrix autoupdate, checksum filling, script source conversion, and end-to-end autoupdate generation.
+- Tests must not require external network access.
 - When adding tests, keep method-targetable names so `-Dtest=Class#method` remains practical.
-- When generating new manifest files, ask the user whether to run the manifest verification test.
-  - If the user confirms, run `mvn test -Dtest=AppForkTests#verifyManifests`.
-  - Before running, set the test method's `manifestPaths` to include only the newly generated manifest file paths (supports multiple).
-  - After the test finishes (success or failure), restore `manifestPaths` to its original value.
+- When generating/editing manifests, run `mvn test` and the validate-mode CLI command.
 
 ## CI/CD Behavior
 
+- `validate.yml` enforces `mvn test` + schema validate on manifest/schema/script/source changes.
 - `check-update.yml` runs on schedule (`0 3/6 * * *`) and manual dispatch.
-- CI builds with `mvn -B -DskipTests=true package --file pom.xml`.
-- CI runs jar with `--spring.profiles.active=prod`.
+- `validate.yml` runs `mvn test` and validate mode on PR/push for manifest/schema/script/source changes.
+- `check-update.yml` builds with `mvn -B -DskipTests=true package --file pom.xml`, passes `GITHUB_TOKEN`, runs jar with `--spring.profiles.active=prod`.
+- Any manifest failure exits non-zero.
 - If file changes exist, workflow auto-commits and pushes to current branch.
 - A repository dispatch event then triggers gitee sync workflow.
 

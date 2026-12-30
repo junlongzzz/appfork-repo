@@ -1,3 +1,4 @@
+id: nodejs-lts
 name: Node.js LTS
 author: OpenJS Foundation and Node.js contributors.
 homepage: https://nodejs.org
@@ -8,24 +9,64 @@ categories:
 platforms:
   windows:
     version: 26.15.1
-    url:
-      Installer (.msi 32-bit): https://nodejs.org/dist/v26.15.1/node-v26.15.1-x86.msi
-      Installer (.msi 64-bit): https://nodejs.org/dist/v26.15.1/node-v26.15.1-x64.msi
-      Installer (.msi Arm64): https://nodejs.org/dist/v26.15.1/node-v26.15.1-arm64.msi
-      Binary (.zip 32-bit): https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x86.zip
-      Binary (.zip 64-bit): https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip
-      Binary (.zip Arm64): https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-arm64.zip
-      Official Docker Image: https://hub.docker.com/_/node/
-script:
-  args:
+    artifacts:
+      - name: Installer (.msi 32-bit)
+        url: https://nodejs.org/dist/v26.15.1/node-v26.15.1-x86.msi
+        arch: x86
+        type: msi
+      - name: Installer (.msi 64-bit)
+        url: https://nodejs.org/dist/v26.15.1/node-v26.15.1-x64.msi
+        arch: x64
+        type: msi
+      - name: Installer (.msi Arm64)
+        url: https://nodejs.org/dist/v26.15.1/node-v26.15.1-arm64.msi
+        arch: arm64
+        type: msi
+      - name: Binary (.zip 32-bit)
+        url: https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x86.zip
+        arch: x86
+        type: zip
+      - name: Binary (.zip 64-bit)
+        url: https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip
+        arch: x64
+        type: zip
+      - name: Binary (.zip Arm64)
+        url: https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-arm64.zip
+        arch: arm64
+        type: zip
+      - name: Official Docker Image
+        url: https://hub.docker.com/_/node/
+        type: other
+checkver:
+  type: http
+  url: https://nodejs.org/dist/index.json
+  extract:
     jsonpath: $[?(@.lts != false)].version
-    autoupdate:
-      Installer (.msi 32-bit): https://nodejs.org/dist/v${version}/node-v${version}-x86.msi
-      Installer (.msi 64-bit): https://nodejs.org/dist/v${version}/node-v${version}-x64.msi
-      Installer (.msi Arm64): https://nodejs.org/dist/v${version}/node-v${version}-arm64.msi
-      Binary (.zip 32-bit): https://nodejs.org/dist/v${version}/node-v${version}-win-x86.zip
-      Binary (.zip 64-bit): https://nodejs.org/dist/v${version}/node-v${version}-win-x64.zip
-      Binary (.zip Arm64): https://nodejs.org/dist/v${version}/node-v${version}-win-arm64.zip
-      Official Docker Image: https://hub.docker.com/_/node/
-    url: https://nodejs.org/dist/index.json
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: Installer (.msi 32-bit)
+        url: https://nodejs.org/dist/v${version}/node-v${version}-x86.msi
+        arch: x86
+        type: msi
+      - name: Installer (.msi 64-bit)
+        url: https://nodejs.org/dist/v${version}/node-v${version}-x64.msi
+        arch: x64
+        type: msi
+      - name: Installer (.msi Arm64)
+        url: https://nodejs.org/dist/v${version}/node-v${version}-arm64.msi
+        arch: arm64
+        type: msi
+      - name: Binary (.zip 32-bit)
+        url: https://nodejs.org/dist/v${version}/node-v${version}-win-x86.zip
+        arch: x86
+        type: zip
+      - name: Binary (.zip 64-bit)
+        url: https://nodejs.org/dist/v${version}/node-v${version}-win-x64.zip
+        arch: x64
+        type: zip
+      - name: Binary (.zip Arm64)
+        url: https://nodejs.org/dist/v${version}/node-v${version}-win-arm64.zip
+        arch: arm64
+        type: zip

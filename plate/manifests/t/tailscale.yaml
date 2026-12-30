@@ -1,3 +1,4 @@
+id: tailscale
 name: Tailscale
 author: Tailscale Inc.
 homepage: https://tailscale.com
@@ -6,40 +7,67 @@ logo: https://tailscale.com/favicon.png
 categories:
   - network
 platforms:
-  android:
-    version: 1.106.7
-    url:
-      - https://pkgs.tailscale.com/stable/tailscale-android-universal-1.106.7.apk
-    script:
-      args:
-        url: https://pkgs.tailscale.com/stable/
-        regex: tailscale-android-universal-(?<version>[\d.]+)\.apk
-        autoupdate:
-          - https://pkgs.tailscale.com/stable/tailscale-android-universal-${version}.apk
-      name: appfork-check-update
-  mac:
-    version: 1.106.7
-    url:
-      - https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.pkg
-      - https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.zip
-    script:
-      args:
-        url: https://pkgs.tailscale.com/stable/
-        regex: Tailscale-(?<version>[\d.]+)-macos\.pkg
-        autoupdate:
-          - https://pkgs.tailscale.com/stable/Tailscale-${version}-macos.pkg
-          - https://pkgs.tailscale.com/stable/Tailscale-${version}-macos.zip
-      name: appfork-check-update
   windows:
     version: 1.106.6
-    url:
-      - https://pkgs.tailscale.com/stable/tailscale-setup-1.106.6-amd64.msi
-      - https://pkgs.tailscale.com/stable/tailscale-setup-1.106.6-arm64.msi
-    script:
-      args:
-        url: https://pkgs.tailscale.com/stable/
+    artifacts:
+      - name: tailscale-setup-1.106.6-amd64.msi
+        url: https://pkgs.tailscale.com/stable/tailscale-setup-1.106.6-amd64.msi
+        arch: x64
+        type: msi
+      - name: tailscale-setup-1.106.6-arm64.msi
+        url: https://pkgs.tailscale.com/stable/tailscale-setup-1.106.6-arm64.msi
+        arch: arm64
+        type: msi
+    checkver:
+      type: http
+      url: https://pkgs.tailscale.com/stable/
+      extract:
         regex: tailscale-setup-(?<version>[\d.]+)-amd64\.msi
-        autoupdate:
-          - https://pkgs.tailscale.com/stable/tailscale-setup-${version}-amd64.msi
-          - https://pkgs.tailscale.com/stable/tailscale-setup-${version}-arm64.msi
-      name: appfork-check-update
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - url: https://pkgs.tailscale.com/stable/tailscale-setup-${version}-amd64.msi
+          arch: x64
+          type: msi
+        - url: https://pkgs.tailscale.com/stable/tailscale-setup-${version}-arm64.msi
+          arch: arm64
+          type: msi
+  mac:
+    version: 1.106.7
+    artifacts:
+      - name: Tailscale-1.106.7-macos.pkg
+        url: https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.pkg
+        type: pkg
+      - name: Tailscale-1.106.7-macos.zip
+        url: https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.zip
+        type: zip
+    checkver:
+      type: http
+      url: https://pkgs.tailscale.com/stable/
+      extract:
+        regex: Tailscale-(?<version>[\d.]+)-macos\.pkg
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - url: https://pkgs.tailscale.com/stable/Tailscale-${version}-macos.pkg
+          type: pkg
+        - url: https://pkgs.tailscale.com/stable/Tailscale-${version}-macos.zip
+          type: zip
+  android:
+    version: 1.106.7
+    artifacts:
+      - name: tailscale-android-universal-1.106.7.apk
+        url: https://pkgs.tailscale.com/stable/tailscale-android-universal-1.106.7.apk
+        arch: universal
+        type: apk
+    checkver:
+      type: http
+      url: https://pkgs.tailscale.com/stable/
+      extract:
+        regex: tailscale-android-universal-(?<version>[\d.]+)\.apk
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - url: https://pkgs.tailscale.com/stable/tailscale-android-universal-${version}.apk
+          arch: universal
+          type: apk

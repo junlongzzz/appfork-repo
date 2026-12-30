@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appfork.junlong.plus/schema/manifest.schema.json",
+  "title": "AppFork manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "author", "homepage", "description", "categories", "platforms"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "author": { "type": "string", "minLength": 1 },
+    "homepage": { "$ref": "#/$defs/url" },
+    "description": { "type": "string", "minLength": 1 },
+    "logo": { "$ref": "#/$defs/url" },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "network", "chat", "music", "video", "graphics", "games", "office",
+          "reading", "development", "tools", "beautify", "others", "image"
+        ]
+      }
+    },
+    "platforms": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": ["windows", "linux", "mac", "android", "extensions", "other"]
+      },
+      "additionalProperties": { "$ref": "#/$defs/platform" }
+    },
+    "checkver": { "$ref": "#/$defs/checkver" },
+    "autoupdate": { "$ref": "#/$defs/autoupdate" }
+  },
+  "$defs": {
+    "url": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^https?://[^\\s]+$"
+    },
+    "arch": {
+      "type": "string",
+      "enum": ["x64", "arm64", "x86", "armv7", "universal", "other"]
+    },
+    "artifactType": {
+      "type": "string",
+      "enum": [
+        "exe", "msi", "msix", "zip", "7z", "tar.gz", "tar.xz", "tgz", "dmg", "pkg",
+        "deb", "rpm", "appimage", "apk", "aab", "ipa", "jar", "iso", "sh", "ps1", "other"
+      ]
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["user", "machine", "portable"]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "url", "type"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "$ref": "#/$defs/url" },
+        "arch": { "$ref": "#/$defs/arch" },
+        "type": { "$ref": "#/$defs/artifactType" },
+        "scope": { "$ref": "#/$defs/scope" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "size": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version"],
+      "properties": {
+        "version": { "type": "string", "minLength": 1 },
+        "artifacts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/artifact" }
+        },
+        "checkver": { "$ref": "#/$defs/checkver" },
+        "autoupdate": { "$ref": "#/$defs/autoupdate" }
+      }
+    },
+    "extract": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [
+        { "required": ["regex"] },
+        { "required": ["jsonpath"] },
+        { "required": ["xpath"] }
+      ],
+      "properties": {
+        "regex": { "type": "string", "minLength": 1 },
+        "jsonpath": { "type": "string", "minLength": 1 },
+        "xpath": { "type": "string", "minLength": 1 }
+      }
+    },
+    "repo": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "checkver": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "repo"],
+          "properties": {
+            "type": { "const": "github-release" },
+            "repo": { "$ref": "#/$defs/repo" },
+            "prerelease": { "type": "boolean" },
+            "tagRegex": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "repo"],
+          "properties": {
+            "type": { "const": "gitee-release" },
+            "repo": { "$ref": "#/$defs/repo" },
+            "tagRegex": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "url", "extract"],
+          "properties": {
+            "type": { "const": "http" },
+            "url": { "$ref": "#/$defs/url" },
+            "extract": { "$ref": "#/$defs/extract" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "category", "app"],
+          "properties": {
+            "type": { "const": "tencent-software" },
+            "category": { "type": "string", "pattern": "^[0-9]+$" },
+            "app": { "type": "string", "pattern": "^[0-9]+$" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "script"],
+          "properties": {
+            "type": { "const": "script" },
+            "script": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" },
+            "args": { "type": "object" }
+          }
+        }
+      ]
+    },
+    "recipeArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "minLength": 1 },
+        "assetPattern": { "type": "string", "minLength": 1 },
+        "arch": { "$ref": "#/$defs/arch" },
+        "type": { "$ref": "#/$defs/artifactType" },
+        "scope": { "$ref": "#/$defs/scope" },
+        "sha256": { "type": "string", "minLength": 1 }
+      },
+      "oneOf": [
+        { "required": ["url"] },
+        { "required": ["assetPattern"] }
+      ]
+    },
+    "recipeArtifacts": {
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/recipeArtifact" }
+        },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": ["windows", "linux", "mac", "android", "extensions", "other"]
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/recipeArtifact" }
+          }
+        }
+      ]
+    },
+    "checksum": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "github-asset-digest" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "url"],
+          "properties": {
+            "type": { "const": "file" },
+            "url": { "type": "string", "minLength": 1 },
+            "algorithm": { "type": "string", "enum": ["sha256"] }
+          }
+        }
+      ]
+    },
+    "autoupdate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["strategy", "artifacts"],
+          "properties": {
+            "strategy": { "const": "artifacts" },
+            "artifacts": { "$ref": "#/$defs/recipeArtifacts" },
+            "checksum": { "$ref": "#/$defs/checksum" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["strategy", "platforms", "archs", "url", "type"],
+          "properties": {
+            "strategy": { "const": "matrix" },
+            "platforms": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": ["windows", "linux", "mac", "android", "extensions", "other"]
+              },
+              "additionalProperties": { "type": "string", "minLength": 1 }
+            },
+            "archs": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "enum": ["x64", "arm64", "x86", "armv7", "universal", "other"]
+              },
+              "additionalProperties": { "type": "string", "minLength": 1 }
+            },
+            "url": { "type": "string", "minLength": 1 },
+            "name": { "type": "string", "minLength": 1 },
+            "type": { "$ref": "#/$defs/artifactType" },
+            "scope": { "$ref": "#/$defs/scope" },
+            "overrides": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "minProperties": 1,
+                "properties": {
+                  "platform": {
+                    "type": "string",
+                    "enum": ["windows", "linux", "mac", "android", "extensions", "other"]
+                  },
+                  "arch": { "$ref": "#/$defs/arch" },
+                  "name": { "type": "string", "minLength": 1 },
+                  "url": { "type": "string", "minLength": 1 },
+                  "type": { "$ref": "#/$defs/artifactType" },
+                  "scope": { "$ref": "#/$defs/scope" }
+                }
+              }
+            },
+            "exclude": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "platform": {
+                    "type": "string",
+                    "enum": ["windows", "linux", "mac", "android", "extensions", "other"]
+                  },
+                  "arch": {
+                    "type": "string",
+                    "enum": ["x64", "arm64", "x86", "armv7", "universal", "other"]
+                  }
+                }
+              }
+            },
+            "checksum": { "$ref": "#/$defs/checksum" }
+          }
+        }
+      ]
+    }
+  }
+}

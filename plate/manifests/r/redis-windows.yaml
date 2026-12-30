@@ -1,3 +1,4 @@
+id: redis-windows
 name: Redis
 author: Redis
 homepage: https://redis.io
@@ -7,13 +8,29 @@ categories:
 platforms:
   windows:
     version: 8.12.2
-    url:
-      Redis-8.12.2-Windows-x64-with-Service.tar.gz: https://github.com/redis-windows/redis-windows/releases/download/8.12.2/Redis-8.12.2-Windows-x64-with-Service.tar.gz
-      Redis-8.12.2-Windows-x64.tar.gz: https://github.com/redis-windows/redis-windows/releases/download/8.12.2/Redis-8.12.2-Windows-x64.tar.gz
-script:
-  args:
-    url: gh://redis-windows/redis-windows
-    autoupdate:
-      Redis-${version}-Windows-x64-with-Service.tar.gz: https://github.com/redis-windows/redis-windows/releases/download/${version}/Redis-${version}-Windows-x64-with-Service.tar.gz
-      Redis-${version}-Windows-x64.tar.gz: https://github.com/redis-windows/redis-windows/releases/download/${version}/Redis-${version}-Windows-x64.tar.gz
-  name: appfork-check-update
+    artifacts:
+      - name: Redis-8.12.2-Windows-x64-with-Service.tar.gz
+        url: https://github.com/redis-windows/redis-windows/releases/download/8.12.2/Redis-8.12.2-Windows-x64-with-Service.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: Redis-8.12.2-Windows-x64.tar.gz
+        url: https://github.com/redis-windows/redis-windows/releases/download/8.12.2/Redis-8.12.2-Windows-x64.tar.gz
+        arch: x64
+        type: tar.gz
+checkver:
+  type: github-release
+  repo: redis-windows/redis-windows
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: Redis-${version}-Windows-x64-with-Service.tar.gz
+        url: https://github.com/redis-windows/redis-windows/releases/download/${version}/Redis-${version}-Windows-x64-with-Service.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: Redis-${version}-Windows-x64.tar.gz
+        url: https://github.com/redis-windows/redis-windows/releases/download/${version}/Redis-${version}-Windows-x64.tar.gz
+        arch: x64
+        type: tar.gz
+  checksum:
+    type: github-asset-digest

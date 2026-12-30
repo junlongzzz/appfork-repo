@@ -1,3 +1,4 @@
+id: qq-browser
 name: QQ浏览器
 author: Tencent
 homepage: https://browser.qq.com
@@ -8,9 +9,11 @@ categories:
 platforms:
   windows:
     version: 22.7.7006.400
-    url:
-      前往下载: https://pc.qq.com/detail/11/detail_351.html
-script:
-  args:
-    url: tsc://11/351
-  name: appfork-check-update
+    artifacts:
+      - name: 前往下载
+        url: https://pc.qq.com/detail/11/detail_351.html
+        type: other
+checkver:
+  type: tencent-software
+  category: '11'
+  app: '351'

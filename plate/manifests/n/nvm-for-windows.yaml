@@ -1,3 +1,4 @@
+id: nvm-for-windows
 name: NVM for Windows
 author: Open Source Contributors
 homepage: https://github.com/coreybutler/nvm-windows
@@ -7,15 +8,31 @@ categories:
 platforms:
   windows:
     version: 2.1.0
-    url:
-      nvm-noinstall.zip: https://github.com/coreybutler/nvm-windows/releases/download/2.1.0/nvm-noinstall.zip
-      nvm-setup.exe: https://github.com/coreybutler/nvm-windows/releases/download/2.1.0/nvm-setup.exe
-      nvm-setup.zip: https://github.com/coreybutler/nvm-windows/releases/download/2.1.0/nvm-setup.zip
-script:
-  args:
-    url: gh://coreybutler/nvm-windows
-    autoupdate:
-      nvm-noinstall.zip: https://github.com/coreybutler/nvm-windows/releases/download/${version}/nvm-noinstall.zip
-      nvm-setup.exe: https://github.com/coreybutler/nvm-windows/releases/download/${version}/nvm-setup.exe
-      nvm-setup.zip: https://github.com/coreybutler/nvm-windows/releases/download/${version}/nvm-setup.zip
-  name: appfork-check-update
+    artifacts:
+      - name: nvm-noinstall.zip
+        url: https://github.com/coreybutler/nvm-windows/releases/download/2.1.0/nvm-noinstall.zip
+        type: zip
+      - name: nvm-setup.exe
+        url: https://github.com/coreybutler/nvm-windows/releases/download/2.1.0/nvm-setup.exe
+        type: exe
+      - name: nvm-setup.zip
+        url: https://github.com/coreybutler/nvm-windows/releases/download/2.1.0/nvm-setup.zip
+        type: zip
+checkver:
+  type: github-release
+  repo: coreybutler/nvm-windows
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: nvm-noinstall.zip
+        url: https://github.com/coreybutler/nvm-windows/releases/download/${version}/nvm-noinstall.zip
+        type: zip
+      - name: nvm-setup.exe
+        url: https://github.com/coreybutler/nvm-windows/releases/download/${version}/nvm-setup.exe
+        type: exe
+      - name: nvm-setup.zip
+        url: https://github.com/coreybutler/nvm-windows/releases/download/${version}/nvm-setup.zip
+        type: zip
+  checksum:
+    type: github-asset-digest

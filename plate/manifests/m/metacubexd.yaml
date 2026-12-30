@@ -1,3 +1,4 @@
+id: metacubexd
 name: MetaCubeXD
 author: MetaCubeX
 homepage: https://github.com/MetaCubeX/metacubexd
@@ -8,16 +9,37 @@ categories:
 platforms:
   other:
     version: 1.281.1
-    url:
-      compressed-dist.tgz: https://github.com/MetaCubeX/metacubexd/releases/download/v1.281.1/compressed-dist.tgz
-      Official: https://d.metacubex.one
-      GH Pages: https://metacubex.github.io/metacubexd
-      Cloudflare Pages: https://metacubexd.pages.dev
-script:
-  args:
-    autoupdate:
-      compressed-dist.tgz: https://github.com/MetaCubeX/metacubexd/releases/download/v${version}/compressed-dist.tgz
-      Official: https://d.metacubex.one
-      GH Pages: https://metacubex.github.io/metacubexd
-      Cloudflare Pages: https://metacubexd.pages.dev
-  name: appfork-check-update
+    artifacts:
+      - name: compressed-dist.tgz
+        url: https://github.com/MetaCubeX/metacubexd/releases/download/v1.281.1/compressed-dist.tgz
+        type: tgz
+      - name: Official
+        url: https://d.metacubex.one
+        type: other
+      - name: GH Pages
+        url: https://metacubex.github.io/metacubexd
+        type: other
+      - name: Cloudflare Pages
+        url: https://metacubexd.pages.dev
+        type: other
+checkver:
+  type: github-release
+  repo: MetaCubeX/metacubexd
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    other:
+      - name: compressed-dist.tgz
+        url: https://github.com/MetaCubeX/metacubexd/releases/download/v${version}/compressed-dist.tgz
+        type: tgz
+      - name: Official
+        url: https://d.metacubex.one
+        type: other
+      - name: GH Pages
+        url: https://metacubex.github.io/metacubexd
+        type: other
+      - name: Cloudflare Pages
+        url: https://metacubexd.pages.dev
+        type: other
+  checksum:
+    type: github-asset-digest

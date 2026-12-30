@@ -1,3 +1,4 @@
+id: fl-clash
 name: FlClash
 author: open source software
 homepage: https://github.com/chen08209/FlClash
@@ -5,55 +6,107 @@ description: A multi-platform proxy client based on ClashMeta, simple and easy t
 categories:
   - network
 platforms:
-  android:
-    version: 0.9.7
-    url:
-      FlClash-0.9.7-android-arm64-v8a.apk: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-arm64-v8a.apk
-      FlClash-0.9.7-android-armeabi-v7a.apk: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-armeabi-v7a.apk
-      FlClash-0.9.7-android-x86_64.apk: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-x86_64.apk
-    script:
-      args:
-        autoupdate:
-          FlClash-${version}-android-arm64-v8a.apk: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-android-arm64-v8a.apk
-          FlClash-${version}-android-armeabi-v7a.apk: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-android-armeabi-v7a.apk
-          FlClash-${version}-android-x86_64.apk: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-android-x86_64.apk
-        url: github://chen08209/FlClash
-      name: appfork-check-update
-  linux:
-    version: 0.9.7
-    url:
-      FlClash-0.9.7-linux-amd64.deb: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.deb
-      FlClash-0.9.7-linux-amd64.rpm: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.rpm
-      FlClash-0.9.7-linux-amd64.AppImage: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.AppImage
-    script:
-      args:
-        autoupdate:
-          FlClash-${version}-linux-amd64.deb: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-linux-amd64.deb
-          FlClash-${version}-linux-amd64.rpm: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-linux-amd64.rpm
-          FlClash-${version}-linux-amd64.AppImage: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-linux-amd64.AppImage
-        url: github://chen08209/FlClash
-      name: appfork-check-update
-  mac:
-    version: 0.9.7
-    url:
-      FlClash-0.9.7-macos-amd64.dmg: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-amd64.dmg
-      FlClash-0.9.7-macos-arm64.dmg: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-arm64.dmg
-    script:
-      args:
-        autoupdate:
-          FlClash-${version}-macos-amd64.dmg: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-macos-amd64.dmg
-          FlClash-${version}-macos-arm64.dmg: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-macos-arm64.dmg
-        url: github://chen08209/FlClash
-      name: appfork-check-update
   windows:
     version: 0.9.7
-    url:
-      FlClash-0.9.7-windows-amd64-setup.exe: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-setup.exe
-      FlClash-0.9.7-windows-amd64.zip: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64.zip
-    script:
-      args:
-        autoupdate:
-          FlClash-${version}-windows-amd64-setup.exe: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-windows-amd64-setup.exe
-          FlClash-${version}-windows-amd64.zip: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-windows-amd64.zip
-        url: github://chen08209/FlClash
-      name: appfork-check-update
+    artifacts:
+      - name: FlClash-0.9.7-windows-amd64-setup.exe
+        url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-setup.exe
+        arch: x64
+        type: exe
+      - name: FlClash-0.9.7-windows-amd64.zip
+        url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64.zip
+        arch: x64
+        type: zip
+  linux:
+    version: 0.9.7
+    artifacts:
+      - name: FlClash-0.9.7-linux-amd64.deb
+        url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.deb
+        arch: x64
+        type: deb
+      - name: FlClash-0.9.7-linux-amd64.rpm
+        url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.rpm
+        arch: x64
+        type: rpm
+      - name: FlClash-0.9.7-linux-amd64.AppImage
+        url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.AppImage
+        arch: x64
+        type: appimage
+  mac:
+    version: 0.9.7
+    artifacts:
+      - name: FlClash-0.9.7-macos-amd64.dmg
+        url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-amd64.dmg
+        arch: x64
+        type: dmg
+      - name: FlClash-0.9.7-macos-arm64.dmg
+        url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-arm64.dmg
+        arch: arm64
+        type: dmg
+  android:
+    version: 0.9.7
+    artifacts:
+      - name: FlClash-0.9.7-android-arm64-v8a.apk
+        url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-arm64-v8a.apk
+        arch: arm64
+        type: apk
+      - name: FlClash-0.9.7-android-armeabi-v7a.apk
+        url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-armeabi-v7a.apk
+        arch: armv7
+        type: apk
+      - name: FlClash-0.9.7-android-x86_64.apk
+        url: https://github.com/chen08209/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-x86_64.apk
+        arch: x64
+        type: apk
+checkver:
+  type: github-release
+  repo: chen08209/FlClash
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: FlClash-${version}-windows-amd64-setup.exe
+        url: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-windows-amd64-setup.exe
+        arch: x64
+        type: exe
+      - name: FlClash-${version}-windows-amd64.zip
+        url: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-windows-amd64.zip
+        arch: x64
+        type: zip
+    linux:
+      - name: FlClash-${version}-linux-amd64.deb
+        url: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-linux-amd64.deb
+        arch: x64
+        type: deb
+      - name: FlClash-${version}-linux-amd64.rpm
+        url: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-linux-amd64.rpm
+        arch: x64
+        type: rpm
+      - name: FlClash-${version}-linux-amd64.AppImage
+        url: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-linux-amd64.AppImage
+        arch: x64
+        type: appimage
+    mac:
+      - name: FlClash-${version}-macos-amd64.dmg
+        url: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-macos-amd64.dmg
+        arch: x64
+        type: dmg
+      - name: FlClash-${version}-macos-arm64.dmg
+        url: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-macos-arm64.dmg
+        arch: arm64
+        type: dmg
+    android:
+      - name: FlClash-${version}-android-arm64-v8a.apk
+        url: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-android-arm64-v8a.apk
+        arch: arm64
+        type: apk
+      - name: FlClash-${version}-android-armeabi-v7a.apk
+        url: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-android-armeabi-v7a.apk
+        arch: armv7
+        type: apk
+      - name: FlClash-${version}-android-x86_64.apk
+        url: https://github.com/chen08209/FlClash/releases/download/v${version}/FlClash-${version}-android-x86_64.apk
+        arch: x64
+        type: apk
+  checksum:
+    type: github-asset-digest

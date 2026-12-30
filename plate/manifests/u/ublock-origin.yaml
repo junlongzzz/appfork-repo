@@ -1,3 +1,4 @@
+id: ublock-origin
 name: uBlock Origin
 author: uBlockOrigin Contributors
 homepage: https://github.com/gorhill/uBlock
@@ -8,15 +9,31 @@ categories:
 platforms:
   extensions:
     version: 1.78.2
-    url:
-      Install on FireFox: https://addons.mozilla.org/addon/ublock-origin/
-      Install on Chrome: https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm
-      Install on Microsoft Edge: https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak
-script:
-  args:
-    url: github://gorhill/uBlock
-    autoupdate:
-      Install on FireFox: https://addons.mozilla.org/addon/ublock-origin/
-      Install on Chrome: https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm
-      Install on Microsoft Edge: https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak
-  name: appfork-check-update
+    artifacts:
+      - name: Install on FireFox
+        url: https://addons.mozilla.org/addon/ublock-origin/
+        type: other
+      - name: Install on Chrome
+        url: https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm
+        type: other
+      - name: Install on Microsoft Edge
+        url: https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak
+        type: other
+checkver:
+  type: github-release
+  repo: gorhill/uBlock
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    extensions:
+      - name: Install on FireFox
+        url: https://addons.mozilla.org/addon/ublock-origin/
+        type: other
+      - name: Install on Chrome
+        url: https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm
+        type: other
+      - name: Install on Microsoft Edge
+        url: https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak
+        type: other
+  checksum:
+    type: github-asset-digest

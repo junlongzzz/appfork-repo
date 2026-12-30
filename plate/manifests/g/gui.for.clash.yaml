@@ -1,3 +1,4 @@
+id: gui.for.clash
 name: GUI.for.Clash
 author: GUI-for-Cores
 homepage: https://gui-for-cores.github.io
@@ -6,39 +7,69 @@ logo: https://raw.githubusercontent.com/GUI-for-Cores/GUI.for.Clash/main/build/a
 categories:
   - network
 platforms:
-  linux:
-    version: 2.0.0-dev
-    url:
-      GUI.for.Clash-linux-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-linux-amd64.zip
-    script:
-      args:
-        autoupdate:
-          GUI.for.Clash-linux-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-linux-amd64.zip
-        url: gh://GUI-for-Cores/GUI.for.Clash
-      name: appfork-check-update
-  mac:
-    version: 2.0.0-dev
-    url:
-      GUI.for.Clash-darwin-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-darwin-amd64.zip
-      GUI.for.Clash-darwin-arm64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-darwin-arm64.zip
-    script:
-      args:
-        autoupdate:
-          GUI.for.Clash-darwin-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-darwin-amd64.zip
-          GUI.for.Clash-darwin-arm64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-darwin-arm64.zip
-        url: gh://GUI-for-Cores/GUI.for.Clash
-      name: appfork-check-update
   windows:
     version: 2.0.0-dev
-    url:
-      GUI.for.Clash-windows-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-windows-amd64.zip
-      GUI.for.Clash-windows-arm64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-windows-arm64.zip
-      GUI.for.Clash-windows-386.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-windows-386.zip
-    script:
-      args:
-        autoupdate:
-          GUI.for.Clash-windows-amd64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-windows-amd64.zip
-          GUI.for.Clash-windows-arm64.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-windows-arm64.zip
-          GUI.for.Clash-windows-386.zip: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-windows-386.zip
-        url: gh://GUI-for-Cores/GUI.for.Clash
-      name: appfork-check-update
+    artifacts:
+      - name: GUI.for.Clash-windows-amd64.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: GUI.for.Clash-windows-arm64.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-windows-arm64.zip
+        arch: arm64
+        type: zip
+      - name: GUI.for.Clash-windows-386.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-windows-386.zip
+        type: zip
+  linux:
+    version: 2.0.0-dev
+    artifacts:
+      - name: GUI.for.Clash-linux-amd64.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-linux-amd64.zip
+        arch: x64
+        type: zip
+  mac:
+    version: 2.0.0-dev
+    artifacts:
+      - name: GUI.for.Clash-darwin-amd64.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-darwin-amd64.zip
+        arch: x64
+        type: zip
+      - name: GUI.for.Clash-darwin-arm64.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-darwin-arm64.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: github-release
+  repo: GUI-for-Cores/GUI.for.Clash
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: GUI.for.Clash-windows-amd64.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: GUI.for.Clash-windows-arm64.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-windows-arm64.zip
+        arch: arm64
+        type: zip
+      - name: GUI.for.Clash-windows-386.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-windows-386.zip
+        type: zip
+    linux:
+      - name: GUI.for.Clash-linux-amd64.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-linux-amd64.zip
+        arch: x64
+        type: zip
+    mac:
+      - name: GUI.for.Clash-darwin-amd64.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-darwin-amd64.zip
+        arch: x64
+        type: zip
+      - name: GUI.for.Clash-darwin-arm64.zip
+        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-darwin-arm64.zip
+        arch: arm64
+        type: zip
+  checksum:
+    type: github-asset-digest

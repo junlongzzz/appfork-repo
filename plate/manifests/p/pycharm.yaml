@@ -1,3 +1,4 @@
+id: pycharm
 name: PyCharm
 author: JetBrains
 homepage: https://www.jetbrains.com/zh-cn/pycharm/
@@ -6,25 +7,46 @@ logo: https://resources.jetbrains.com/storage/logos/web/pycharm/pycharm.svg
 categories:
   - development
 platforms:
-  linux:
-    version: 2026.3.2(263.9005.85)
-    url:
-      - https://download.jetbrains.com/python/pycharm-2026.3.2-aarch64.tar.gz
-      - https://download.jetbrains.com/python/pycharm-2026.3.2.tar.gz
-  mac:
-    version: 2026.3.2(263.9005.85)
-    url:
-      - https://download.jetbrains.com/python/pycharm-2026.3.2.dmg
-      - https://download.jetbrains.com/python/pycharm-2026.3.2-aarch64.dmg
   windows:
     version: 2026.3.2(263.9005.85)
-    url:
-      - https://download.jetbrains.com/python/pycharm-2026.3.2.exe
-      - https://download.jetbrains.com/python/pycharm-2026.3.2.win.zip
-      - https://download.jetbrains.com/python/pycharm-2026.3.2-aarch64.exe
-      - https://download.jetbrains.com/python/pycharm-2026.3.2-aarch64.win.zip
-script:
+    artifacts:
+      - name: pycharm-2026.3.2.exe
+        url: https://download.jetbrains.com/python/pycharm-2026.3.2.exe
+        type: exe
+      - name: pycharm-2026.3.2.win.zip
+        url: https://download.jetbrains.com/python/pycharm-2026.3.2.win.zip
+        type: zip
+      - name: pycharm-2026.3.2-aarch64.exe
+        url: https://download.jetbrains.com/python/pycharm-2026.3.2-aarch64.exe
+        arch: arm64
+        type: exe
+      - name: pycharm-2026.3.2-aarch64.win.zip
+        url: https://download.jetbrains.com/python/pycharm-2026.3.2-aarch64.win.zip
+        arch: arm64
+        type: zip
+  linux:
+    version: 2026.3.2(263.9005.85)
+    artifacts:
+      - name: pycharm-2026.3.2-aarch64.tar.gz
+        url: https://download.jetbrains.com/python/pycharm-2026.3.2-aarch64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: pycharm-2026.3.2.tar.gz
+        url: https://download.jetbrains.com/python/pycharm-2026.3.2.tar.gz
+        type: tar.gz
+  mac:
+    version: 2026.3.2(263.9005.85)
+    artifacts:
+      - name: pycharm-2026.3.2.dmg
+        url: https://download.jetbrains.com/python/pycharm-2026.3.2.dmg
+        type: dmg
+      - name: pycharm-2026.3.2-aarch64.dmg
+        url: https://download.jetbrains.com/python/pycharm-2026.3.2-aarch64.dmg
+        arch: arm64
+        type: dmg
+checkver:
+  type: script
+  script: jetbrains-product
   args:
     codes: PCP
     '#': Community Edition,Professional Edition
-  name: jetbrains-product

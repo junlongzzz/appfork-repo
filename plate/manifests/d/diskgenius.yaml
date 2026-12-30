@@ -1,3 +1,4 @@
+id: diskgenius
 name: DiskGenius
 author: 易数科技
 homepage: https://www.diskgenius.cn
@@ -8,14 +9,25 @@ categories:
 platforms:
   windows:
     version: 6.3.0.1909
-    url:
-      64位版本: https://www.diskgenius.cn/download/downloadURL.php?Name=DG_64
-      32位版本: https://www.diskgenius.cn/download/downloadURL.php?Name=DG_32
-script:
-  args:
+    artifacts:
+      - name: 64位版本
+        url: https://www.diskgenius.cn/download/downloadURL.php?Name=DG_64
+        type: other
+      - name: 32位版本
+        url: https://www.diskgenius.cn/download/downloadURL.php?Name=DG_32
+        type: other
+checkver:
+  type: http
+  url: https://www.diskgenius.cn/download.php
+  extract:
     regex: '>[vV](?<version>[\d.]+)<'
-    autoupdate:
-      64位版本: https://www.diskgenius.cn/download/downloadURL.php?Name=DG_64
-      32位版本: https://www.diskgenius.cn/download/downloadURL.php?Name=DG_32
-    url: https://www.diskgenius.cn/download.php
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: 64位版本
+        url: https://www.diskgenius.cn/download/downloadURL.php?Name=DG_64
+        type: other
+      - name: 32位版本
+        url: https://www.diskgenius.cn/download/downloadURL.php?Name=DG_32
+        type: other

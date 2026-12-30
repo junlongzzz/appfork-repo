@@ -1,3 +1,4 @@
+id: potplayer
 name: PotPlayer
 author: Daum Communications
 homepage: https://potplayer.daum.net
@@ -7,14 +8,29 @@ categories:
 platforms:
   windows:
     version: '261021'
-    url:
-      64Bit: https://t1.daumcdn.net/potplayer/PotPlayer/Version/261021/PotPlayerSetup64.exe
-      32Bit: https://t1.daumcdn.net/potplayer/PotPlayer/Version/261021/PotPlayerSetup.exe
-script:
-  args:
+    artifacts:
+      - name: 64Bit
+        url: https://t1.daumcdn.net/potplayer/PotPlayer/Version/261021/PotPlayerSetup64.exe
+        arch: x64
+        type: exe
+      - name: 32Bit
+        url: https://t1.daumcdn.net/potplayer/PotPlayer/Version/261021/PotPlayerSetup.exe
+        arch: x86
+        type: exe
+checkver:
+  type: http
+  url: https://t1.daumcdn.net/potplayer/PotPlayer/v4/Update2/UpdateEng.html
+  extract:
     regex: \[(\d+)]
-    autoupdate:
-      64Bit: https://t1.daumcdn.net/potplayer/PotPlayer/Version/${version}/PotPlayerSetup64.exe
-      32Bit: https://t1.daumcdn.net/potplayer/PotPlayer/Version/${version}/PotPlayerSetup.exe
-    url: https://t1.daumcdn.net/potplayer/PotPlayer/v4/Update2/UpdateEng.html
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: 64Bit
+        url: https://t1.daumcdn.net/potplayer/PotPlayer/Version/${version}/PotPlayerSetup64.exe
+        arch: x64
+        type: exe
+      - name: 32Bit
+        url: https://t1.daumcdn.net/potplayer/PotPlayer/Version/${version}/PotPlayerSetup.exe
+        arch: x86
+        type: exe

@@ -1,3 +1,4 @@
+id: clash-nyanpasu
 name: Clash Nyanpasu
 author: Open Source Software
 homepage: https://github.com/libnyanpasu/clash-nyanpasu
@@ -8,13 +9,29 @@ categories:
 platforms:
   windows:
     version: 2.0.1
-    url:
-      Clash.Nyanpasu_2.0.1_x64-setup.exe: https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v2.0.1/Clash.Nyanpasu_2.0.1_x64-setup.exe
-      Clash.Nyanpasu_2.0.1_x64_portable.zip: https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v2.0.1/Clash.Nyanpasu_2.0.1_x64_portable.zip
-script:
-  args:
-    autoupdate:
-      Clash.Nyanpasu_${version}_x64-setup.exe: https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v${version}/Clash.Nyanpasu_${version}_x64-setup.exe
-      Clash.Nyanpasu_${version}_x64_portable.zip: https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v${version}/Clash.Nyanpasu_${version}_x64_portable.zip
-    url: github://libnyanpasu/clash-nyanpasu
-  name: appfork-check-update
+    artifacts:
+      - name: Clash.Nyanpasu_2.0.1_x64-setup.exe
+        url: https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v2.0.1/Clash.Nyanpasu_2.0.1_x64-setup.exe
+        arch: x64
+        type: exe
+      - name: Clash.Nyanpasu_2.0.1_x64_portable.zip
+        url: https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v2.0.1/Clash.Nyanpasu_2.0.1_x64_portable.zip
+        arch: x64
+        type: zip
+checkver:
+  type: github-release
+  repo: libnyanpasu/clash-nyanpasu
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: Clash.Nyanpasu_${version}_x64-setup.exe
+        url: https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v${version}/Clash.Nyanpasu_${version}_x64-setup.exe
+        arch: x64
+        type: exe
+      - name: Clash.Nyanpasu_${version}_x64_portable.zip
+        url: https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v${version}/Clash.Nyanpasu_${version}_x64_portable.zip
+        arch: x64
+        type: zip
+  checksum:
+    type: github-asset-digest

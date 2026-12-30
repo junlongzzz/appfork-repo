@@ -1,3 +1,4 @@
+id: miniconda
 name: Miniconda
 author: Anaconda Inc.
 homepage: https://docs.conda.io/projects/miniconda/en/latest/
@@ -7,14 +8,27 @@ categories:
 platforms:
   windows:
     version: 26.10.0-0
-    url:
-      - https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe
-      - https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86.exe
-script:
-  args:
+    artifacts:
+      - name: Miniconda3-latest-Windows-x86_64.exe
+        url: https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe
+        arch: x64
+        type: exe
+      - name: Miniconda3-latest-Windows-x86.exe
+        url: https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86.exe
+        arch: x86
+        type: exe
+checkver:
+  type: http
+  url: https://repo.anaconda.com/miniconda/
+  extract:
     regex: Miniconda3-py(?<py>\d{3})_(?<version>[\d.-]+)-Windows
-    autoupdate:
-      - https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe
-      - https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86.exe
-    url: https://repo.anaconda.com/miniconda/
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe
+        arch: x64
+        type: exe
+      - url: https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86.exe
+        arch: x86
+        type: exe

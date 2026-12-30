@@ -1,164 +1,168 @@
 # AppFork Repository
 
-本仓库为 [AppFork](https://junlong.plus/ztool/appfork) 远程软件仓库，通过 [Github Actions](https://github.com/actions) 进行自动同步更新仓库内的软件清单文件
+本仓库为 [AppFork](https://junlong.plus/ztool/appfork) 远程软件仓库，通过 GitHub Actions 定时校验并自动同步软件清单。
 
+[![Validate manifests](https://github.com/junlongzzz/appfork-repo/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/junlongzzz/appfork-repo/actions/workflows/validate.yml)
 [![Automatic check repository update](https://github.com/junlongzzz/appfork-repo/actions/workflows/check-update.yml/badge.svg?branch=main)](https://github.com/junlongzzz/appfork-repo/actions/workflows/check-update.yml)
-[![GitHub commit activity (branch)](https://img.shields.io/github/commit-activity/m/junlongzzz/appfork-repo/main)](https://github.com/junlongzzz/appfork-repo/commits/main)
 
-### 仓库目录说明
+## 仓库目录
 
-- `plate` : 仓库软件源所有相关文件存放目录（重要），又名 `盘子`
-    - `plate/deprecated` : 存放废弃的软件 `清单`、`脚本` 文件，不会进行自动同步更新和显示在前端页面内
-    - `plate/manifests` : 存放软件仓库清单文件，一个清单文件对应一个软件，由 `json`/`yaml` 格式编写的文件
-    - `plate/manifests-test` : 存放软件仓库清单文件的测试文件，用于测试清单文件的格式和内容
-    - `plate/scripts` : 存放软件仓库每个软件对应的更新同步脚本代码文件，通过 [`Groovy`](https://github.com/apache/groovy) 语言进行编写和执行
-- `src` : 执行仓库软件清单同步更新的 `Java` 源码，本仓库本身就是一个 `Maven` 项目
+- `schema/manifest.schema.json`：清单契约（JSON Schema），字段校验的唯一来源
+- `plate/manifests/`：软件清单（仅 YAML），一个文件对应一个软件
+- `plate/manifests-test/`：本地调试用测试清单
+- `plate/scripts/`：Groovy 脚本（仅 `checkver.type: script` 时使用）
+- `plate/deprecated/`：废弃清单与脚本归档，不参与扫描
+- `src/`：清单校验与自动更新程序（Java 21 + Maven）
 
-> 项目运行环境要求：`Java 21`、`Maven 3.9.0 or above`
+运行环境要求：`Java 21`、`Maven 3.9+`
 
-### 工作原理说明
+## 工作原理
 
-`AppFork` 内的每个软件对应 `plate/manifests` 下的一个清单文件，每个清单文件在 `plate/scripts` 下都有一个对应或指定的更新脚本，没有对应的脚本文件即代表无需更新，仓库同步代码通过执行脚本内容获取软件最新的版本和下载链接，如有更新就写入更新至软件清单文件内对应的属性即可完成同步更新
+清单由两段声明组成：
 
-### 清单文件和更新脚本编写格式及规则
+- `checkver`：检测最新版本号（`github-release` / `gitee-release` / `http` / `tencent-software` / `script`）
+- `autoupdate`：根据版本号生成各平台类型化产物 `artifacts`（`artifacts` 或 `matrix` 策略，可附带 `checksum`）
 
-本节用于帮助你快速、正确地新增或维护软件条目，尽量做到「可读、可维护、可自动更新」。
+更新流程：遍历清单 → schema 校验 → `checkver` 取版本 → `autoupdate` 展开产物 → 回填校验和 → 只写变化字段（固定字段顺序、幂等 YAML、原子写回）。任一清单失败则进程退出非 0。
 
-> Tips: 可以借助 AI 工具自动生成清单文件，在对应工具中打开本项目，然后通过白话告诉 AI 生成软件清单/脚本等，例如：`添加这个应用：<应用主页或详细描述>`
+## 清单格式
 
-#### 1) 清单文件（`plate/manifests`）
+- 路径：`plate/manifests/<文件名首字母或 #>/<任意文件名>.yaml`
+- 稳定标识：顶层必填 `id`（小写、全局唯一），客户端与入库索引都以 `id` 为准；**重命名文件不会改变应用身份**（例如 `docker_compose.yaml` 的 `id` 为 `docker-compose`）
+- 必填：`id`、`name`、`author`、`homepage`、`description`、`categories`、`platforms`
+- 可选：`logo`、`checkver`、`autoupdate`
+- `platforms.<平台>`：`version`（必填）、`artifacts`（可选，产物列表），平台块内可覆盖 `checkver`/`autoupdate`
+- 平台键：`windows`、`linux`、`mac`、`android`、`extensions`、`other`
+- 分类键：`network`、`chat`、`music`、`video`、`graphics`、`games`、`office`、`reading`、`development`、`tools`、`beautify`、`others`、`image`
 
-- 一个软件对应一个清单文件，推荐使用 `yaml`（也支持 `json`）
-- 一个清单可同时承载同一软件的多个平台，每个平台可拥有独立的版本与下载地址
-- 文件路径建议：`plate/manifests/<首字母或#>/<软件名>.yaml`，首字母为数字或其他非字母字符时统一放入 `#` 目录
-- 文件名应与软件标识一致，尽量全小写，单词用 `-` 连接（如 `git-for-windows.yaml`）
+### 产物（artifacts）
 
-必填字段：
+每个产物是一个对象：
 
-- `name`：软件名称
-- `homepage`：官网或项目主页
-- `author`：作者/组织
-- `description`：简短描述（1 句话，支持 `markdown` 语法）
-- `categories`：软件分类数组，至少一项
-- `platforms`：平台映射，至少一个平台；每个平台包含：
-  - `version`：当前版本号（不要加多余文本）
-  - `url`：下载地址（字符串、列表或键值映射）
-  - `script`：可选，平台级更新脚本配置，覆盖顶层 `script`
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `name` | 是 | 展示名称（如 `Windows x64 Installer`） |
+| `url` | 是 | 绝对 `http://` 或 `https://` 下载地址 |
+| `type` | 是 | `exe`/`msi`/`msix`/`zip`/`7z`/`tar.gz`/`tar.xz`/`tgz`/`dmg`/`pkg`/`deb`/`rpm`/`appimage`/`apk`/`aab`/`ipa`/`jar`/`iso`/`sh`/`ps1`/`other` |
+| `arch` | 否 | `x64`/`arm64`/`x86`/`armv7`/`universal`/`other` |
+| `scope` | 否 | `user`/`machine`/`portable` |
+| `sha256` | 否 | 64 位十六进制 SHA-256 |
+| `size` | 否 | 文件字节数 |
 
-固定值字段的可用取值（必填且区分拼写，建议全小写）：
-
-- `categories`（软件分类，可多选）：
-  - `network` 网络应用
-  - `chat` 社交沟通
-  - `music` 音乐欣赏
-  - `video` 视频播放
-  - `graphics` 图形图像
-  - `games` 游戏娱乐
-  - `office` 办公学习
-  - `reading` 阅读翻译
-  - `development` 编程开发
-  - `tools` 系统工具
-  - `beautify` 主题美化
-  - `others` 其他应用
-  - `image` 系统镜像
-- `platforms` 的键（运行平台）：
-  - `windows` Windows
-  - `linux` Linux
-  - `mac` macOS
-  - `android` Android
-  - `extensions` 浏览器扩展
-  - `other` 其他平台
-
-可选字段：
-
-- `logo`：图标 URL
-- `script`：顶层更新脚本配置，作为所有平台的默认值，支持 3 种写法：
-  - 不指定：默认使用与清单文件同名的脚本（如 `git-for-windows.yaml` 对应 `plate/scripts/git-for-windows.groovy`）
-  - 字符串：直接指定脚本名（如 `script: appfork-check-update`，对应 `plate/scripts/appfork-check-update.groovy`）
-  - 对象（Map）：`name` 指定脚本名，`args` 传递脚本参数（可选）
-
-> 脚本执行时始终只感知当前平台：清单会被展开为单平台视图，`manifest.platform`、`manifest.version`、`manifest.url` 均为当前平台的取值，脚本无需自行处理多平台逻辑。平台级 `script` 与顶层 `script` 结构完全一致。
-
-推荐示例（YAML）：
+### 完整示例
 
 ```yaml
+id: demoapp
 name: DemoApp
 author: Demo
 homepage: https://example.com
 description: This is a demo app.
+logo: https://example.com/logo.png
 categories:
   - development
-  - tools
-logo: https://example.com/logo.png
-script:
-  name: appfork-check-update
-  args:
-    url: https://example.com/api/v1/check_update?app=demoapp
 platforms:
   windows:
     version: 1.0.0
-    url:
-      x64: https://example.com/downloads/demoapp_1.0.0_windows_amd64.zip
-      arm64: https://example.com/downloads/demoapp_1.0.0_windows_arm64.zip
-    script:
-      args:
-        url: https://example.com/api/v1/check_update?app=demoapp&os=windows
+    artifacts:
+      - name: Windows x64 Installer
+        url: https://github.com/owner/repo/releases/download/v1.0.0/demo_1.0.0_x64.exe
+        arch: x64
+        type: exe
+        sha256: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
   linux:
     version: 1.0.0
-    url: https://example.com/downloads/demoapp_1.0.0_linux_amd64.tar.gz
+    artifacts:
+      - name: Linux amd64 tar.gz
+        url: https://github.com/owner/repo/releases/download/v1.0.0/demo_1.0.0_amd64.tar.gz
+        arch: x64
+        type: tar.gz
+checkver:
+  type: github-release
+  repo: owner/repo
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: Windows ${version} x64
+        url: https://github.com/owner/repo/releases/download/v${version}/demo_${version}_x64.exe
+        arch: x64
+        type: exe
+    linux:
+      - name: Linux ${version} amd64 tar.gz
+        url: https://github.com/owner/repo/releases/download/v${version}/demo_${version}_amd64.tar.gz
+        arch: x64
+        type: tar.gz
+  checksum:
+    type: github-asset-digest
 ```
 
-#### 2) 更新脚本（`plate/scripts`）
+### checkver 类型
 
-- 脚本语言：`Groovy`
-- 文件位置：`plate/scripts/<脚本名>.groovy`
-- 类名固定：`UpdateScript`
-- 必须实现接口：`ScriptUpdater`
-- 方法签名固定：`Object checkUpdate(JSONObject manifest, JSONObject args)`
-  - 方法参数：manifest（软件清单文件），args（脚本参数）
+- `github-release`：`repo`，可选 `prerelease`、`tagRegex`（命名组 `version` 或第 1 组）
+- `gitee-release`：`repo`，可选 `tagRegex`
+- `http`：`url` + `extract`（`regex`/`jsonpath`/`xpath` 三选一）
+- `tencent-software`：`category` + `app`（仅更新版本号）
+- `script`：`script` + 可选 `args`，用于声明式配置无法覆盖的场景
 
-返回约定：
+### autoupdate 策略
 
-- `null`：无更新
-- `[version: 'x.y.z', url: ...]`：有更新（`version` 为新版本号，根据实际软件版本格式返回，`url` 支持字符串、列表、映射）
-- `[error: '原因']`：更新执行错误
+**1. `strategy: artifacts`（默认，适合不规则命名）**
 
-#### 3) 推荐优先使用通用脚本 `appfork-check-update`
+- `artifacts` 为平台 → 模板列表（顶层使用）或模板列表（平台块内使用）
+- 模板支持 `url` 或 `assetPattern`（匹配 GitHub Release 附件名/标签），可选 `name`、`arch`、`type`、`scope`、`sha256`
+- `checksum.type`：`github-asset-digest`（取 Release 附件 digest）或 `file`（`url` 指向 sha256sum 文本）
+- 无 `autoupdate` 时只更新版本号，保留已有 `artifacts`
 
-大多数软件无需新建脚本，直接在清单里配置：
+**2. `strategy: matrix`（aqua 风格，适合规则命名）**
 
-- `script.name: appfork-check-update`
-- `script.args.url`: 检测地址（常用 `github://owner/repo`）
-- `script.args.autoupdate`: 用 `${version}` 模板生成下载地址
+```yaml
+autoupdate:
+  strategy: matrix
+  platforms: { windows: win, linux: linux }
+  archs: { x64: amd64, arm64: arm64 }
+  url: https://example.com/tool-${version}-${os}-${arch}.${ext}
+  type: zip
+  overrides:
+    - platform: linux
+      arch: x64
+      type: tar.gz
+  exclude:
+    - platform: windows
+      arch: arm64
+```
 
-常见检测方式：
+占位符：`${version}`、`${clean}`、`${major}`、`${minor}`、`${patch}`、`${prerelease}`、`${buildmetadata}`，矩阵额外支持 `${os}`、`${arch}`、`${ext}`、`${platform}`。
 
-- GitHub 最新正式版：`url: github://owner/repo`
-- 自定义提取规则：可补充 `regex` / `jsonpath` / `xpath`
-- 多架构：`autoupdate` 使用列表或映射
-- 多平台：顶层 `script` 作为默认配置；如各平台检测逻辑不同，在 `platforms.<平台>.script` 中覆盖
-- `autoupdate` 两种写法：顶层 `script` 中可按平台映射（如 `{windows: ..., linux: ...}`，含当前平台键时按平台取值）；平台块内直接写扁平映射（`文件名: 地址`），整体作为当前平台的模板
-- 某版本未提供当前平台的下载文件时（如 JDK 补丁版没有 Windows 安装包）视为无更新，不会写入空地址
+### 脚本约定（`checkver.type: script`）
 
-#### 4) 编写与维护建议
+- 文件位置：`plate/scripts/<script>.groovy`；类名固定 `UpdateScript`，实现 `ScriptUpdater`
+- 方法：`Object checkUpdate(JSONObject manifest, JSONObject args)`
+- `manifest` 提供 `id`、`code`、`platform`、`version`、`artifacts` 及元数据；`url` 为兼容字段
+- 返回 `null` 无更新；`[version: 'x.y.z', artifacts: [[name, url, type, arch?, ...], ...]]` 更新；`[error: '原因']` 失败
+- 兼容旧返回 `url`（字符串 / 列表 / 映射），会按扩展名自动推断 `type`/`arch`
 
-- 描述保持简短准确，不写营销文案
-- 版本号保持“可比对”，避免混入前缀文本（如仅保留 `1.2.3`）
-- 下载链接优先官方源（GitHub Releases、官网直链等）
-- 仅在必要时新增专用 Groovy 脚本，优先复用通用脚本
-- 新增清单后建议同步补充 `plate/manifests-test` 测试样例（如项目已有对应流程）
+## 本地校验与测试
 
-#### 5) 提交前自检清单
+```bash
+# 运行测试（全量 schema 校验、规范输出幂等、策略/校验和/脚本源测试）
+mvn test
 
-- 清单字段完整、缩进正确、无语法错误
-- `categories` 取值合法，`platforms` 至少包含一个平台
-- 每个平台的 `version` 与 `url` 当前可用
-- `autoupdate` 模板可正确替换 `${version}`
-- 脚本（如有）返回值符合约定
-- 本地执行测试通过（至少验证相关测试项）
+# 仅校验清单（不联网、不写文件）
+mvn -B -DskipTests=true package
+java -jar ./target/appfork-repo-updater.jar --spring.profiles.active=prod --config.mode=validate
 
-### 其他说明
+# 本地执行更新（默认 test profile，扫描 plate/manifests-test）
+java -jar ./target/appfork-repo-updater.jar
 
-**Inspired by [Scoop](https://scoop.sh)**
+# 本地执行更新（prod profile；建议设置 GITHUB_TOKEN 避免 GitHub API 限流）
+GITHUB_TOKEN=xxx java -jar ./target/appfork-repo-updater.jar --spring.profiles.active=prod
+```
 
-欢迎PR新软件或维护现有软件~
+## 维护提示
+
+- 新增/修改清单后至少跑一次 `mvn test` 和 validate 命令
+- GitHub 源优先声明 `checksum.type: github-asset-digest`，更新时自动回填 `sha256`/`size`
+- 重命名清单文件时保持 `id` 不变，客户端链接与历史记录不会失效
+- 作为归档的 `plate/deprecated/` 不参与校验与同步
+
+**Inspired by [Scoop](https://scoop.sh)** · 欢迎 PR 新软件或维护现有软件~

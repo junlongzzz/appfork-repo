@@ -1,3 +1,4 @@
+id: bruno
 name: Bruno
 author: open source project
 homepage: https://www.usebruno.com
@@ -8,13 +9,29 @@ categories:
 platforms:
   windows:
     version: 4.4.0
-    url:
-      bruno_4.4.0_x64_win.exe: https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_x64_win.exe
-      bruno_4.4.0_x64_win.zip: https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_x64_win.zip
-script:
-  args:
-    autoupdate:
-      bruno_${version}_x64_win.exe: https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_x64_win.exe
-      bruno_${version}_x64_win.zip: https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_x64_win.zip
-    url: gh://usebruno/bruno
-  name: appfork-check-update
+    artifacts:
+      - name: bruno_4.4.0_x64_win.exe
+        url: https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_x64_win.exe
+        arch: x64
+        type: exe
+      - name: bruno_4.4.0_x64_win.zip
+        url: https://github.com/usebruno/bruno/releases/download/v4.4.0/bruno_4.4.0_x64_win.zip
+        arch: x64
+        type: zip
+checkver:
+  type: github-release
+  repo: usebruno/bruno
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: bruno_${version}_x64_win.exe
+        url: https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_x64_win.exe
+        arch: x64
+        type: exe
+      - name: bruno_${version}_x64_win.zip
+        url: https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_x64_win.zip
+        arch: x64
+        type: zip
+  checksum:
+    type: github-asset-digest

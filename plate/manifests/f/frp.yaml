@@ -1,3 +1,4 @@
+id: frp
 name: frp
 author: fatedier <fatedier@gmail.com>
 homepage: https://github.com/fatedier/frp
@@ -7,13 +8,29 @@ categories:
 platforms:
   windows:
     version: 0.73.0
-    url:
-      frp_0.73.0_windows_amd64.zip: https://github.com/fatedier/frp/releases/download/v0.73.0/frp_0.73.0_windows_amd64.zip
-      frp_0.73.0_windows_arm64.zip: https://github.com/fatedier/frp/releases/download/v0.73.0/frp_0.73.0_windows_arm64.zip
-script:
-  args:
-    url: gh://fatedier/frp
-    autoupdate:
-      frp_${version}_windows_amd64.zip: https://github.com/fatedier/frp/releases/download/v${version}/frp_${version}_windows_amd64.zip
-      frp_${version}_windows_arm64.zip: https://github.com/fatedier/frp/releases/download/v${version}/frp_${version}_windows_arm64.zip
-  name: appfork-check-update
+    artifacts:
+      - name: frp_0.73.0_windows_amd64.zip
+        url: https://github.com/fatedier/frp/releases/download/v0.73.0/frp_0.73.0_windows_amd64.zip
+        arch: x64
+        type: zip
+      - name: frp_0.73.0_windows_arm64.zip
+        url: https://github.com/fatedier/frp/releases/download/v0.73.0/frp_0.73.0_windows_arm64.zip
+        arch: arm64
+        type: zip
+checkver:
+  type: github-release
+  repo: fatedier/frp
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - name: frp_${version}_windows_amd64.zip
+        url: https://github.com/fatedier/frp/releases/download/v${version}/frp_${version}_windows_amd64.zip
+        arch: x64
+        type: zip
+      - name: frp_${version}_windows_arm64.zip
+        url: https://github.com/fatedier/frp/releases/download/v${version}/frp_${version}_windows_arm64.zip
+        arch: arm64
+        type: zip
+  checksum:
+    type: github-asset-digest

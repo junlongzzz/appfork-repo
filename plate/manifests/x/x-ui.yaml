@@ -1,3 +1,4 @@
+id: x-ui
 name: X-UI
 author: Alireza Ahmadi <alireza7@gmail.com>
 homepage: https://github.com/alireza0/x-ui
@@ -7,12 +8,27 @@ categories:
 platforms:
   linux:
     version: 1.16.0
-    url:
-      - https://github.com/alireza0/x-ui/releases/download/1.16.0/x-ui-linux-amd64.tar.gz
-      - https://github.com/alireza0/x-ui/releases/download/1.16.0/x-ui-linux-arm64.tar.gz
-script:
-  args:
-    autoupdate:
-      - https://github.com/alireza0/x-ui/releases/download/${version}/x-ui-linux-amd64.tar.gz
-      - https://github.com/alireza0/x-ui/releases/download/${version}/x-ui-linux-arm64.tar.gz
-  name: appfork-check-update
+    artifacts:
+      - name: x-ui-linux-amd64.tar.gz
+        url: https://github.com/alireza0/x-ui/releases/download/1.16.0/x-ui-linux-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: x-ui-linux-arm64.tar.gz
+        url: https://github.com/alireza0/x-ui/releases/download/1.16.0/x-ui-linux-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+checkver:
+  type: github-release
+  repo: alireza0/x-ui
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    linux:
+      - url: https://github.com/alireza0/x-ui/releases/download/${version}/x-ui-linux-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - url: https://github.com/alireza0/x-ui/releases/download/${version}/x-ui-linux-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+  checksum:
+    type: github-asset-digest

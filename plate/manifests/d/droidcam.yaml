@@ -1,3 +1,4 @@
+id: droidcam
 name: DroidCam
 author: dev47apps
 homepage: https://www.dev47apps.com
@@ -6,32 +7,62 @@ logo: https://files.dev47apps.net/img/app_icon.png
 categories:
   - tools
 platforms:
-  linux:
-    version: 2.2.0
-    url:
-      droidcam_2.2.0.zip: https://files.dev47apps.net/linux/droidcam_2.2.0.zip
-      Android App on Google Play: https://play.google.com/store/apps/developer?id=Dev47Apps
-      iOS App on App Store: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
-    script:
-      args:
-        autoupdate:
-          droidcam_${version}.zip: https://files.dev47apps.net/linux/droidcam_${version}.zip
-          Android App on Google Play: https://play.google.com/store/apps/developer?id=Dev47Apps
-          iOS App on App Store: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
-        url: gh://dev47apps/droidcam
-      name: appfork-check-update
   windows:
     version: 6.5.3
-    url:
-      DroidCam.Setup.6.5.3.exe: https://files.dev47apps.net/win/DroidCam.Setup.6.5.3.exe
-      Android App on Google Play: https://play.google.com/store/apps/developer?id=Dev47Apps
-      iOS App on App Store: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
-    script:
-      args:
-        regex: win-([\d.]+)
-        autoupdate:
-          DroidCam.Setup.${version}.exe: https://files.dev47apps.net/win/DroidCam.Setup.${version}.exe
-          Android App on Google Play: https://play.google.com/store/apps/developer?id=Dev47Apps
-          iOS App on App Store: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
-        url: gh://dev47apps/windows-releases
-      name: appfork-check-update
+    artifacts:
+      - name: DroidCam.Setup.6.5.3.exe
+        url: https://files.dev47apps.net/win/DroidCam.Setup.6.5.3.exe
+        type: exe
+      - name: Android App on Google Play
+        url: https://play.google.com/store/apps/developer?id=Dev47Apps
+        type: other
+      - name: iOS App on App Store
+        url: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
+        type: other
+    checkver:
+      type: github-release
+      repo: dev47apps/windows-releases
+      tagRegex: win-([\d.]+)
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - name: DroidCam.Setup.${version}.exe
+          url: https://files.dev47apps.net/win/DroidCam.Setup.${version}.exe
+          type: exe
+        - name: Android App on Google Play
+          url: https://play.google.com/store/apps/developer?id=Dev47Apps
+          type: other
+        - name: iOS App on App Store
+          url: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
+          type: other
+      checksum:
+        type: github-asset-digest
+  linux:
+    version: 2.2.0
+    artifacts:
+      - name: droidcam_2.2.0.zip
+        url: https://files.dev47apps.net/linux/droidcam_2.2.0.zip
+        type: zip
+      - name: Android App on Google Play
+        url: https://play.google.com/store/apps/developer?id=Dev47Apps
+        type: other
+      - name: iOS App on App Store
+        url: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
+        type: other
+    checkver:
+      type: github-release
+      repo: dev47apps/droidcam
+    autoupdate:
+      strategy: artifacts
+      artifacts:
+        - name: droidcam_${version}.zip
+          url: https://files.dev47apps.net/linux/droidcam_${version}.zip
+          type: zip
+        - name: Android App on Google Play
+          url: https://play.google.com/store/apps/developer?id=Dev47Apps
+          type: other
+        - name: iOS App on App Store
+          url: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
+          type: other
+      checksum:
+        type: github-asset-digest

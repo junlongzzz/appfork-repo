@@ -1,3 +1,4 @@
+id: groovy
 name: Groovy
 author: the Apache Groovy project
 homepage: https://groovy-lang.org
@@ -8,12 +9,19 @@ categories:
 platforms:
   other:
     version: 6.0.2
-    url:
-      apache-groovy-binary-6.0.2.zip: https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.2.zip
-script:
-  args:
+    artifacts:
+      - name: apache-groovy-binary-6.0.2.zip
+        url: https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.2.zip
+        type: zip
+checkver:
+  type: http
+  url: https://groovy.apache.org/download.html
+  extract:
     regex: /apache-groovy-binary-([\d.]+)\.zip
-    autoupdate:
-      apache-groovy-binary-${version}.zip: https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-${version}.zip
-    url: https://groovy.apache.org/download.html
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    other:
+      - name: apache-groovy-binary-${version}.zip
+        url: https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-${version}.zip
+        type: zip

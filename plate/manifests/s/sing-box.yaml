@@ -1,3 +1,4 @@
+id: sing-box
 name: sing-box
 author: SagerNet
 homepage: https://github.com/SagerNet/sing-box
@@ -6,56 +7,135 @@ logo: https://raw.githubusercontent.com/SagerNet/sing-box-for-android/main/app/s
 categories:
   - network
 platforms:
-  android:
-    version: 1.14.12
-    url:
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-android-amd64.tar.gz
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-android-arm64.tar.gz
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-android-armv7.tar.gz
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-arm64-v8a.apk
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-armeabi-v7a.apk
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-foss-universal.apk
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-universal.apk
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-x86.apk
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-x86_64.apk
-    script:
-      args:
-        autoupdate:
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-android-amd64.tar.gz
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-android-arm64.tar.gz
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-android-armv7.tar.gz
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-arm64-v8a.apk
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-armeabi-v7a.apk
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-foss-universal.apk
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-universal.apk
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-x86.apk
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-x86_64.apk
-      name: appfork-check-update
-  mac:
-    version: 1.14.12
-    url:
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-amd64.tar.gz
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-amd64-legacy.tar.gz
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-arm64.tar.gz
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFM-1.14.12-universal.dmg
-    script:
-      args:
-        autoupdate:
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-darwin-amd64.tar.gz
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-darwin-amd64-legacy.tar.gz
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-darwin-arm64.tar.gz
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/SFM-${version}-universal.dmg
-      name: appfork-check-update
   windows:
     version: 1.14.12
-    url:
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-amd64.zip
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-amd64-legacy.zip
-      - https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-arm64.zip
-    script:
-      args:
-        autoupdate:
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-windows-amd64.zip
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-windows-amd64-legacy.zip
-          - https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-windows-arm64.zip
-      name: appfork-check-update
+    artifacts:
+      - name: sing-box-1.14.12-windows-amd64.zip
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: sing-box-1.14.12-windows-amd64-legacy.zip
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-amd64-legacy.zip
+        arch: x64
+        type: zip
+      - name: sing-box-1.14.12-windows-arm64.zip
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-windows-arm64.zip
+        arch: arm64
+        type: zip
+  mac:
+    version: 1.14.12
+    artifacts:
+      - name: sing-box-1.14.12-darwin-amd64.tar.gz
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: sing-box-1.14.12-darwin-amd64-legacy.tar.gz
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-amd64-legacy.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: sing-box-1.14.12-darwin-arm64.tar.gz
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-darwin-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: SFM-1.14.12-universal.dmg
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFM-1.14.12-universal.dmg
+        arch: universal
+        type: dmg
+  android:
+    version: 1.14.12
+    artifacts:
+      - name: sing-box-1.14.12-android-amd64.tar.gz
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-android-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: sing-box-1.14.12-android-arm64.tar.gz
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-android-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: sing-box-1.14.12-android-armv7.tar.gz
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/sing-box-1.14.12-android-armv7.tar.gz
+        arch: armv7
+        type: tar.gz
+      - name: SFA-1.14.12-arm64-v8a.apk
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-arm64-v8a.apk
+        arch: arm64
+        type: apk
+      - name: SFA-1.14.12-armeabi-v7a.apk
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-armeabi-v7a.apk
+        arch: armv7
+        type: apk
+      - name: SFA-1.14.12-foss-universal.apk
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-foss-universal.apk
+        arch: universal
+        type: apk
+      - name: SFA-1.14.12-universal.apk
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-universal.apk
+        arch: universal
+        type: apk
+      - name: SFA-1.14.12-x86.apk
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-x86.apk
+        arch: x86
+        type: apk
+      - name: SFA-1.14.12-x86_64.apk
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.12/SFA-1.14.12-x86_64.apk
+        arch: x64
+        type: apk
+checkver:
+  type: github-release
+  repo: SagerNet/sing-box
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-windows-amd64.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-windows-amd64-legacy.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-windows-arm64.zip
+        arch: arm64
+        type: zip
+    mac:
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-darwin-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-darwin-amd64-legacy.tar.gz
+        arch: x64
+        type: tar.gz
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-darwin-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFM-${version}-universal.dmg
+        arch: universal
+        type: dmg
+    android:
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-android-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-android-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-android-armv7.tar.gz
+        arch: armv7
+        type: tar.gz
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-arm64-v8a.apk
+        arch: arm64
+        type: apk
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-armeabi-v7a.apk
+        arch: armv7
+        type: apk
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-foss-universal.apk
+        arch: universal
+        type: apk
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-universal.apk
+        arch: universal
+        type: apk
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-x86.apk
+        arch: x86
+        type: apk
+      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-x86_64.apk
+        arch: x64
+        type: apk
+  checksum:
+    type: github-asset-digest

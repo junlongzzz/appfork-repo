@@ -1,3 +1,4 @@
+id: nginx
 name: Nginx
 author: Nginx, Inc.
 homepage: https://nginx.org
@@ -8,6 +9,13 @@ categories:
 platforms:
   windows:
     version: 1.31.11/1.30.9
-    url:
-      nginx-1.31.11.zip (mainline): https://nginx.org/download/nginx-1.31.11.zip
-      nginx-1.30.9.zip (stable): https://nginx.org/download/nginx-1.30.9.zip
+    artifacts:
+      - name: nginx-1.31.11.zip (mainline)
+        url: https://nginx.org/download/nginx-1.31.11.zip
+        type: zip
+      - name: nginx-1.30.9.zip (stable)
+        url: https://nginx.org/download/nginx-1.30.9.zip
+        type: zip
+checkver:
+  type: script
+  script: nginx

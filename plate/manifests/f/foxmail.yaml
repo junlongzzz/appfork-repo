@@ -1,3 +1,4 @@
+id: foxmail
 name: Foxmail
 author: Tencent
 homepage: https://www.foxmail.com
@@ -6,9 +7,18 @@ logo: https://www.foxmail.com/favicon.ico
 categories:
   - office
 platforms:
-  mac:
-    version: 1.5.8.95111
-    url: https://www.foxmail.com/mac/download
   windows:
     version: 7.2.25.627
-    url: https://www.foxmail.com/win/download
+    artifacts:
+      - name: 下载
+        url: https://www.foxmail.com/win/download
+        type: other
+  mac:
+    version: 1.5.8.95111
+    artifacts:
+      - name: 下载
+        url: https://www.foxmail.com/mac/download
+        type: other
+checkver:
+  type: script
+  script: foxmail

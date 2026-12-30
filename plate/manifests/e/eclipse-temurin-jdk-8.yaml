@@ -1,3 +1,4 @@
+id: eclipse-temurin-jdk-8
 name: Eclipse Temurin JDK 8
 author: Eclipse Adoptium
 homepage: https://adoptium.net/
@@ -6,27 +7,38 @@ logo: https://adoptium.net/images/adoptium-icon.png
 categories:
   - development
 platforms:
-  linux:
-    version: jdk8u514-b01
-    url:
-      OpenJDK8U-jdk_aarch64_linux_hotspot_8u514b01.tar.gz: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_aarch64_linux_hotspot_8u514b01.tar.gz
-      OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz
-    script:
-      args:
-        url: github://adoptium/temurin8-binaries
-        regex: '"tag_name":\s*"(?<version>jdk8u[^"]+)"'
-        gh:
-          assets_jsonpath: $.assets[?(@.name =~ /OpenJDK8U-jdk_(x64|aarch64)_linux_hotspot_[\w]+\.tar\.gz$/i)]
-      name: appfork-check-update
   windows:
     version: jdk8u514-b01
-    url:
-      OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi
-      OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip
-    script:
-      args:
-        url: github://adoptium/temurin8-binaries
-        regex: '"tag_name":\s*"(?<version>jdk8u[^"]+)"'
-        gh:
-          assets_jsonpath: $.assets[?(@.name =~ /OpenJDK8U-jdk_x64_windows_hotspot_[\w]+\.(msi|zip)$/i)]
-      name: appfork-check-update
+    artifacts:
+      - name: OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi
+        url: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.msi
+        arch: x64
+        type: msi
+      - name: OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip
+        url: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_windows_hotspot_8u514b01.zip
+        arch: x64
+        type: zip
+  linux:
+    version: jdk8u514-b01
+    artifacts:
+      - name: OpenJDK8U-jdk_aarch64_linux_hotspot_8u514b01.tar.gz
+        url: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_aarch64_linux_hotspot_8u514b01.tar.gz
+        arch: arm64
+        type: tar.gz
+      - name: OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz
+        url: https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u514-b01/OpenJDK8U-jdk_x64_linux_hotspot_8u514b01.tar.gz
+        arch: x64
+        type: tar.gz
+checkver:
+  type: github-release
+  repo: adoptium/temurin8-binaries
+  tagRegex: (?<version>jdk8u[^"]+)
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - assetPattern: (?i)OpenJDK8U-jdk_x64_windows_hotspot_[\w]+\.(msi|zip)$
+    linux:
+      - assetPattern: (?i)OpenJDK8U-jdk_(x64|aarch64)_linux_hotspot_[\w]+\.tar\.gz$
+  checksum:
+    type: github-asset-digest

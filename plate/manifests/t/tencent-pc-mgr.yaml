@@ -1,3 +1,4 @@
+id: tencent-pc-mgr
 name: 腾讯电脑管家
 author: Tencent
 homepage: https://guanjia.qq.com
@@ -8,9 +9,11 @@ categories:
 platforms:
   windows:
     version: 18.1.30302.212
-    url:
-      前往下载: https://pc.qq.com/detail/19/detail_25639.html
-script:
-  args:
-    url: tsc://19/25639
-  name: appfork-check-update
+    artifacts:
+      - name: 前往下载
+        url: https://pc.qq.com/detail/19/detail_25639.html
+        type: other
+checkver:
+  type: tencent-software
+  category: '19'
+  app: '25639'

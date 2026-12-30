@@ -1,3 +1,4 @@
+id: ventoy
 name: Ventoy
 author: longpanda <admin@ventoy.net>
 homepage: https://www.ventoy.net/cn/index.html
@@ -6,19 +7,29 @@ logo: https://www.ventoy.net/static/img/ventoy.png?v=1
 categories:
   - tools
 platforms:
-  linux:
-    version: 1.1.19
-    url: https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz
-    script:
-      args:
-        autoupdate: https://github.com/ventoy/Ventoy/releases/download/v${version}/ventoy-${version}-linux.tar.gz
-        url: gh://ventoy/Ventoy
-      name: appfork-check-update
   windows:
     version: 1.1.19
-    url: https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip
-    script:
-      args:
-        autoupdate: https://github.com/ventoy/Ventoy/releases/download/v${version}/ventoy-${version}-windows.zip
-        url: gh://ventoy/Ventoy
-      name: appfork-check-update
+    artifacts:
+      - name: 下载
+        url: https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip
+        type: zip
+  linux:
+    version: 1.1.19
+    artifacts:
+      - name: 下载
+        url: https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz
+        type: tar.gz
+checkver:
+  type: github-release
+  repo: ventoy/Ventoy
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/ventoy/Ventoy/releases/download/v${version}/ventoy-${version}-windows.zip
+        type: zip
+    linux:
+      - url: https://github.com/ventoy/Ventoy/releases/download/v${version}/ventoy-${version}-linux.tar.gz
+        type: tar.gz
+  checksum:
+    type: github-asset-digest

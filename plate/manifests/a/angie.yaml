@@ -1,3 +1,4 @@
+id: angie
 name: Angie
 author: Web Server LLC
 homepage: https://en.angie.software
@@ -8,12 +9,11 @@ categories:
 platforms:
   windows:
     version: 1.12.8
-    url:
-      Installation Doc: https://en.angie.software/angie/docs/installation/
-script:
-  name: appfork-check-update
-  args:
-    url: github://webserver-llc/angie
-    regex: /releases/tag/Angie-(?<version>[\w.]+)
-    autoupdate:
-      Installation Doc: https://en.angie.software/angie/docs/installation/
+    artifacts:
+      - name: Installation Doc
+        url: https://en.angie.software/angie/docs/installation/
+        type: other
+checkver:
+  type: github-release
+  repo: webserver-llc/angie
+  tagRegex: Angie-(?<version>[\w.]+)

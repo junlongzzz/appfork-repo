@@ -1,3 +1,4 @@
+id: steam
 name: Steam
 author: Valve
 homepage: https://store.steampowered.com
@@ -6,12 +7,21 @@ logo: https://store.steampowered.com/favicon.ico
 categories:
   - games
 platforms:
-  linux:
-    version: upstream
-    url: https://media.st.dl.eccdnx.com/client/installer/steam.deb
-  mac:
-    version: upstream
-    url: https://media.st.dl.eccdnx.com/client/installer/steam.dmg
   windows:
     version: upstream
-    url: https://media.st.dl.eccdnx.com/client/installer/SteamSetup.exe
+    artifacts:
+      - name: 下载
+        url: https://media.st.dl.eccdnx.com/client/installer/SteamSetup.exe
+        type: exe
+  linux:
+    version: upstream
+    artifacts:
+      - name: 下载
+        url: https://media.st.dl.eccdnx.com/client/installer/steam.deb
+        type: deb
+  mac:
+    version: upstream
+    artifacts:
+      - name: 下载
+        url: https://media.st.dl.eccdnx.com/client/installer/steam.dmg
+        type: dmg

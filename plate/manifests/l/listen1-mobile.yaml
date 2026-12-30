@@ -1,3 +1,4 @@
+id: listen1-mobile
 name: Listen1
 author: Listen1 Contributors
 homepage: https://listen1.github.io/listen1
@@ -8,6 +9,10 @@ categories:
 platforms:
   android:
     version: 0.8.2
-    url:
-      listen1_0.8.2.apk.zip: https://github.com/listen1/listen1_mobile/releases/download/v0.8.2/listen1_0.8.2.apk.zip
-script: listen1
+    artifacts:
+      - name: listen1_0.8.2.apk.zip
+        url: https://github.com/listen1/listen1_mobile/releases/download/v0.8.2/listen1_0.8.2.apk.zip
+        type: zip
+checkver:
+  type: script
+  script: listen1

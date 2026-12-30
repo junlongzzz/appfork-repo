@@ -1,3 +1,4 @@
+id: opencode
 name: opencode
 author: Anomaly
 homepage: https://opencode.ai
@@ -8,13 +9,27 @@ categories:
 platforms:
   windows:
     version: 2.7.0
-    url:
-      - https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-windows-x64.zip
-      - https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-desktop-windows-x64.exe
-script:
-  name: appfork-check-update
-  args:
-    url: github://anomalyco/opencode
-    autoupdate:
-      - https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-windows-x64.zip
-      - https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-desktop-windows-x64.exe
+    artifacts:
+      - name: opencode-windows-x64.zip
+        url: https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-windows-x64.zip
+        arch: x64
+        type: zip
+      - name: opencode-desktop-windows-x64.exe
+        url: https://github.com/anomalyco/opencode/releases/download/v2.7.0/opencode-desktop-windows-x64.exe
+        arch: x64
+        type: exe
+checkver:
+  type: github-release
+  repo: anomalyco/opencode
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-windows-x64.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/anomalyco/opencode/releases/download/v${version}/opencode-desktop-windows-x64.exe
+        arch: x64
+        type: exe
+  checksum:
+    type: github-asset-digest

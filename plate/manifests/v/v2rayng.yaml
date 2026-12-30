@@ -1,3 +1,4 @@
+id: v2rayng
 name: v2rayNG
 author: 2dust
 homepage: https://github.com/2dust/v2rayNG
@@ -8,19 +9,51 @@ categories:
 platforms:
   android:
     version: 2.3.15
-    url:
-      v2rayNG_2.3.15_x86_64.apk: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86_64.apk
-      v2rayNG_2.3.15_x86.apk: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86.apk
-      v2rayNG_2.3.15_armeabi-v7a.apk: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_armeabi-v7a.apk
-      v2rayNG_2.3.15.apk: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15.apk
-      v2rayNG_2.3.15_arm64-v8a.apk: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_arm64-v8a.apk
-script:
-  args:
-    autoupdate:
-      v2rayNG_${version}_x86_64.apk: https://github.com/2dust/v2rayNG/releases/download/${version}/v2rayNG_${version}_x86_64.apk
-      v2rayNG_${version}_x86.apk: https://github.com/2dust/v2rayNG/releases/download/${version}/v2rayNG_${version}_x86.apk
-      v2rayNG_${version}_armeabi-v7a.apk: https://github.com/2dust/v2rayNG/releases/download/${version}/v2rayNG_${version}_armeabi-v7a.apk
-      v2rayNG_${version}.apk: https://github.com/2dust/v2rayNG/releases/download/${version}/v2rayNG_${version}.apk
-      v2rayNG_${version}_arm64-v8a.apk: https://github.com/2dust/v2rayNG/releases/download/${version}/v2rayNG_${version}_arm64-v8a.apk
-    url: gh://2dust/v2rayNG
-  name: appfork-check-update
+    artifacts:
+      - name: v2rayNG_2.3.15_x86_64.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86_64.apk
+        arch: x64
+        type: apk
+      - name: v2rayNG_2.3.15_x86.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86.apk
+        arch: x86
+        type: apk
+      - name: v2rayNG_2.3.15_armeabi-v7a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_armeabi-v7a.apk
+        arch: armv7
+        type: apk
+      - name: v2rayNG_2.3.15.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15.apk
+        type: apk
+      - name: v2rayNG_2.3.15_arm64-v8a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_arm64-v8a.apk
+        arch: arm64
+        type: apk
+checkver:
+  type: github-release
+  repo: 2dust/v2rayNG
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    android:
+      - name: v2rayNG_${version}_x86_64.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/${version}/v2rayNG_${version}_x86_64.apk
+        arch: x64
+        type: apk
+      - name: v2rayNG_${version}_x86.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/${version}/v2rayNG_${version}_x86.apk
+        arch: x86
+        type: apk
+      - name: v2rayNG_${version}_armeabi-v7a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/${version}/v2rayNG_${version}_armeabi-v7a.apk
+        arch: armv7
+        type: apk
+      - name: v2rayNG_${version}.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/${version}/v2rayNG_${version}.apk
+        type: apk
+      - name: v2rayNG_${version}_arm64-v8a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/${version}/v2rayNG_${version}_arm64-v8a.apk
+        arch: arm64
+        type: apk
+  checksum:
+    type: github-asset-digest

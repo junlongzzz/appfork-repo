@@ -1,3 +1,4 @@
+id: ubuntu
 name: Ubuntu Desktop
 author: Canonical
 homepage: https://ubuntu.com
@@ -8,10 +9,20 @@ categories:
 platforms:
   linux:
     version: '26.10'
-    url: https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/26.10/ubuntu-26.10-desktop-amd64.iso
-script:
-  args:
+    artifacts:
+      - name: 下载
+        url: https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/26.10/ubuntu-26.10-desktop-amd64.iso
+        arch: x64
+        type: iso
+checkver:
+  type: http
+  url: https://ubuntu.com/download/desktop
+  extract:
     regex: '>Ubuntu (?<version>[\d.]+)<'
-    autoupdate: https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/${version}/ubuntu-${version}-desktop-amd64.iso
-    url: https://ubuntu.com/download/desktop
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    linux:
+      - url: https://mirrors.tuna.tsinghua.edu.cn/ubuntu-releases/${version}/ubuntu-${version}-desktop-amd64.iso
+        arch: x64
+        type: iso

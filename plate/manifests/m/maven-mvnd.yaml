@@ -1,3 +1,4 @@
+id: maven-mvnd
 name: Maven Daemon
 author: The Apache Software Foundation
 homepage: https://github.com/apache/maven-mvnd
@@ -7,12 +8,27 @@ categories:
 platforms:
   windows:
     version: 1.1.0
-    url:
-      - https://github.com/apache/maven-mvnd/releases/download/1.1.0/maven-mvnd-1.1.0-windows-amd64.zip
-      - https://github.com/apache/maven-mvnd/releases/download/1.1.0/maven-mvnd-1.1.0-windows-amd64.tar.gz
-script:
-  args:
-    autoupdate:
-      - https://github.com/apache/maven-mvnd/releases/download/${version}/maven-mvnd-${version}-windows-amd64.zip
-      - https://github.com/apache/maven-mvnd/releases/download/${version}/maven-mvnd-${version}-windows-amd64.tar.gz
-  name: appfork-check-update
+    artifacts:
+      - name: maven-mvnd-1.1.0-windows-amd64.zip
+        url: https://github.com/apache/maven-mvnd/releases/download/1.1.0/maven-mvnd-1.1.0-windows-amd64.zip
+        arch: x64
+        type: zip
+      - name: maven-mvnd-1.1.0-windows-amd64.tar.gz
+        url: https://github.com/apache/maven-mvnd/releases/download/1.1.0/maven-mvnd-1.1.0-windows-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+checkver:
+  type: github-release
+  repo: apache/maven-mvnd
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/apache/maven-mvnd/releases/download/${version}/maven-mvnd-${version}-windows-amd64.zip
+        arch: x64
+        type: zip
+      - url: https://github.com/apache/maven-mvnd/releases/download/${version}/maven-mvnd-${version}-windows-amd64.tar.gz
+        arch: x64
+        type: tar.gz
+  checksum:
+    type: github-asset-digest

@@ -1,3 +1,4 @@
+id: fnm
 name: Fast Node Manager (fnm)
 author: Gal Schlezinger <gal@spitfire.co.il>
 homepage: https://github.com/Schniz/fnm
@@ -7,10 +8,18 @@ categories:
 platforms:
   windows:
     version: 1.39.0
-    url:
-      - https://github.com/Schniz/fnm/releases/download/v1.39.0/fnm-windows.zip
-script:
-  name: appfork-check-update
-  args:
-    autoupdate:
-      - https://github.com/Schniz/fnm/releases/download/v${version}/fnm-windows.zip
+    artifacts:
+      - name: fnm-windows.zip
+        url: https://github.com/Schniz/fnm/releases/download/v1.39.0/fnm-windows.zip
+        type: zip
+checkver:
+  type: github-release
+  repo: Schniz/fnm
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://github.com/Schniz/fnm/releases/download/v${version}/fnm-windows.zip
+        type: zip
+  checksum:
+    type: github-asset-digest

@@ -1,3 +1,4 @@
+id: gpg4win
 name: Gpg4win
 author: foss
 homepage: https://www.gpg4win.org
@@ -8,10 +9,18 @@ categories:
 platforms:
   windows:
     version: 5.1.2
-    url: https://files.gpg4win.org/gpg4win-5.1.2.exe
-script:
-  args:
-    url: https://www.gpg4win.org/get-gpg4win.html
+    artifacts:
+      - name: 下载
+        url: https://files.gpg4win.org/gpg4win-5.1.2.exe
+        type: exe
+checkver:
+  type: http
+  url: https://www.gpg4win.org/get-gpg4win.html
+  extract:
     regex: Download Gpg4win ([\d.]+)
-    autoupdate: https://files.gpg4win.org/gpg4win-${version}.exe
-  name: appfork-check-update
+autoupdate:
+  strategy: artifacts
+  artifacts:
+    windows:
+      - url: https://files.gpg4win.org/gpg4win-${version}.exe
+        type: exe
