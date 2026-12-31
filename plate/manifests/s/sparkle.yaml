@@ -7,32 +7,32 @@ categories:
   - network
 platforms:
   windows:
-    version: 1.26.11
+    version: 1.26.12
     artifacts:
-      - name: sparkle-windows-1.26.11-x64-setup.exe
-        url: https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-x64-setup.exe
+      - name: sparkle-windows-1.26.12-x64-setup.exe
+        url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-x64-setup.exe
         arch: x64
         type: exe
-        sha256: b354771290724c99854b5ce66b0cc6e20b0d41602616cc4d407aa44e7c9458fa
-        size: 191087719
-      - name: sparkle-windows-1.26.11-x64-portable.7z
-        url: https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-x64-portable.7z
+        sha256: 14d90707ef8aebbd24e677f651c4d83349696a08ba7b7690c5716217e6af3e1c
+        size: 195272540
+      - name: sparkle-windows-1.26.12-x64-portable.7z
+        url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-x64-portable.7z
         arch: x64
         type: 7z
-        sha256: bdd0dc2b96dde5ac311808ae0a7b1ba0b5ee70593d2e3c8b6a1e7bbd2671c2f9
-        size: 151919896
-      - name: sparkle-windows-1.26.11-arm64-setup.exe
-        url: https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-arm64-setup.exe
+        sha256: f3d5b61b1d1e875de4b6c800e0b73358ec0c3c871835ff898b4846ee0aa4c6a4
+        size: 155454680
+      - name: sparkle-windows-1.26.12-arm64-setup.exe
+        url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-arm64-setup.exe
         arch: arm64
         type: exe
-        sha256: 79130b75b1b8f377faa97e0d8c16b41d8b96ad82fb3036b5782d821f79d572c2
-        size: 180288685
-      - name: sparkle-windows-1.26.11-arm64-portable.7z
-        url: https://github.com/xishang0128/sparkle/releases/download/1.26.11/sparkle-windows-1.26.11-arm64-portable.7z
+        sha256: 4912cf84fba5cc16318481a354879d01119816e885aefeff0eac045a1dc63b28
+        size: 183918833
+      - name: sparkle-windows-1.26.12-arm64-portable.7z
+        url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-arm64-portable.7z
         arch: arm64
         type: 7z
-        sha256: f63ff5e3c830b433e719cd378208f0a7dbca346e7a6a18ff95bf57e3dfc32567
-        size: 141762334
+        sha256: 338c3dee849866872c9d164b78ae654132805bcdd643755d798e07145a40b25b
+        size: 144714125
 checkver:
   type: github-release
   repo: xishang0128/sparkle

@@ -8,110 +8,110 @@ categories:
   - development
 platforms:
   windows:
-    version: 0.19.1
+    version: 0.19.2
     artifacts:
-      - name: multica-desktop-0.19.1-windows-x64.exe
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-windows-x64.exe
+      - name: multica-desktop-0.19.2-windows-x64.exe
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-windows-x64.exe
         arch: x64
         type: exe
-        sha256: eb5169eb79cd2ff25f720f9044ac6f24f75b6c6d1868cf7216b4ad1017b40f4b
-        size: 146224682
-      - name: multica-desktop-0.19.1-windows-arm64.exe
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-windows-arm64.exe
+        sha256: c54f07362e159bdfbcdb3af75df933eb397a4872990f3248535cb39be1728983
+        size: 146232761
+      - name: multica-desktop-0.19.2-windows-arm64.exe
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-windows-arm64.exe
         arch: arm64
         type: exe
-        sha256: cd1f8e60473aaf5cba83f8f1923c2fb3b825affec8f0c2acf21cd293ea8bd9d1
-        size: 145496485
-      - name: multica-cli-0.19.1-windows-amd64.zip
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-cli-0.19.1-windows-amd64.zip
+        sha256: 32a0e31234a88c183393c539ec7fb10593cded7175ef1d7eae72cd89519bd0df
+        size: 145511782
+      - name: multica-cli-0.19.2-windows-amd64.zip
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-cli-0.19.2-windows-amd64.zip
         arch: x64
         type: zip
-        sha256: 6c93d4664c352f0b86ed62790494f55312162fd941a4421caf4e0a228d088850
-        size: 10847411
-      - name: multica-cli-0.19.1-windows-arm64.zip
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-cli-0.19.1-windows-arm64.zip
+        sha256: a70ca9981dc007ed87bf2acbc8fb9ddb34a1dc8bcfc91c4090657cd17bf8bcd1
+        size: 10854002
+      - name: multica-cli-0.19.2-windows-arm64.zip
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-cli-0.19.2-windows-arm64.zip
         arch: arm64
         type: zip
-        sha256: 0b04968b09885a2b3aea024318f37776b0f6203be747d493660ace20b1982f92
-        size: 9729692
+        sha256: 17f3ea9a92833395908f64deb8b1d882231348d194dfd006de0a69a7e498c5df
+        size: 9737736
   linux:
-    version: 0.19.1
+    version: 0.19.2
     artifacts:
-      - name: multica-desktop-0.19.1-linux-amd64.deb
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-linux-amd64.deb
+      - name: multica-desktop-0.19.2-linux-amd64.deb
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-linux-amd64.deb
         arch: x64
         type: deb
-        sha256: 914e7708c759230ba3a813b6eb9f571f5403496f17677b4dfc9be254b7e12b2d
-        size: 136015796
-      - name: multica-desktop-0.19.1-linux-arm64.deb
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-linux-arm64.deb
+        sha256: 1ecf0296c614e8468e5096fb35541b599535158d7b909e0afb0d0b5cca69c9ef
+        size: 136045700
+      - name: multica-desktop-0.19.2-linux-arm64.deb
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-linux-arm64.deb
         arch: arm64
         type: deb
-        sha256: f08a17176351018b6674ac2079d292df1ec632cb9c844f0938226d1053d2687d
-        size: 130794300
-      - name: multica-desktop-0.19.1-linux-x86_64.AppImage
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-linux-x86_64.AppImage
+        sha256: 397e98192a96e14bc28312ba1051c51e52c6e112f570ab0095c8b20e5aef43cd
+        size: 130814568
+      - name: multica-desktop-0.19.2-linux-x86_64.AppImage
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-linux-x86_64.AppImage
         arch: x64
         type: appimage
-        sha256: e4fe748b55677c4fea3dbdf50bf12c6b46098a0035fe091ae814c410b88feb13
-        size: 168016585
-      - name: multica-desktop-0.19.1-linux-x86_64.rpm
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-linux-x86_64.rpm
+        sha256: f6f456772fe3f161e8c2cadf8cd8345a041880406c10d66a71db7b1b415cc1ae
+        size: 168041810
+      - name: multica-desktop-0.19.2-linux-x86_64.rpm
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-linux-x86_64.rpm
         arch: x64
         type: rpm
-        sha256: b27976408eb6fa954aed11c966d4968c176946ffdf8e8b9291c77e0e68307963
-        size: 121855920
-      - name: multica-desktop-0.19.1-linux-arm64.AppImage
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-linux-arm64.AppImage
+        sha256: 9465aedc6ee6cf43ad26eb01ae9529e855102a7f2efd3b1a41635935c6d05081
+        size: 121867536
+      - name: multica-desktop-0.19.2-linux-arm64.AppImage
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-linux-arm64.AppImage
         arch: arm64
         type: appimage
-        sha256: 27bf58af35eba7b83ee1dcd99652a32b1bce724b115344273660103250dfc9fc
-        size: 170123446
-      - name: multica-desktop-0.19.1-linux-aarch64.rpm
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-linux-aarch64.rpm
+        sha256: 6d8638f8872411f7bc41b65b916c653db87f4dd5535c03a30602b76f49589aa1
+        size: 170144363
+      - name: multica-desktop-0.19.2-linux-aarch64.rpm
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-linux-aarch64.rpm
         arch: arm64
         type: rpm
-        sha256: bde76a9512d8e88c95f532e94ddd92cd8d895fe69638ea3552d8471b5de55e57
-        size: 116886308
-      - name: multica-cli-0.19.1-linux-amd64.tar.gz
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-cli-0.19.1-linux-amd64.tar.gz
+        sha256: dfca9bf3444be3e68756f3be378f1372dadcbc430ab142a0dddc01a3b28ed208
+        size: 116896948
+      - name: multica-cli-0.19.2-linux-amd64.tar.gz
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-cli-0.19.2-linux-amd64.tar.gz
         arch: x64
         type: tar.gz
-        sha256: f66812179473df44f1bddf176b017cf3c2874bd5f32cb2d10c14399b436ac225
-        size: 10616558
-      - name: multica-cli-0.19.1-linux-arm64.tar.gz
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-cli-0.19.1-linux-arm64.tar.gz
+        sha256: c418962611870d288a664713f05532398fe0e38962dd48ab47e6b4517d975c98
+        size: 10624869
+      - name: multica-cli-0.19.2-linux-arm64.tar.gz
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-cli-0.19.2-linux-arm64.tar.gz
         arch: arm64
         type: tar.gz
-        sha256: 3fffdcc78e192236aaf75c8f377b6a1ef73dceb47c94ade598ea3dc77b1d9cdc
-        size: 9630815
+        sha256: ae79882bf0adc92c8e4428b9ad8ffce87b85df575bac1c70b881f4fce4ece9dc
+        size: 9638635
   mac:
-    version: 0.19.1
+    version: 0.19.2
     artifacts:
-      - name: multica-desktop-0.19.1-mac-x64.dmg
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-mac-x64.dmg
+      - name: multica-desktop-0.19.2-mac-x64.dmg
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-mac-x64.dmg
         arch: x64
         type: dmg
-        sha256: 171132115d1b2b1524aa8560a05fe7192c4413b016ba2e43574d87d2bd1d238a
-        size: 177486299
-      - name: multica-desktop-0.19.1-mac-arm64.dmg
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-desktop-0.19.1-mac-arm64.dmg
+        sha256: 5a417d984235a3665dc11d644fd05afe4a17f95c4f31351a5b3712bd15374543
+        size: 177528945
+      - name: multica-desktop-0.19.2-mac-arm64.dmg
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-desktop-0.19.2-mac-arm64.dmg
         arch: arm64
         type: dmg
-        sha256: 7cdad7bd1e14913f37fd2735a2d1d9fa6fa95c630d6ab371cba3d13fd4de51ee
-        size: 167126471
-      - name: multica-cli-0.19.1-darwin-amd64.tar.gz
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-cli-0.19.1-darwin-amd64.tar.gz
+        sha256: e683e02839feda5b03f3f3beedf18cc396f2a0d8671afa61eb48b040c50c2597
+        size: 167136600
+      - name: multica-cli-0.19.2-darwin-amd64.tar.gz
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-cli-0.19.2-darwin-amd64.tar.gz
         arch: x64
         type: tar.gz
-        sha256: 1a747402689bd979fd15fb6d029f41d7197087e9dd00e38b38876a8d6a69711c
-        size: 10857294
-      - name: multica-cli-0.19.1-darwin-arm64.tar.gz
-        url: https://github.com/multica-ai/multica/releases/download/v0.19.1/multica-cli-0.19.1-darwin-arm64.tar.gz
+        sha256: 97eb6d2a2617d27cf6f8beac6f115dfd5f3204bf5db184354d747814f8182bd6
+        size: 10862994
+      - name: multica-cli-0.19.2-darwin-arm64.tar.gz
+        url: https://github.com/multica-ai/multica/releases/download/v0.19.2/multica-cli-0.19.2-darwin-arm64.tar.gz
         arch: arm64
         type: tar.gz
-        sha256: 03fd928227ca46d13e6c3705e93b6a33fa0a70da0b030b635707365027c51f82
-        size: 10055230
+        sha256: a0c9b118a446f040c7c356163543b8c083d8f0e62e3396610a8653e030bfc1d1
+        size: 10063404
 checkver:
   type: github-release
   repo: multica-ai/multica

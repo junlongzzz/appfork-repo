@@ -8,7 +8,7 @@ categories:
   - chat
 platforms:
   windows:
-    version: 0.114.4
+    version: 0.115.0
     artifacts:
       - name: 官网下载
         url: https://www.kookapp.cn

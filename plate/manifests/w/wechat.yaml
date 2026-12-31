@@ -8,7 +8,7 @@ categories:
   - chat
 platforms:
   windows:
-    version: 4.2.2.13
+    version: 4.2.2.16
     artifacts:
       - name: 前往下载
         url: https://pc.qq.com/detail/8/detail_11488.html

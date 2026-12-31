@@ -8,127 +8,127 @@ categories:
   - network
 platforms:
   android:
-    version: 2.4.9
+    version: 2.4.10
     artifacts:
-      - name: v2rayNG_2.4.9-fdroid_arm64-v8a.apk
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_arm64-v8a.apk
+      - name: v2rayNG_2.4.10-fdroid_arm64-v8a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10-fdroid_arm64-v8a.apk
         arch: arm64
         type: apk
-        sha256: a8e9ca10d57928b3be11d12441a16d094457eeae96c5f68e4d2c996281349296
-        size: 35417281
-      - name: v2rayNG_2.4.9-fdroid_arm64-v8a.apk.sig
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_arm64-v8a.apk.sig
+        sha256: b7158bc16312fa8bb8404693669c6856efe349dedba1a180b5b83e766e741aaa
+        size: 35838773
+      - name: v2rayNG_2.4.10-fdroid_arm64-v8a.apk.sig
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10-fdroid_arm64-v8a.apk.sig
         arch: arm64
         type: other
-        sha256: be72681f3cb5569fa9d3111fe5a8da932d293a61fd96e97c6522adef67962a7c
+        sha256: c3d54522901cf56757bcb21977e8791cd951606d6a955cc0c8be74d814156e96
         size: 171
-      - name: v2rayNG_2.4.9-fdroid_armeabi-v7a.apk
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_armeabi-v7a.apk
+      - name: v2rayNG_2.4.10-fdroid_armeabi-v7a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10-fdroid_armeabi-v7a.apk
         arch: armv7
         type: apk
-        sha256: 1027a99b5dd1d4c405011e21d99ca4e3dc171d68737f48455325ba01f8c77ad8
-        size: 35992839
-      - name: v2rayNG_2.4.9-fdroid_armeabi-v7a.apk.sig
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_armeabi-v7a.apk.sig
+        sha256: 32466cd224a255c2bea15a438f0a282b388082f7981de2d25f590f8db47910cb
+        size: 36423103
+      - name: v2rayNG_2.4.10-fdroid_armeabi-v7a.apk.sig
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10-fdroid_armeabi-v7a.apk.sig
         arch: armv7
         type: other
-        sha256: a6153f9801e8c2f87e17ae9308afe1557c2ce8c1ce690308c3ba894fcd95ad52
+        sha256: fc7304190a3f41c7fa477f5bbfc2f4ca8be61f681d4c454ab7f242674b48a338
         size: 171
-      - name: v2rayNG_2.4.9-fdroid_universal.apk
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_universal.apk
+      - name: v2rayNG_2.4.10-fdroid_universal.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10-fdroid_universal.apk
         arch: universal
         type: apk
-        sha256: 6636727eb200ad25f2e20282c119120d2215aaff81811d8d9c7ec5ff4dff6c1b
-        size: 77061486
-      - name: v2rayNG_2.4.9-fdroid_universal.apk.sig
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_universal.apk.sig
+        sha256: 5a5e6b7f70c860156c067f083d57a157b91795c4c4129dc2e1eb4e184a4069b8
+        size: 77705642
+      - name: v2rayNG_2.4.10-fdroid_universal.apk.sig
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10-fdroid_universal.apk.sig
         arch: universal
         type: other
-        sha256: e24585939ab0701dc6a03e0eceaba1c8430c34e5188945e1bf8d7f0aa4ba8ffa
+        sha256: 8472c12d2e1f32e61bb431f2761ea1ccf935923dcb41de260c59ab15422c4ef3
         size: 171
-      - name: v2rayNG_2.4.9-fdroid_x86.apk
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_x86.apk
+      - name: v2rayNG_2.4.10-fdroid_x86.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10-fdroid_x86.apk
         arch: x86
         type: apk
-        sha256: ea254b679d767342c003cb7b67663b1c8d2686a2fec9c367e0f6ebc90f62516f
-        size: 37066415
-      - name: v2rayNG_2.4.9-fdroid_x86.apk.sig
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_x86.apk.sig
+        sha256: 09a38082b3b1ee1f90fb12969b33a881fd0a53bbdcf1f90c69f6e93a5aa257b9
+        size: 37504715
+      - name: v2rayNG_2.4.10-fdroid_x86.apk.sig
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10-fdroid_x86.apk.sig
         arch: x86
         type: other
-        sha256: 995e72d2ee250f5e1c3067a877ef6849dcc086717a6c7941134a931d8dfb2a22
+        sha256: d6d3308711121fb51e87a90f27cbea4813c17209c3d4ee6bd599b0ae6206de50
         size: 171
-      - name: v2rayNG_2.4.9-fdroid_x86_64.apk
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_x86_64.apk
+      - name: v2rayNG_2.4.10-fdroid_x86_64.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10-fdroid_x86_64.apk
         arch: x64
         type: apk
-        sha256: 7febc921b7087d004f6198ed7871c5435f6a79cbf9a160d544d048f312539380
-        size: 36519408
-      - name: v2rayNG_2.4.9-fdroid_x86_64.apk.sig
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9-fdroid_x86_64.apk.sig
+        sha256: 966ba6768e9e8cd5b43ed431d6527a4a092865332310bd23cf3b7e1e803d4277
+        size: 36948308
+      - name: v2rayNG_2.4.10-fdroid_x86_64.apk.sig
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10-fdroid_x86_64.apk.sig
         arch: x64
         type: other
-        sha256: d828088b91285f27f37408c4c6016ec2da3be7b9523d18939fb7a44822d6bbdb
+        sha256: 81b852aae360d38404b734401af88aafc7ccd54e751ae6b6a6d4f91940287dca
         size: 171
-      - name: v2rayNG_2.4.9_arm64-v8a.apk
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_arm64-v8a.apk
+      - name: v2rayNG_2.4.10_arm64-v8a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10_arm64-v8a.apk
         arch: arm64
         type: apk
-        sha256: fac24424e7dbea9e9f4dfae3311d66e107ccd2186e5ea8c3fbce93f2be04b48b
-        size: 35417205
-      - name: v2rayNG_2.4.9_arm64-v8a.apk.sig
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_arm64-v8a.apk.sig
+        sha256: b898f9706543fbe1c848323948710c554c64f1054eed194d924e15b3bfab47fb
+        size: 35838557
+      - name: v2rayNG_2.4.10_arm64-v8a.apk.sig
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10_arm64-v8a.apk.sig
         arch: arm64
         type: other
-        sha256: cc497377a6b39bc3bfce5f9264c80d57c15e92cde14b9a7cacf4698d502792a1
+        sha256: b467fd1dc8bfaa24a5d2ac1c0052888409c812e1ee53cc9b9a2e24fcef223f9e
         size: 171
-      - name: v2rayNG_2.4.9_armeabi-v7a.apk
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_armeabi-v7a.apk
+      - name: v2rayNG_2.4.10_armeabi-v7a.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10_armeabi-v7a.apk
         arch: armv7
         type: apk
-        sha256: 90cfcebe70cb941f973a99e5fc28c7186a7252b7555206a40ebee89a6d537496
-        size: 35992759
-      - name: v2rayNG_2.4.9_armeabi-v7a.apk.sig
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_armeabi-v7a.apk.sig
+        sha256: 922789eca8666d70290033ebaf9667fca6d8c7a90023ae5bdbd48b7f386831dd
+        size: 36422887
+      - name: v2rayNG_2.4.10_armeabi-v7a.apk.sig
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10_armeabi-v7a.apk.sig
         arch: armv7
         type: other
-        sha256: 34134c2dba93d5f975a118c299c83392441c7f854330b51b5d0d7b3833866b9b
+        sha256: 91dca82f905f699f79617497f6585c98c2fbcf407e32639baadef1337c8c50b6
         size: 171
-      - name: v2rayNG_2.4.9_universal.apk
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_universal.apk
+      - name: v2rayNG_2.4.10_universal.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10_universal.apk
         arch: universal
         type: apk
-        sha256: 9143efb0ad75d083abd625286eaadb9733759af322ce64a40772517c9b09e794
-        size: 77061406
-      - name: v2rayNG_2.4.9_universal.apk.sig
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_universal.apk.sig
+        sha256: 68eb29dabdd57ebe48c87449a38859c4b657a792d74a30be3887165084795bbe
+        size: 77705422
+      - name: v2rayNG_2.4.10_universal.apk.sig
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10_universal.apk.sig
         arch: universal
         type: other
-        sha256: 2f29333c44d97f99af3f8a05539487778f5b97aeacb1f8178e473a3bfdbcaa1d
+        sha256: b27a61834c291b7d63574bd83b1c8c4726dcd777a6edd57ec637c8f36b83734f
         size: 171
-      - name: v2rayNG_2.4.9_x86.apk
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_x86.apk
+      - name: v2rayNG_2.4.10_x86.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10_x86.apk
         arch: x86
         type: apk
-        sha256: 41003c088930910601231a5dea4a17f4aca20c0768c8448af1e416d9d49a662a
-        size: 37066339
-      - name: v2rayNG_2.4.9_x86.apk.sig
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_x86.apk.sig
+        sha256: 2dd46c0f53976cdd5a808ff8837be4763adb3c6293fda9685c839a41f536c2b8
+        size: 37504495
+      - name: v2rayNG_2.4.10_x86.apk.sig
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10_x86.apk.sig
         arch: x86
         type: other
-        sha256: 40b03adb1cf36afe466bd142b0bf2d07ea954bb212b0b15da48c2812c619fb23
+        sha256: 959dae3a351a6ffa7e24c8a17833f65455fcce3739acc8a30545a8a383248098
         size: 171
-      - name: v2rayNG_2.4.9_x86_64.apk
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_x86_64.apk
+      - name: v2rayNG_2.4.10_x86_64.apk
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10_x86_64.apk
         arch: x64
         type: apk
-        sha256: e872b3c580c1f19338f56e7d05f3fbb321b8bafc75635163cbe749c6d2602030
-        size: 36519328
-      - name: v2rayNG_2.4.9_x86_64.apk.sig
-        url: https://github.com/2dust/v2rayNG/releases/download/2.4.9/v2rayNG_2.4.9_x86_64.apk.sig
+        sha256: 04543bf2166c6ad68edc95b49e008b78207b028272497adbf446a898568f2462
+        size: 36948092
+      - name: v2rayNG_2.4.10_x86_64.apk.sig
+        url: https://github.com/2dust/v2rayNG/releases/download/2.4.10/v2rayNG_2.4.10_x86_64.apk.sig
         arch: x64
         type: other
-        sha256: 578bc8d491de7ac768eef8252715e6df4f399f3a35910c343a5e0e20476e2070
+        sha256: 3babefcfdd378d1d01d980f2c4659812c739078707be1c3f99b1b20de831a945
         size: 171
 checkver:
   type: github-release
