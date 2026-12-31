@@ -34,7 +34,7 @@ platforms:
         size: 23815669
       - name: Get it on Microsoft Store
         url: https://aka.ms/terminal
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: microsoft/terminal
@@ -59,6 +59,6 @@ autoupdate:
         type: msix
       - name: Get it on Microsoft Store
         url: https://aka.ms/terminal
-        type: other
+        type: web
   checksum:
     type: github-asset-digest

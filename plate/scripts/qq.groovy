@@ -29,21 +29,26 @@ class UpdateScript implements ScriptUpdater {
         def object = new JsonSlurper().parseText(response)
 
         def version = null
-        def url = null
+        def artifacts = null
         if (platform == 'linux') {
             version = object.Linux?.version
-            url = object.Linux?.x64DownloadUrl
+            def linuxUrl = object.Linux?.x64DownloadUrl
+            artifacts = [
+                    [url: linuxUrl?.deb, arch: 'x64', type: 'deb'],
+                    [url: linuxUrl?.appimage, arch: 'x64', type: 'appimage'],
+                    [url: linuxUrl?.rpm, arch: 'x64', type: 'rpm']
+            ]
         } else if (platform == 'windows') {
             version = object.Windows?.version
-            url = [
-                    'x64'  : object.Windows?.ntDownloadX64Url,
-                    'arm64': object.Windows?.ntDownloadARMUrl
+            artifacts = [
+                    [url: object.Windows?.ntDownloadX64Url, arch: 'x64', type: 'exe'],
+                    [url: object.Windows?.ntDownloadARMUrl, arch: 'arm64', type: 'exe']
             ]
         }
 
         return [
-                version: version,
-                url    : url
+                version  : version,
+                artifacts: artifacts
         ]
     }
 

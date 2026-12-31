@@ -10,14 +10,12 @@ platforms:
   windows:
     version: 2.11.9
     artifacts:
-      - name: arm64
-        url: https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_arm64.zip
+      - url: https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_arm64.zip
         arch: arm64
         type: zip
         sha256: bdf5fa34e7f3646ee04f59634d66cbcbfa39516f08108d8661ff3ceb3913a0c7
         size: 16424551
-      - name: amd64
-        url: https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_amd64.zip
+      - url: https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_windows_amd64.zip
         arch: x64
         type: zip
         sha256: ad93112d335ee687100c4c9f11bced16ca590377976b7fe7883882b9e797e472
@@ -29,12 +27,10 @@ autoupdate:
   strategy: artifacts
   artifacts:
     windows:
-      - name: arm64
-        url: https://github.com/caddyserver/caddy/releases/download/v${version}/caddy_${version}_windows_arm64.zip
+      - url: https://github.com/caddyserver/caddy/releases/download/v${version}/caddy_${version}_windows_arm64.zip
         arch: arm64
         type: zip
-      - name: amd64
-        url: https://github.com/caddyserver/caddy/releases/download/v${version}/caddy_${version}_windows_amd64.zip
+      - url: https://github.com/caddyserver/caddy/releases/download/v${version}/caddy_${version}_windows_amd64.zip
         arch: x64
         type: zip
   checksum:

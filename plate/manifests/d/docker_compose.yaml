@@ -10,25 +10,21 @@ platforms:
   linux:
     version: 5.8.1
     artifacts:
-      - name: armv6
-        url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv6
+      - url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv6
         type: other
         sha256: bcd23bb30aa1743fd88600b9536dd042395ec148aa19abb6752f91e93894a4a0
         size: 31590089
-      - name: armv7
-        url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv7
+      - url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv7
         arch: armv7
         type: other
         sha256: 33e4ffe998e3aee4bedeac7d1a4546c8937ecf9d87aa377860efd1591c19245f
         size: 31588907
-      - name: aarch64
-        url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64
+      - url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64
         arch: arm64
         type: other
         sha256: e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce
         size: 31400799
-      - name: x86_64
-        url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64
+      - url: https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64
         arch: x64
         type: other
         sha256: cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359
@@ -40,19 +36,15 @@ autoupdate:
   strategy: artifacts
   artifacts:
     linux:
-      - name: armv6
-        url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-armv6
+      - url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-armv6
         type: other
-      - name: armv7
-        url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-armv7
+      - url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-armv7
         arch: armv7
         type: other
-      - name: aarch64
-        url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-aarch64
+      - url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-aarch64
         arch: arm64
         type: other
-      - name: x86_64
-        url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-x86_64
+      - url: https://github.com/docker/compose/releases/download/v${version}/docker-compose-linux-x86_64
         arch: x64
         type: other
   checksum:

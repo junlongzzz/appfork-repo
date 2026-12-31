@@ -143,7 +143,7 @@ Follow existing style in `Updater` and tests:
   - `platforms.<p>`: `version` (required), `artifacts` (list of typed artifacts), optional `checkver`/`autoupdate` overrides.
 - Optional top-level: `logo`, `checkver`, `autoupdate`.
 - Web page links (docs/store/homepage) use `type: web`; downloadable files use file types or `other` for unknown binaries/redirects.
-- `artifacts` item: `url`, `type` required; `name` required only when platform has multiple artifacts (optional for single artifact); `arch`/`scope`/`sha256`/`size` optional.
+- `artifacts` item: `url`, `type` required; `name` optional when arch/type already distinguishes artifacts, omit for generic arch/type labels; `arch`/`scope`/`sha256`/`size` optional.
 - `checkver` types: `github-release`, `gitee-release`, `http`, `tencent-software`, `script`.
 - `autoupdate` strategies: `artifacts` (explicit templates or `assetPattern`) and `matrix` (aqua-style `${os}/${arch}/${ext}` expansion with `overrides`/`exclude`).
 - Optional `checksum`: `github-asset-digest` or `file` (`url` + `sha256` text).

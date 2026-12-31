@@ -61,7 +61,7 @@ platforms:
         type: other
       - name: Download from Google Play
         url: https://telegram.org/dl/android
-        type: other
+        type: web
     checkver:
       type: http
       url: https://raw.githubusercontent.com/DrKLO/Telegram/master/gradle.properties
@@ -75,4 +75,4 @@ platforms:
           type: other
         - name: Download from Google Play
           url: https://telegram.org/dl/android
-          type: other
+          type: web

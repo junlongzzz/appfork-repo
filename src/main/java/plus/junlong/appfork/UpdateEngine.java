@@ -393,9 +393,7 @@ public final class UpdateEngine implements AutoCloseable {
         boolean updateArtifacts = false;
         if (newArtifacts != null) {
             for (Artifact artifact : newArtifacts) {
-                boolean nameRequired = newArtifacts.size() > 1;
-                if ((nameRequired && (artifact.name() == null || artifact.name().isBlank()))
-                        || (artifact.name() != null && artifact.name().isBlank())
+                if ((artifact.name() != null && artifact.name().isBlank())
                         || !UrlUtil.isValidUrl(artifact.url())
                         || !ArtifactInfer.TYPES.contains(artifact.type())
                         || (artifact.arch() != null && !ArtifactInfer.ARCHES.contains(artifact.arch()))) {

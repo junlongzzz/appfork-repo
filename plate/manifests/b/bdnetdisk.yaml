@@ -15,23 +15,19 @@ platforms:
   linux:
     version: 8.11.2
     artifacts:
-      - name: .rpm
-        url: https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/8.11.2/baidunetdisk-8.11.2.x86_64.rpm
+      - url: https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/8.11.2/baidunetdisk-8.11.2.x86_64.rpm
         arch: x64
         type: rpm
-      - name: .deb
-        url: https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/8.11.2/baidunetdisk_8.11.2_amd64.deb
+      - url: https://pkg-ant.baidu.com/issue/netdisk/LinuxGuanjia/8.11.2/baidunetdisk_8.11.2_amd64.deb
         arch: x64
         type: deb
   mac:
     version: 8.11.7
     artifacts:
-      - name: x64
-        url: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.7/BaiduNetdisk_mac_8.11.7_x64.dmg
+      - url: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.7/BaiduNetdisk_mac_8.11.7_x64.dmg
         arch: x64
         type: dmg
-      - name: arm64
-        url: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.7/BaiduNetdisk_mac_8.11.7_arm64.dmg
+      - url: https://pkg-ant.baidu.com/issue/netdisk/MACguanjia/8.11.7/BaiduNetdisk_mac_8.11.7_arm64.dmg
         arch: arm64
         type: dmg
   android:

@@ -10,12 +10,10 @@ platforms:
   windows:
     version: 4.103.0
     artifacts:
-      - name: Amd64
-        url: https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe
+      - url: https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe
         arch: x64
         type: exe
-      - name: Arm64
-        url: https://desktop.docker.com/win/main/arm64/Docker%20Desktop%20Installer.exe
+      - url: https://desktop.docker.com/win/main/arm64/Docker%20Desktop%20Installer.exe
         arch: arm64
         type: exe
   linux:

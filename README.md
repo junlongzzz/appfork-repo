@@ -41,7 +41,7 @@
 
 | 字段 | 必填 | 说明 |
 |---|---|---|
-| `name` | 多产物必填 | 展示名称；单产物平台可省略（如 `Windows x64 Installer`） |
+| `name` | 否 | 展示名称；类型/架构已可区分的产物可省略，前端按 `arch · 类型` 兜底展示 |
 | `url` | 是 | 绝对 `http://` 或 `https://` 下载地址 |
 | `type` | 是 | `exe`/`msi`/`msix`/`zip`/`7z`/`tar.gz`/`tar.xz`/`tgz`/`dmg`/`pkg`/`deb`/`rpm`/`appimage`/`apk`/`aab`/`ipa`/`jar`/`iso`/`sh`/`ps1`/`other`/`web`（网页链接） |
 | `arch` | 否 | `x64`/`arm64`/`x86`/`armv7`/`universal`/`other` |
@@ -109,7 +109,7 @@ autoupdate:
 **1. `strategy: artifacts`（默认，适合不规则命名）**
 
 - `artifacts` 为平台 → 模板列表（顶层使用）或模板列表（平台块内使用）
-- 模板支持 `url` 或 `assetPattern`（匹配 GitHub Release 附件名/标签），可选 `name`（单产物可省略，多产物必填）、`arch`、`type`、`scope`、`sha256`
+- 模板支持 `url` 或 `assetPattern`（匹配 GitHub Release 附件名/标签），可选 `name`（无真名称可省略）、`arch`、`type`、`scope`、`sha256`
 - `checksum.type`：`github-asset-digest`（取 Release 附件 digest）或 `file`（`url` 指向 sha256sum 文本）
 - 无 `autoupdate` 时只更新版本号，保留已有 `artifacts`
 

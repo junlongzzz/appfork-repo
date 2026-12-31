@@ -10,12 +10,10 @@ platforms:
   windows:
     version: upstream
     artifacts:
-      - name: 下载
-        url: https://go.microsoft.com/fwlink/?linkid=2126594
+      - url: https://go.microsoft.com/fwlink/?linkid=2126594
         type: other
   mac:
     version: upstream
     artifacts:
-      - name: 下载
-        url: https://go.microsoft.com/fwlink/?linkid=2181295&brand=bing&installerType=PKG
+      - url: https://go.microsoft.com/fwlink/?linkid=2181295&brand=bing&installerType=PKG
         type: other

@@ -10,8 +10,7 @@ platforms:
   other:
     version: 4.3.6
     artifacts:
-      - name: 4.3.6
-        url: https://arthas.aliyun.com/download/4.3.6?mirror=aliyun
+      - url: https://arthas.aliyun.com/download/4.3.6?mirror=aliyun
         type: other
 checkver:
   type: github-release

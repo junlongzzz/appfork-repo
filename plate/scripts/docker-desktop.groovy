@@ -18,26 +18,29 @@ class UpdateScript implements ScriptUpdater {
         }
         def version = matcher.group(1)
 
-        def url = switch (platform) {
+        def artifacts = switch (platform) {
             case 'windows' -> [
-                    'Amd64': 'https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe',
-                    'Arm64': 'https://desktop.docker.com/win/main/arm64/Docker%20Desktop%20Installer.exe'
+                    [url: 'https://desktop.docker.com/win/main/amd64/Docker%20Desktop%20Installer.exe', arch: 'x64', type: 'exe'],
+                    [url: 'https://desktop.docker.com/win/main/arm64/Docker%20Desktop%20Installer.exe', arch: 'arm64', type: 'exe']
             ]
             case 'mac' -> [
-                    'Mac with Intel chip': 'https://desktop.docker.com/mac/main/amd64/Docker.dmg',
-                    'Mac with Apple chip': 'https://desktop.docker.com/mac/main/arm64/Docker.dmg'
+                    [name: 'Mac with Intel chip', url: 'https://desktop.docker.com/mac/main/amd64/Docker.dmg', arch: 'x64', type: 'dmg'],
+                    [name: 'Mac with Apple chip', url: 'https://desktop.docker.com/mac/main/arm64/Docker.dmg', arch: 'arm64', type: 'dmg']
             ]
             case 'linux' -> [
-                    'Linux DEB' : "https://desktop.docker.com/linux/main/amd64/docker-desktop-amd64.deb".toString(),
-                    'Linux RPM' : "https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.rpm".toString(),
-                    'Linux Arch': "https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.pkg.tar.zst".toString()
+                    [name: 'Linux DEB', url: 'https://desktop.docker.com/linux/main/amd64/docker-desktop-amd64.deb', arch: 'x64', type: 'deb'],
+                    [name: 'Linux RPM', url: 'https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.rpm', arch: 'x64', type: 'rpm'],
+                    [name: 'Linux Arch', url: 'https://desktop.docker.com/linux/main/amd64/docker-desktop-x86_64.pkg.tar.zst', arch: 'x64', type: 'other']
             ]
             default -> null
         }
+        if (artifacts == null) {
+            return null
+        }
 
         return [
-                version: version,
-                url    : url
+                version  : version,
+                artifacts: artifacts
         ]
     }
 

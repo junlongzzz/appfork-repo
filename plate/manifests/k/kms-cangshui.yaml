@@ -9,8 +9,7 @@ platforms:
   windows:
     version: '2026-04-21'
     artifacts:
-      - name: KMS-Cangshui.net.bat
-        url: https://kms.cangshui.net/kms/KMS-Cangshui.net.bat
+      - url: https://kms.cangshui.net/kms/KMS-Cangshui.net.bat
         type: other
 checkver:
   type: http

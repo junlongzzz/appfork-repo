@@ -12,8 +12,7 @@ platforms:
   windows:
     version: '8.03'
     artifacts:
-      - name: dl.php
-        url: https://www.bandisoft.com/bandizip/dl.php?web
+      - url: https://www.bandisoft.com/bandizip/dl.php?web
         type: other
 checkver:
   type: http

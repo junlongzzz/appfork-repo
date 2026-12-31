@@ -42,21 +42,27 @@ class UpdateScript implements ScriptUpdater {
         }
         def version = matcher.group(1)
 
-        def url = switch (platform) {
+        def artifacts = switch (platform) {
             case 'linux' -> [
-                    '.rpm': data.url,
-                    '.deb': data.url_1
+                    [url: data.url, arch: 'x64', type: 'rpm'],
+                    [url: data.url_1, arch: 'x64', type: 'deb']
             ]
             case 'mac' -> [
-                    'x64'  : data.url,
-                    'arm64': data.url_1
+                    [url: data.url, arch: 'x64', type: 'dmg'],
+                    [url: data.url_1, arch: 'arm64', type: 'dmg']
             ]
-            default -> data.url
+            case 'windows' -> [
+                    [url: data.url, type: 'exe']
+            ]
+            case 'android' -> [
+                    [url: data.url, type: 'apk']
+            ]
+            default -> null
         }
 
         return [
-                version: version,
-                url    : url
+                version  : version,
+                artifacts: artifacts
         ]
     }
 
