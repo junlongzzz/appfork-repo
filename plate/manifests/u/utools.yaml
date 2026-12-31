@@ -31,8 +31,7 @@ platforms:
   linux:
     version: 8.1.2
     artifacts:
-      - name: utools_8.1.2_amd64.deb
-        url: https://open.u-tools.cn/download/utools_8.1.2_amd64.deb
+      - url: https://open.u-tools.cn/download/utools_8.1.2_amd64.deb
         arch: x64
         type: deb
     checkver:

@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: Install Docker Engine
         url: https://docs.docker.com/engine/install/
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: moby/moby

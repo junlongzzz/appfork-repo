@@ -126,7 +126,7 @@ Follow existing style in `Updater` and tests:
 - Method signature: `Object checkUpdate(JSONObject manifest, JSONObject args)`.
 - Return conventions:
   - `null` => no update
-  - `[version: 'x.y.z', artifacts: [[name, url, type, arch?, scope?, sha256?, size?], ...]]` => preferred update payload
+  - `[version: 'x.y.z', artifacts: [[nameOrNull, url, type, arch?, scope?, sha256?, size?], ...]]` => preferred update payload
   - `[version: 'x.y.z', url: ...]` => legacy payload, converted to artifacts by inferring `type`/`arch`
   - `[error: 'message']` => script execution error
 - Legacy `url` may be `String`, `Map<String, String>`, or `List<String>`.
@@ -142,7 +142,8 @@ Follow existing style in `Updater` and tests:
 - Required keys: `id`, `name`, `author`, `homepage`, `description`, `categories`, `platforms`.
   - `platforms.<p>`: `version` (required), `artifacts` (list of typed artifacts), optional `checkver`/`autoupdate` overrides.
 - Optional top-level: `logo`, `checkver`, `autoupdate`.
-- `artifacts` item: `name`, `url`, `type` required; `arch`/`scope`/`sha256`/`size` optional.
+- Web page links (docs/store/homepage) use `type: web`; downloadable files use file types or `other` for unknown binaries/redirects.
+- `artifacts` item: `url`, `type` required; `name` required only when platform has multiple artifacts (optional for single artifact); `arch`/`scope`/`sha256`/`size` optional.
 - `checkver` types: `github-release`, `gitee-release`, `http`, `tencent-software`, `script`.
 - `autoupdate` strategies: `artifacts` (explicit templates or `assetPattern`) and `matrix` (aqua-style `${os}/${arch}/${ext}` expansion with `overrides`/`exclude`).
 - Optional `checksum`: `github-asset-digest` or `file` (`url` + `sha256` text).

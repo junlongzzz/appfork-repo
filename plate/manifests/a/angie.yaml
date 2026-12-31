@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: Installation Doc
         url: https://en.angie.software/angie/docs/installation/
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: webserver-llc/angie

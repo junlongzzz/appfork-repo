@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: Get it on Microsoft Store
         url: https://apps.microsoft.com/store/detail/9PF4KZ2VN4W9
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: TranslucentTB/TranslucentTB
@@ -22,6 +22,6 @@ autoupdate:
     windows:
       - name: Get it on Microsoft Store
         url: https://apps.microsoft.com/store/detail/9PF4KZ2VN4W9
-        type: other
+        type: web
   checksum:
     type: github-asset-digest

@@ -10,8 +10,7 @@ platforms:
   windows:
     version: 3.10.3
     artifacts:
-      - name: apache-maven-3.10.3-bin.zip
-        url: https://mirrors.tuna.tsinghua.edu.cn/apache/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.zip
+      - url: https://mirrors.tuna.tsinghua.edu.cn/apache/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.zip
         type: zip
 checkver:
   type: http

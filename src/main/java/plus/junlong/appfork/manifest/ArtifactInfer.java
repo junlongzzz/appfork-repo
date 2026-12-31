@@ -12,7 +12,7 @@ public final class ArtifactInfer {
     public static final Set<String> ARCHES = Set.of("x64", "arm64", "x86", "armv7", "universal", "other");
     public static final Set<String> TYPES = Set.of(
             "exe", "msi", "msix", "zip", "7z", "tar.gz", "tar.xz", "tgz", "dmg", "pkg",
-            "deb", "rpm", "appimage", "apk", "aab", "ipa", "jar", "iso", "sh", "ps1", "other");
+            "deb", "rpm", "appimage", "apk", "aab", "ipa", "jar", "iso", "sh", "ps1", "other", "web");
 
     private static final Pattern ARM64 = Pattern.compile("(?i)(arm64|aarch64|arm-?v?8)");
     private static final Pattern ARMV7 = Pattern.compile("(?i)(armv7|armeabi-v7a|armhf|arm32)");

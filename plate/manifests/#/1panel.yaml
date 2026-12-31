@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: 在线文档
         url: https://1panel.cn/docs/
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: 1Panel-dev/1Panel

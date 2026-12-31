@@ -237,6 +237,6 @@ public class AppForkTests {
         JSONObject artifact = block.getJSONArray("artifacts").getJSONObject(0);
         assertEquals("https://example.com/2.0.0/demo.exe", artifact.getString("url"));
         assertEquals("exe", artifact.getString("type"));
-        assertEquals("demo.exe", artifact.getString("name"));
+        assertNull(artifact.get("name"));
     }
 }

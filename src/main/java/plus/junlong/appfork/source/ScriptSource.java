@@ -129,7 +129,7 @@ public final class ScriptSource implements UpdateSource, AutoCloseable {
         }
         List<Artifact> result = new ArrayList<>();
         if (urlValue instanceof String url) {
-            result.add(legacy(url, UrlUtil.fileName(url)));
+            result.add(legacy(url, null));
         } else if (urlValue instanceof List<?> list) {
             for (Object item : list) {
                 if (!(item instanceof String url)) {

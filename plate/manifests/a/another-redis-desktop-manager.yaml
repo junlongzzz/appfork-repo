@@ -9,16 +9,14 @@ platforms:
   windows:
     version: 1.7.6
     artifacts:
-      - name: Another-Redis-Desktop-Manager-win-1.7.6.exe
-        url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-win-1.7.6.exe
+      - url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-win-1.7.6.exe
         type: exe
         sha256: 13c60f621f791671d760c9323324dcec1b52c2496199706fdd36aaf3fdb8fe0a
         size: 126139535
   linux:
     version: 1.7.6
     artifacts:
-      - name: Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage
-        url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage
+      - url: https://github.com/qishibo/AnotherRedisDesktopManager/releases/download/v1.7.6/Another-Redis-Desktop-Manager-linux-1.7.6-x86_64.AppImage
         arch: x64
         type: appimage
         sha256: 6ee51c3ed14bfacbb184373c61d3f6130088441426a1d0113a95afb8738e434f

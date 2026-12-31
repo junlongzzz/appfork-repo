@@ -10,18 +10,15 @@ platforms:
   windows:
     version: upstream
     artifacts:
-      - name: 下载
-        url: https://media.st.dl.eccdnx.com/client/installer/SteamSetup.exe
+      - url: https://media.st.dl.eccdnx.com/client/installer/SteamSetup.exe
         type: exe
   linux:
     version: upstream
     artifacts:
-      - name: 下载
-        url: https://media.st.dl.eccdnx.com/client/installer/steam.deb
+      - url: https://media.st.dl.eccdnx.com/client/installer/steam.deb
         type: deb
   mac:
     version: upstream
     artifacts:
-      - name: 下载
-        url: https://media.st.dl.eccdnx.com/client/installer/steam.dmg
+      - url: https://media.st.dl.eccdnx.com/client/installer/steam.dmg
         type: dmg

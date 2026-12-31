@@ -27,7 +27,7 @@ platforms:
         type: exe
       - name: Get it on Microsoft Store
         url: https://aka.ms/getPowertoys
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: microsoft/PowerToys
@@ -53,6 +53,6 @@ autoupdate:
         type: exe
       - name: Get it on Microsoft Store
         url: https://aka.ms/getPowertoys
-        type: other
+        type: web
   checksum:
     type: github-asset-digest

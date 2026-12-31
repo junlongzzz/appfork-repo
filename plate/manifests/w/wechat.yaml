@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: 前往下载
         url: https://pc.qq.com/detail/8/detail_11488.html
-        type: other
+        type: web
 checkver:
   type: tencent-software
   category: '8'

@@ -107,6 +107,15 @@ public final class ManifestSchemaValidator {
                 if (blockMap.get("autoupdate") instanceof Map<?, ?> autoupdate) {
                     validateAutoupdate(autoupdate, base + ".autoupdate", errors);
                 }
+                if (blockMap.get("artifacts") instanceof List<?> artifacts && artifacts.size() > 1) {
+                    for (int i = 0; i < artifacts.size(); i++) {
+                        Object item = artifacts.get(i);
+                        if (!(item instanceof Map<?, ?> itemMap)
+                                || !(itemMap.get("name") instanceof String name) || name.isBlank()) {
+                            errors.add(base + ".artifacts[" + i + "].name 在多产物平台中必填");
+                        }
+                    }
+                }
             }
         }
     }

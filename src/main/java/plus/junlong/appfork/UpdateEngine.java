@@ -198,15 +198,23 @@ public final class UpdateEngine implements AutoCloseable {
                     throw new UpdateException("assetPattern 仅支持 github-release 更新源");
                 }
                 Pattern pattern = Pattern.compile(entry.getString("assetPattern"));
+                List<Asset> matchedAssets = new ArrayList<>();
                 for (Asset asset : assets) {
                     boolean matched = (asset.name() != null && pattern.matcher(asset.name()).find())
                             || (asset.label() != null && pattern.matcher(asset.label()).find());
-                    if (!matched) {
-                        continue;
+                    if (matched) {
+                        matchedAssets.add(asset);
                     }
-                    String name = nameTemplate != null
-                            ? PlaceholderUtil.expand(nameTemplate, version)
-                            : asset.displayName();
+                }
+                for (Asset asset : matchedAssets) {
+                    String name;
+                    if (nameTemplate != null) {
+                        name = PlaceholderUtil.expand(nameTemplate, version);
+                    } else if (matchedAssets.size() > 1) {
+                        name = asset.displayName();
+                    } else {
+                        name = null;
+                    }
                     String type = typeOverride != null ? typeOverride : ArtifactInfer.inferType(asset.name());
                     String arch = archOverride != null
                             ? archOverride
@@ -219,11 +227,11 @@ public final class UpdateEngine implements AutoCloseable {
                 String url = PlaceholderUtil.expand(entry.getString("url"), version);
                 String name = nameTemplate != null
                         ? PlaceholderUtil.expand(nameTemplate, version)
-                        : UrlUtil.fileName(url);
+                        : null;
                 String type = typeOverride != null ? typeOverride : ArtifactInfer.inferType(url);
                 String arch = archOverride != null
                         ? archOverride
-                        : ArtifactInfer.inferArch(name + " " + url);
+                        : ArtifactInfer.inferArch((name != null ? name : "") + " " + url);
                 result.add(new Artifact(name, url, arch, type, scope,
                         sha256 != null ? PlaceholderUtil.expand(sha256, version) : null, null));
             }
@@ -385,7 +393,9 @@ public final class UpdateEngine implements AutoCloseable {
         boolean updateArtifacts = false;
         if (newArtifacts != null) {
             for (Artifact artifact : newArtifacts) {
-                if (artifact.name() == null || artifact.name().isBlank()
+                boolean nameRequired = newArtifacts.size() > 1;
+                if ((nameRequired && (artifact.name() == null || artifact.name().isBlank()))
+                        || (artifact.name() != null && artifact.name().isBlank())
                         || !UrlUtil.isValidUrl(artifact.url())
                         || !ArtifactInfer.TYPES.contains(artifact.type())
                         || (artifact.arch() != null && !ArtifactInfer.ARCHES.contains(artifact.arch()))) {

@@ -10,8 +10,7 @@ platforms:
   windows:
     version: 152.0.7977.65
     artifacts:
-      - name: 152.0.7977.65_chrome_installer_uncompressed.exe
-        url: https://dl.google.com/release2/chrome/adkv2xogzxg7wnm7qpc3uyq346kq_152.0.7977.65/152.0.7977.65_chrome_installer_uncompressed.exe
+      - url: https://dl.google.com/release2/chrome/adkv2xogzxg7wnm7qpc3uyq346kq_152.0.7977.65/152.0.7977.65_chrome_installer_uncompressed.exe
         type: exe
 checkver:
   type: script

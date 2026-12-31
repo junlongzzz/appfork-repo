@@ -49,7 +49,7 @@
       "type": "string",
       "enum": [
         "exe", "msi", "msix", "zip", "7z", "tar.gz", "tar.xz", "tgz", "dmg", "pkg",
-        "deb", "rpm", "appimage", "apk", "aab", "ipa", "jar", "iso", "sh", "ps1", "other"
+        "deb", "rpm", "appimage", "apk", "aab", "ipa", "jar", "iso", "sh", "ps1", "other", "web"
       ]
     },
     "scope": {
@@ -63,7 +63,7 @@
     "artifact": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "url", "type"],
+      "required": ["url", "type"],
       "properties": {
         "name": { "type": "string", "minLength": 1 },
         "url": { "$ref": "#/$defs/url" },

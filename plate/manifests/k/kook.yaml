@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: 官网下载
         url: https://www.kookapp.cn
-        type: other
+        type: web
     checkver:
       type: http
       url: https://www.kookapp.cn/api/v2/updates/latest-version?platform=windows
@@ -23,13 +23,13 @@ platforms:
       artifacts:
         - name: 官网下载
           url: https://www.kookapp.cn
-          type: other
+          type: web
   android:
     version: 1.92.0
     artifacts:
       - name: 官网下载
         url: https://www.kookapp.cn
-        type: other
+        type: web
     checkver:
       type: http
       url: https://www.kookapp.cn/api/v2/updates/latest-version?platform=android
@@ -40,4 +40,4 @@ platforms:
       artifacts:
         - name: 官网下载
           url: https://www.kookapp.cn
-          type: other
+          type: web

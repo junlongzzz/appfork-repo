@@ -11,7 +11,7 @@ platforms:
     artifacts:
       - name: Another Crab's Treasure [2027-01-01 00:00:00]
         url: https://store.epicgames.com/zh-CN/p/another-crabs-treasure-643c46
-        type: other
+        type: web
 checkver:
   type: script
   script: epic-free-games

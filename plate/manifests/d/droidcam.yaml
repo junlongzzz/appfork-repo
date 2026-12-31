@@ -17,10 +17,10 @@ platforms:
         size: 16830088
       - name: Android App on Google Play
         url: https://play.google.com/store/apps/developer?id=Dev47Apps
-        type: other
+        type: web
       - name: iOS App on App Store
         url: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
-        type: other
+        type: web
     checkver:
       type: github-release
       repo: dev47apps/windows-releases
@@ -33,10 +33,10 @@ platforms:
           type: exe
         - name: Android App on Google Play
           url: https://play.google.com/store/apps/developer?id=Dev47Apps
-          type: other
+          type: web
         - name: iOS App on App Store
           url: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
-          type: other
+          type: web
       checksum:
         type: github-asset-digest
   linux:
@@ -49,10 +49,10 @@ platforms:
         size: 3134085
       - name: Android App on Google Play
         url: https://play.google.com/store/apps/developer?id=Dev47Apps
-        type: other
+        type: web
       - name: iOS App on App Store
         url: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
-        type: other
+        type: web
     checkver:
       type: github-release
       repo: dev47apps/droidcam
@@ -64,9 +64,9 @@ platforms:
           type: zip
         - name: Android App on Google Play
           url: https://play.google.com/store/apps/developer?id=Dev47Apps
-          type: other
+          type: web
         - name: iOS App on App Store
           url: https://apps.apple.com/us/app/droidcam-wireless-webcam/id1510258102
-          type: other
+          type: web
       checksum:
         type: github-asset-digest

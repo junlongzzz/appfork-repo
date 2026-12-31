@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: ClawHub
         url: https://clawhub.ai
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: openclaw/openclaw
@@ -22,6 +22,6 @@ autoupdate:
     other:
       - name: ClawHub
         url: https://clawhub.ai
-        type: other
+        type: web
   checksum:
     type: github-asset-digest

@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: 前往下载
         url: https://pc.qq.com/detail/19/detail_25639.html
-        type: other
+        type: web
 checkver:
   type: tencent-software
   category: '19'

@@ -50,7 +50,7 @@ platforms:
     autoupdate:
       strategy: artifacts
       artifacts:
-        - assetPattern: (?i)windows.*
+        - assetPattern: (?i)(windows|win).*\.(zip|exe)$
       checksum:
         type: github-asset-digest
   android:

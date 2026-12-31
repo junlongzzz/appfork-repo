@@ -10,12 +10,72 @@ platforms:
   windows:
     version: 3.2.0
     artifacts:
-      - name: YesPlayMusic.3.2.0.exe
-        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic.3.2.0.exe
+      - name: Windows x64 Installer
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-windows-x64-setup.exe
+        arch: x64
         type: exe
-      - name: YesPlayMusic.Setup.3.2.0.exe
-        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic.Setup.3.2.0.exe
+        sha256: bd0382485126cf8d0604d7d7285012d2a6a371187622f8fa0eb32693e723dd6c
+        size: 18785218
+      - name: Windows x64 Portable
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-windows-x64-portable.zip
+        arch: x64
+        type: zip
+        sha256: b3a90ebe75d6c1524defab916c96abba9f9297b315b1930aed487df53ef623f2
+        size: 22886253
+      - name: Windows arm64 Installer
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-windows-arm64-setup.exe
+        arch: arm64
         type: exe
+        sha256: b9d95bf10ae865264b88a222861fe7184b791072e56bee30f368422fe1321070
+        size: 17412395
+      - name: Windows arm64 Portable
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-windows-arm64-portable.zip
+        arch: arm64
+        type: zip
+        sha256: 721c30b6c78001843f9af41460373ac1f2c91ddefb1386f21e6f39a205500652
+        size: 21189185
+  linux:
+    version: 3.2.0
+    artifacts:
+      - name: Linux x64 tar.gz
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-linux-x64.tar.gz
+        arch: x64
+        type: tar.gz
+        sha256: 318dd4181c81b00c1b2ddf4be64cd51dbce4fe5ab9a879d9010f9437feedfede
+        size: 14431318
+      - name: Linux arm64 tar.gz
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-linux-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+        sha256: 1f81f84f07654769295b691b8447b25fc09b0fa6c03b9ef16ab0c1e197b8b10f
+        size: 13022185
+  mac:
+    version: 3.2.0
+    artifacts:
+      - name: macOS arm64 DMG
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-macos.dmg
+        arch: arm64
+        type: dmg
+        sha256: a8297a365615461a9e10579e3710f705db252de01f3a5b4cb8127417c927bb64
+        size: 19908697
+      - name: macOS arm64 ZIP
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-macos.zip
+        arch: arm64
+        type: zip
+        sha256: a0b00dc679e80669cb1726bf111fdf568e3b2a36f4ac157a816a09464b6144f2
+        size: 18403669
+      - name: macOS x64 DMG
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-macos-x64.dmg
+        arch: x64
+        type: dmg
+        sha256: 6bc102cb580f16bf95e7386310a4cc4e2d5a8db777188d92dfbcfeb3cf4238f0
+        size: 22885178
+      - name: macOS x64 ZIP
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v3.2.0/YesPlayMusic-3.2.0-macos-x64.zip
+        arch: x64
+        type: zip
+        sha256: e68d815918fe99b5af16f8696d3b8ceef1fe644c96dcfbcf4476b174c4eb65a2
+        size: 20183044
 checkver:
   type: github-release
   repo: qier222/YesPlayMusic
@@ -23,9 +83,47 @@ autoupdate:
   strategy: artifacts
   artifacts:
     windows:
-      - url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic.${major}.${minor}.${patch}.exe
+      - name: Windows x64 Installer
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic-${version}-windows-x64-setup.exe
+        arch: x64
         type: exe
-      - url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic.Setup.${major}.${minor}.${patch}.exe
+      - name: Windows x64 Portable
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic-${version}-windows-x64-portable.zip
+        arch: x64
+        type: zip
+      - name: Windows arm64 Installer
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic-${version}-windows-arm64-setup.exe
+        arch: arm64
         type: exe
+      - name: Windows arm64 Portable
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic-${version}-windows-arm64-portable.zip
+        arch: arm64
+        type: zip
+    linux:
+      - name: Linux x64 tar.gz
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic-${version}-linux-x64.tar.gz
+        arch: x64
+        type: tar.gz
+      - name: Linux arm64 tar.gz
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic-${version}-linux-arm64.tar.gz
+        arch: arm64
+        type: tar.gz
+    mac:
+      - name: macOS arm64 DMG
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic-${version}-macos.dmg
+        arch: arm64
+        type: dmg
+      - name: macOS arm64 ZIP
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic-${version}-macos.zip
+        arch: arm64
+        type: zip
+      - name: macOS x64 DMG
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic-${version}-macos-x64.dmg
+        arch: x64
+        type: dmg
+      - name: macOS x64 ZIP
+        url: https://github.com/qier222/YesPlayMusic/releases/download/v${version}/YesPlayMusic-${version}-macos-x64.zip
+        arch: x64
+        type: zip
   checksum:
     type: github-asset-digest

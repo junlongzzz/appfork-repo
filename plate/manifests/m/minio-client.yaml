@@ -10,8 +10,7 @@ platforms:
   windows:
     version: RELEASE.2025-08-13T08-35-41Z
     artifacts:
-      - name: mc.exe (amd64)
-        url: https://dl.minio.io/client/mc/release/windows-amd64/mc.exe
+      - url: https://dl.minio.io/client/mc/release/windows-amd64/mc.exe
         arch: x64
         type: exe
   linux:
@@ -43,8 +42,7 @@ autoupdate:
   strategy: artifacts
   artifacts:
     windows:
-      - name: mc.exe (amd64)
-        url: https://dl.minio.io/client/mc/release/windows-amd64/mc.exe
+      - url: https://dl.minio.io/client/mc/release/windows-amd64/mc.exe
         arch: x64
         type: exe
     linux:

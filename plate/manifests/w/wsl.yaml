@@ -11,7 +11,7 @@ platforms:
     artifacts:
       - name: Docs for WSL
         url: https://docs.microsoft.com/windows/wsl
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: microsoft/WSL

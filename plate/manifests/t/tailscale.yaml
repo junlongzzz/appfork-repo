@@ -56,8 +56,7 @@ platforms:
   android:
     version: 1.106.7
     artifacts:
-      - name: tailscale-android-universal-1.106.7.apk
-        url: https://pkgs.tailscale.com/stable/tailscale-android-universal-1.106.7.apk
+      - url: https://pkgs.tailscale.com/stable/tailscale-android-universal-1.106.7.apk
         arch: universal
         type: apk
     checkver:

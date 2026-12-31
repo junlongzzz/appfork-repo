@@ -10,20 +10,17 @@ platforms:
   windows:
     version: 4.2.0_Linux
     artifacts:
-      - name: ProxyBridge-Setup-4.2.0_Linux.exe
-        url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-Setup-4.2.0_Linux.exe
+      - url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-Setup-4.2.0_Linux.exe
         type: exe
   linux:
     version: 4.2.0_Linux
     artifacts:
-      - name: ProxyBridge-Linux-v4.2.0_Linux.tar.gz
-        url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-Linux-v4.2.0_Linux.tar.gz
+      - url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-Linux-v4.2.0_Linux.tar.gz
         type: tar.gz
   mac:
     version: 4.2.0_Linux
     artifacts:
-      - name: ProxyBridge-v4.2.0_Linux-Universal-Installer.pkg
-        url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-v4.2.0_Linux-Universal-Installer.pkg
+      - url: https://github.com/InterceptSuite/ProxyBridge/releases/download/v4.2.0_Linux/ProxyBridge-v4.2.0_Linux-Universal-Installer.pkg
         arch: universal
         type: pkg
 checkver:

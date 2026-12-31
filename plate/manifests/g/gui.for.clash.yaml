@@ -30,8 +30,7 @@ platforms:
   linux:
     version: 2.0.0-dev
     artifacts:
-      - name: GUI.for.Clash-linux-amd64.zip
-        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-linux-amd64.zip
+      - url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v2.0.0-dev/GUI.for.Clash-linux-amd64.zip
         arch: x64
         type: zip
         sha256: fb0a0ee95dfe02edc204ecc457c5a2645b5126fbc2c8ec38e50acd3cf75ad3cf
@@ -70,8 +69,7 @@ autoupdate:
         url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-windows-386.zip
         type: zip
     linux:
-      - name: GUI.for.Clash-linux-amd64.zip
-        url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-linux-amd64.zip
+      - url: https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v${version}/GUI.for.Clash-linux-amd64.zip
         arch: x64
         type: zip
     mac:

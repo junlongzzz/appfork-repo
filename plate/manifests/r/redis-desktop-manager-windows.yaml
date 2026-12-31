@@ -11,7 +11,7 @@ platforms:
     artifacts:
       - name: Get it on Microsoft Store
         url: https://www.microsoft.com/store/apps/9NDK76ZVZ3TM
-        type: other
+        type: web
       - name: resp-2022.5-src.zip
         url: https://github.com/lework/RedisDesktopManager-Windows/releases/download/2022.5/resp-2022.5-src.zip
         type: zip
@@ -29,7 +29,7 @@ autoupdate:
     windows:
       - name: Get it on Microsoft Store
         url: https://www.microsoft.com/store/apps/9NDK76ZVZ3TM
-        type: other
+        type: web
       - name: resp-${version}-src.zip
         url: https://github.com/lework/RedisDesktopManager-Windows/releases/download/${version}/resp-${version}-src.zip
         type: zip

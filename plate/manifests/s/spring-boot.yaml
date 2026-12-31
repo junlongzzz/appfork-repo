@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: Spring Initializr
         url: https://start.spring.io
-        type: other
+        type: web
 checkver:
   type: http
   url: https://repo1.maven.org/maven2/org/springframework/boot/spring-boot/maven-metadata.xml

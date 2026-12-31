@@ -10,8 +10,7 @@ platforms:
   other:
     version: 6.0.2
     artifacts:
-      - name: apache-groovy-binary-6.0.2.zip
-        url: https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.2.zip
+      - url: https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-6.0.2.zip
         type: zip
 checkver:
   type: http
@@ -22,6 +21,5 @@ autoupdate:
   strategy: artifacts
   artifacts:
     other:
-      - name: apache-groovy-binary-${version}.zip
-        url: https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-${version}.zip
+      - url: https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-${version}.zip
         type: zip

@@ -42,7 +42,7 @@ platforms:
         size: 52161460
       - name: Get it on F-Droid
         url: https://f-droid.org/packages/com.github.metacubex.clash.meta/
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: MetaCubeX/ClashMetaForAndroid
@@ -72,6 +72,6 @@ autoupdate:
         type: apk
       - name: Get it on F-Droid
         url: https://f-droid.org/packages/com.github.metacubex.clash.meta/
-        type: other
+        type: web
   checksum:
     type: github-asset-digest

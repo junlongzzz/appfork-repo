@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: Docs
         url: https://github.com/agentscope-ai/AgentTeams/tree/main/docs
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: agentscope-ai/AgentTeams

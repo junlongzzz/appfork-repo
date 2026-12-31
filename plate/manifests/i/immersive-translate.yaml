@@ -12,16 +12,16 @@ platforms:
     artifacts:
       - name: Install on Microsoft Edge
         url: https://microsoftedge.microsoft.com/addons/detail/amkbmndfnliijdhojkpoglbnaaahippg
-        type: other
+        type: web
       - name: Install on Chrome
         url: https://chrome.google.com/webstore/detail/immersive-translate/bpoadfkcbjbfhfodiogcnhhhpibjhbnh
-        type: other
+        type: web
       - name: Install on FireFox
         url: https://addons.mozilla.org/firefox/addon/immersive-translate/
-        type: other
+        type: web
       - name: Install on Safari
         url: https://apps.apple.com/app/immersive-translate/id6447957425
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: immersive-translate/immersive-translate
@@ -31,15 +31,15 @@ autoupdate:
     extensions:
       - name: Install on Microsoft Edge
         url: https://microsoftedge.microsoft.com/addons/detail/amkbmndfnliijdhojkpoglbnaaahippg
-        type: other
+        type: web
       - name: Install on Chrome
         url: https://chrome.google.com/webstore/detail/immersive-translate/bpoadfkcbjbfhfodiogcnhhhpibjhbnh
-        type: other
+        type: web
       - name: Install on FireFox
         url: https://addons.mozilla.org/firefox/addon/immersive-translate/
-        type: other
+        type: web
       - name: Install on Safari
         url: https://apps.apple.com/app/immersive-translate/id6447957425
-        type: other
+        type: web
   checksum:
     type: github-asset-digest

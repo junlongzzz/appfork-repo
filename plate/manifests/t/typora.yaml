@@ -10,22 +10,19 @@ platforms:
   windows:
     version: 1.14.18
     artifacts:
-      - name: typora-setup-x64-1.14.18.exe
-        url: https://download2.typoraio.cn/windows/typora-setup-x64-1.14.18.exe
+      - url: https://download2.typoraio.cn/windows/typora-setup-x64-1.14.18.exe
         arch: x64
         type: exe
   linux:
     version: 1.14.9
     artifacts:
-      - name: Typora-linux-x64-1.14.9.tar.gz
-        url: https://download2.typoraio.cn/linux/Typora-linux-x64-1.14.9.tar.gz
+      - url: https://download2.typoraio.cn/linux/Typora-linux-x64-1.14.9.tar.gz
         arch: x64
         type: tar.gz
   mac:
     version: 1.14.18
     artifacts:
-      - name: Typora-1.14.18.dmg
-        url: https://download2.typoraio.cn/mac/Typora-1.14.18.dmg
+      - url: https://download2.typoraio.cn/mac/Typora-1.14.18.dmg
         type: dmg
 checkver:
   type: script

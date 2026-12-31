@@ -18,7 +18,7 @@ platforms:
         size: 47489024
       - name: hoppscotch.io
         url: https://hoppscotch.io
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: hoppscotch/releases
@@ -30,6 +30,6 @@ autoupdate:
         arch: x64
         type: msi
       - url: https://hoppscotch.io
-        type: other
+        type: web
   checksum:
     type: github-asset-digest

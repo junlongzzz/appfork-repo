@@ -12,13 +12,13 @@ platforms:
     artifacts:
       - name: Install on FireFox
         url: https://addons.mozilla.org/addon/ublock-origin/
-        type: other
+        type: web
       - name: Install on Chrome
         url: https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm
-        type: other
+        type: web
       - name: Install on Microsoft Edge
         url: https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: gorhill/uBlock
@@ -28,12 +28,12 @@ autoupdate:
     extensions:
       - name: Install on FireFox
         url: https://addons.mozilla.org/addon/ublock-origin/
-        type: other
+        type: web
       - name: Install on Chrome
         url: https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm
-        type: other
+        type: web
       - name: Install on Microsoft Edge
         url: https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak
-        type: other
+        type: web
   checksum:
     type: github-asset-digest

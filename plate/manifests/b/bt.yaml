@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: 官方下载安装
         url: https://www.bt.cn/new/download.html
-        type: other
+        type: web
       - name: BtSoft.exe
         url: https://download.bt.cn/win/panel/go/BtSoft.exe
         type: exe
@@ -29,7 +29,7 @@ platforms:
       artifacts:
         - name: 官方下载安装
           url: https://www.bt.cn/new/download.html
-          type: other
+          type: web
         - name: BtSoft.exe
           url: https://download.bt.cn/win/panel/go/BtSoft.exe
           type: exe
@@ -41,7 +41,7 @@ platforms:
     artifacts:
       - name: 官方下载安装
         url: https://www.bt.cn/new/download.html
-        type: other
+        type: web
     checkver:
       type: http
       url: https://www.bt.cn/new/download.html
@@ -52,4 +52,4 @@ platforms:
       artifacts:
         - name: 官方下载安装
           url: https://www.bt.cn/new/download.html
-          type: other
+          type: web

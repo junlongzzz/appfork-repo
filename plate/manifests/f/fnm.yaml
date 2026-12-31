@@ -9,8 +9,7 @@ platforms:
   windows:
     version: 1.39.0
     artifacts:
-      - name: fnm-windows.zip
-        url: https://github.com/Schniz/fnm/releases/download/v1.39.0/fnm-windows.zip
+      - url: https://github.com/Schniz/fnm/releases/download/v1.39.0/fnm-windows.zip
         type: zip
         sha256: 8183bed4348cb78fdfd8abb3d1247fbeab7b2082f941363929c61e747c001e10
         size: 3420688

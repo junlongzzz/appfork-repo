@@ -11,7 +11,9 @@ public record Artifact(String name, String url, String arch, String type, String
 
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        json.put("name", name);
+        if (name != null) {
+            json.put("name", name);
+        }
         json.put("url", url);
         if (arch != null) {
             json.put("arch", arch);
@@ -36,17 +38,17 @@ public record Artifact(String name, String url, String arch, String type, String
             return a;
         }
         if (value instanceof Map<?, ?> map) {
-            Object name = map.get("name");
-            Object url = map.get("url");
-            if (!(name instanceof String n) || !(url instanceof String u)) {
+            Object nameValue = map.get("name");
+            String name = nameValue instanceof String n && !n.isBlank() ? n : null;
+            if (!(map.get("url") instanceof String u)) {
                 return null;
             }
             String type = map.get("type") instanceof String s ? s : ArtifactInfer.inferType(u);
-            String arch = map.get("arch") instanceof String s ? s : ArtifactInfer.inferArch(n + " " + u);
+            String arch = map.get("arch") instanceof String s ? s : ArtifactInfer.inferArch((name != null ? name : "") + " " + u);
             String scope = map.get("scope") instanceof String s ? s : null;
             String sha256 = map.get("sha256") instanceof String s ? s : null;
             Long size = map.get("size") instanceof Number num ? num.longValue() : null;
-            return new Artifact(n, u, arch, type, scope, sha256, size);
+            return new Artifact(name, u, arch, type, scope, sha256, size);
         }
         return null;
     }

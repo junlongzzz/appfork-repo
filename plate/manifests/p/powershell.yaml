@@ -45,7 +45,7 @@ platforms:
         type: msix
       - name: Get it on Microsoft Store
         url: https://www.microsoft.com/store/apps/9MZ1SNWT0N5D
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: PowerShell/PowerShell
@@ -82,6 +82,6 @@ autoupdate:
         type: msix
       - name: Get it on Microsoft Store
         url: https://www.microsoft.com/store/apps/9MZ1SNWT0N5D
-        type: other
+        type: web
   checksum:
     type: github-asset-digest

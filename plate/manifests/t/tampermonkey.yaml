@@ -12,16 +12,16 @@ platforms:
     artifacts:
       - name: Install on FireFox
         url: https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/
-        type: other
+        type: web
       - name: Install on Safari
         url: https://apps.apple.com/app/apple-store/id1482490089
-        type: other
+        type: web
       - name: Install on Chrome
         url: https://chrome.google.com/webstore/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo
-        type: other
+        type: web
       - name: Install on Microsoft Edge
         url: https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlepeloendndfphd
-        type: other
+        type: web
 checkver:
   type: http
   url: https://www.tampermonkey.net/changelog.php
@@ -33,13 +33,13 @@ autoupdate:
     extensions:
       - name: Install on FireFox
         url: https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/
-        type: other
+        type: web
       - name: Install on Safari
         url: https://apps.apple.com/app/apple-store/id1482490089
-        type: other
+        type: web
       - name: Install on Chrome
         url: https://chrome.google.com/webstore/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo
-        type: other
+        type: web
       - name: Install on Microsoft Edge
         url: https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlepeloendndfphd
-        type: other
+        type: web

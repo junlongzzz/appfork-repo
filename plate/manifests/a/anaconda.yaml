@@ -9,8 +9,7 @@ platforms:
   windows:
     version: 2026.07-1
     artifacts:
-      - name: Anaconda3-2026.07-1-Windows-x86_64.exe
-        url: https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Windows-x86_64.exe
+      - url: https://repo.anaconda.com/archive/Anaconda3-2026.07-1-Windows-x86_64.exe
         arch: x64
         type: exe
 checkver:

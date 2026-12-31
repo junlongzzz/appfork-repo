@@ -17,13 +17,13 @@ platforms:
         size: 2602421
       - name: Official
         url: https://d.metacubex.one
-        type: other
+        type: web
       - name: GH Pages
         url: https://metacubex.github.io/metacubexd
-        type: other
+        type: web
       - name: Cloudflare Pages
         url: https://metacubexd.pages.dev
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: MetaCubeX/metacubexd
@@ -36,12 +36,12 @@ autoupdate:
         type: tgz
       - name: Official
         url: https://d.metacubex.one
-        type: other
+        type: web
       - name: GH Pages
         url: https://metacubex.github.io/metacubexd
-        type: other
+        type: web
       - name: Cloudflare Pages
         url: https://metacubexd.pages.dev
-        type: other
+        type: web
   checksum:
     type: github-asset-digest

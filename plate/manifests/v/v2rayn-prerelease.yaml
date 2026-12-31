@@ -15,131 +15,66 @@ platforms:
         type: zip
         sha256: 63314842af5c4291cf84e60a913ade458acc848ccb27276d8ec9cc45a7fbbb98
         size: 120209721
-      - name: v2rayN-windows-64-desktop-aot.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-desktop-aot.zip.sig
-        type: other
-        sha256: fdb6ff2f5ee931dd613892937a598bdcaa284f302c098fe7f4ecb38851c0986f
-        size: 297
       - name: v2rayN-windows-64-desktop.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-desktop.zip
         type: zip
         sha256: 30ffd8a2f36a6f0fdb4cf5a0a454f1ef6850ea4bd2d3a6bb56402d52e50e7a7f
         size: 147696511
-      - name: v2rayN-windows-64-desktop.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-desktop.zip.sig
-        type: other
-        sha256: 5372908a1a63514e94c5f3f53dca524152c685b09e3aad8b2d0c4000f7307331
-        size: 297
       - name: v2rayN-windows-64-WebAPI-update.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-WebAPI-update.zip
         type: zip
         sha256: 6e6341b39baa95e59ec13622b6d5a8d4f744a0e76a531301e6f66bf547d9b069
         size: 58377592
-      - name: v2rayN-windows-64-WebAPI-update.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-WebAPI-update.zip.sig
-        type: other
-        sha256: 79cca87c923eb8037717f5a2d1c0730222f87636fc301014e559ddb37ec1855e
-        size: 297
       - name: v2rayN-windows-64-WebAPI.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-WebAPI.zip
         type: zip
         sha256: 9e3aa384e7750cbcb31fb7135e5f70379774440a16b6316cc137daf5b219951b
         size: 166567220
-      - name: v2rayN-windows-64-WebAPI.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64-WebAPI.zip.sig
-        type: other
-        sha256: 4cf7c4409801bc444ac4a36417eb1337c3597e6006d0be413097791419f88dfe
-        size: 297
       - name: v2rayN-windows-64.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64.zip
         type: zip
         sha256: 2bb1d5820d320f49f4cad698a68caf00ab5c38137c93ec12fca70c9cd95d6e84
         size: 170546589
-      - name: v2rayN-windows-64.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-64.zip.sig
-        type: other
-        sha256: f3bfdb576aaf9a4eb059d130b9ebfca27c27e3b7d341f7e8836f4b4cf30cb286
-        size: 297
       - name: v2rayN-windows-86-desktop.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-86-desktop.zip
         type: zip
         sha256: ae2ebc259a9802c4c0731bdb7de7eb652ea37b14a34bda2f78a2e9ac759ca041
         size: 154834495
-      - name: v2rayN-windows-86-desktop.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-86-desktop.zip.sig
-        type: other
-        sha256: 44252309dc0856c020c838fde639b67b308af65c47b0226e52d79ebe0d451c9a
-        size: 297
       - name: v2rayN-windows-86.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-86.zip
         type: zip
         sha256: 2f0928b1905a4f976267013832a719464a8dae914f5c0a4b87acd12005aecf7a
         size: 168226725
-      - name: v2rayN-windows-86.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-86.zip.sig
-        type: other
-        sha256: 91a3b3281ad46bd968e69d72c13c0a44d90a05024dd781ef37fa74fc58ecf430
-        size: 297
       - name: v2rayN-windows-arm64-desktop-aot.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-desktop-aot.zip
         arch: arm64
         type: zip
         sha256: 041937a10411566d4b54dc506ea95b7784f687b5e1d6ce90500419302aa72f74
         size: 110910444
-      - name: v2rayN-windows-arm64-desktop-aot.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-desktop-aot.zip.sig
-        arch: arm64
-        type: other
-        sha256: e018685eae321cc9e9d65cbf20a7d5264b52eb88733f4d8f081d63c8806c4ce1
-        size: 297
       - name: v2rayN-windows-arm64-desktop.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-desktop.zip
         arch: arm64
         type: zip
         sha256: 45bc06a1f32301010b077ca1fd1e805bc4ffcc4dfa9db49690ef2d27c08735c6
         size: 137881693
-      - name: v2rayN-windows-arm64-desktop.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-desktop.zip.sig
-        arch: arm64
-        type: other
-        sha256: 92313ea8701e602d9a7f3f7fc90a96973e191f4dc5218965b55dfff519f47f24
-        size: 297
       - name: v2rayN-windows-arm64-WebAPI-update.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-WebAPI-update.zip
         arch: arm64
         type: zip
         sha256: dc1a3e2ad886c92eefd1bfcf64596430aa1b77aa5f463d280d71d74352eb75f9
         size: 55674600
-      - name: v2rayN-windows-arm64-WebAPI-update.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-WebAPI-update.zip.sig
-        arch: arm64
-        type: other
-        sha256: 4ab3490059fcbee3ad500ef8db562211682525b5ec93c17c1902b99d08675dee
-        size: 297
       - name: v2rayN-windows-arm64-WebAPI.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-WebAPI.zip
         arch: arm64
         type: zip
         sha256: d92d003dde5484081cc2d352790b7d8d7f98880fe2bd8dc9e0f02de08279cfa2
         size: 155377549
-      - name: v2rayN-windows-arm64-WebAPI.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64-WebAPI.zip.sig
-        arch: arm64
-        type: other
-        sha256: 93ab43da4d7e25837c63105636bbd3b3731921086a320ee494cd5d098fa6a830
-        size: 297
       - name: v2rayN-windows-arm64.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64.zip
         arch: arm64
         type: zip
         sha256: 1b476fb7ded31f73d8ec8deea67e15e099cb3c0bd215113cb8e644d32e9743b0
         size: 157608479
-      - name: v2rayN-windows-arm64.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-windows-arm64.zip.sig
-        arch: arm64
-        type: other
-        sha256: a7bb8a1850faf38f9ea97a1db052c88298ccfc2f2998b571a6eb4bbd61ea4f9b
-        size: 297
   linux:
     version: 8.0.7
     artifacts:
@@ -148,89 +83,45 @@ platforms:
         type: zip
         sha256: 0f7c19628ee4916fce71ac8179d8e3f3746e18e05486df2746a882bd7d9b888f
         size: 119956153
-      - name: v2rayN-linux-64-aot.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-aot.zip.sig
-        type: other
-        sha256: ad1b874f763c93c9da48a311bde599de39cd09ff6c258f73d62940e3704c711b
-        size: 297
       - name: v2rayN-linux-64-WebAPI-update.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-WebAPI-update.zip
         type: zip
         sha256: 7967d8573d53b9db57b2798adfaacc23369c6c4efad980520954c548aa4f0b40
         size: 50210393
-      - name: v2rayN-linux-64-WebAPI-update.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-WebAPI-update.zip.sig
-        type: other
-        sha256: d9e1c1ef5b7ff5bbd222c24181d11861b464c683f8d59d0b10225c778e59df60
-        size: 297
       - name: v2rayN-linux-64-WebAPI.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-WebAPI.zip
         type: zip
         sha256: 79b6d3d9cfac23d32a5e770a2e5526a0de377d07ba9bac364bf0e19b240ff2d0
         size: 131316824
-      - name: v2rayN-linux-64-WebAPI.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64-WebAPI.zip.sig
-        type: other
-        sha256: be67908021da80e017a809baa561b9be8aa5495174343cb90f2f347decb363bc
-        size: 297
       - name: v2rayN-linux-64.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64.zip
         type: zip
         sha256: 45bfabc5f345110d507353665f337efd63a30f4d58349791b3389861e228fb3e
         size: 145213427
-      - name: v2rayN-linux-64.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-64.zip.sig
-        type: other
-        sha256: c1f2860309c0c299ce2f5d011186640422fac02e21231dca62aca864e3c31253
-        size: 297
       - name: v2rayN-linux-arm64-aot.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-aot.zip
         arch: arm64
         type: zip
         sha256: 9f88b425643d31695d027f9ed391f7734e2846a0a717e0346700e7c81ddfb899
         size: 112160421
-      - name: v2rayN-linux-arm64-aot.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-aot.zip.sig
-        arch: arm64
-        type: other
-        sha256: cd35f03012a61b4fc0f395d12fc32b818453a1b7958fa637f55252891e944560
-        size: 297
       - name: v2rayN-linux-arm64-WebAPI-update.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-WebAPI-update.zip
         arch: arm64
         type: zip
         sha256: 63075c024ae1c5c1fbebf4a171146d5f3c3b8f4d02709d3f8eb5d890ecb77140
         size: 48092563
-      - name: v2rayN-linux-arm64-WebAPI-update.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-WebAPI-update.zip.sig
-        arch: arm64
-        type: other
-        sha256: 99dd18973f97aa000d0029de32fa16465a4f369561c0188bad2c677142ad3221
-        size: 297
       - name: v2rayN-linux-arm64-WebAPI.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-WebAPI.zip
         arch: arm64
         type: zip
         sha256: 1867e9d4896c4b005bfea59b11026be2b1d79e1108ef44c7341eaf610a199270
         size: 123385569
-      - name: v2rayN-linux-arm64-WebAPI.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64-WebAPI.zip.sig
-        arch: arm64
-        type: other
-        sha256: 84e8b338aab1918470b2b353ff294a633027c55d95f79360e4a3bb4e01cfe536
-        size: 297
       - name: v2rayN-linux-arm64.zip
         url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64.zip
         arch: arm64
         type: zip
         sha256: e281f2c64719ca5c5934f9cac4ca98af7e1146858f90c06ca6031cd4901aa155
         size: 136804286
-      - name: v2rayN-linux-arm64.zip.sig
-        url: https://github.com/2dust/v2rayN/releases/download/8.0.7/v2rayN-linux-arm64.zip.sig
-        arch: arm64
-        type: other
-        sha256: 2d77b18d60126ec52eedf1c56594e3a1c1d9e244364b34f9d6273914689504ff
-        size: 297
 checkver:
   type: github-release
   repo: 2dust/v2rayN
@@ -239,8 +130,8 @@ autoupdate:
   strategy: artifacts
   artifacts:
     windows:
-      - assetPattern: (?i).*-windows-.*(.zip|.7z)
+      - assetPattern: (?i).*-windows-.*\.(zip|7z)$
     linux:
-      - assetPattern: (?i).*-linux-.*(.zip|.7z)
+      - assetPattern: (?i).*-linux-.*\.(zip|7z)$
   checksum:
     type: github-asset-digest

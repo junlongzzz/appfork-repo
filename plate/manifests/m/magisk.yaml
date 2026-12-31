@@ -10,8 +10,7 @@ platforms:
   android:
     version: '31.1'
     artifacts:
-      - name: Magisk-v31.1.apk
-        url: https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk
+      - url: https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk
         type: apk
         sha256: 89cefac0a318afa39fb3880c45c87b036c05bc1ebf02a7a715b7f8d7c26ac6e7
         size: 10679283

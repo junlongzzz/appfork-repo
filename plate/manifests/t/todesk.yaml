@@ -69,14 +69,12 @@ platforms:
   mac:
     version: 4.8.1.0
     artifacts:
-      - name: 下载
-        url: https://dl.todesk.com/macos/ToDesk_4.8.1.0.pkg
+      - url: https://dl.todesk.com/macos/ToDesk_4.8.1.0.pkg
         type: pkg
   android:
     version: 4.8.1.3
     artifacts:
-      - name: ToDesk_4.8.1.3.apk
-        url: https://dl.todesk.com/android/ToDesk_4.8.1.3.apk
+      - url: https://dl.todesk.com/android/ToDesk_4.8.1.3.apk
         type: apk
 checkver:
   type: script

@@ -12,10 +12,10 @@ platforms:
     artifacts:
       - name: via Docker
         url: https://hub.docker.com/r/halohub/halo
-        type: other
+        type: web
       - name: Halo Docs
         url: https://docs.halo.run
-        type: other
+        type: web
 checkver:
   type: github-release
   repo: halo-dev/halo

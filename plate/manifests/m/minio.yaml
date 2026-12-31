@@ -10,8 +10,7 @@ platforms:
   windows:
     version: RELEASE.2025-10-15T17-29-55Z
     artifacts:
-      - name: minio.exe (amd64)
-        url: https://dl.min.io/server/minio/release/windows-amd64/minio.exe
+      - url: https://dl.min.io/server/minio/release/windows-amd64/minio.exe
         arch: x64
         type: exe
   linux:
@@ -43,8 +42,7 @@ autoupdate:
   strategy: artifacts
   artifacts:
     windows:
-      - name: minio.exe (amd64)
-        url: https://dl.min.io/server/minio/release/windows-amd64/minio.exe
+      - url: https://dl.min.io/server/minio/release/windows-amd64/minio.exe
         arch: x64
         type: exe
     linux:

@@ -41,6 +41,6 @@ autoupdate:
   strategy: artifacts
   artifacts:
     windows:
-      - assetPattern: (?i).*.exe
+      - assetPattern: (?i).*\.exe$
   checksum:
     type: github-asset-digest
