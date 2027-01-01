@@ -1,6 +1,10 @@
 import com.alibaba.fastjson2.JSONObject
 import groovy.json.JsonSlurper
 import plus.junlong.appfork.script.ScriptUpdater
+import plus.junlong.appfork.script.ScriptVars
+
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
 
 class UpdateScript implements ScriptUpdater {
 
@@ -17,8 +21,22 @@ class UpdateScript implements ScriptUpdater {
         if (!repo) {
             return null
         }
-        def response = "https://api.github.com/repos/listen1/${repo}/releases/latest".toURL().text
-        def result = new JsonSlurper().parseText(response)
+
+        def apiUrl = "https://api.github.com/repos/listen1/${repo}/releases/latest"
+        def request = ScriptVars.newRequestBuilder()
+                .uri(URI.create(apiUrl))
+                .header('Accept', 'application/vnd.github+json')
+                .header('X-GitHub-Api-Version', '2022-11-28')
+                .GET()
+        def token = ScriptVars.githubToken()
+        if (token != null) {
+            request.header('Authorization', "Bearer ${token}")
+        }
+        def response = ScriptVars.HTTP_CLIENT.send(request.build(), HttpResponse.BodyHandlers.ofString())
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            throw new IllegalStateException("GitHub API ${apiUrl} 返回 HTTP ${response.statusCode()}")
+        }
+        def result = new JsonSlurper().parseText(response.body())
         def tagName = result.tag_name as String
         def version = tagName.replaceFirst('[vV]', '')
 

@@ -21,14 +21,18 @@ class UpdateScript implements ScriptUpdater {
             return null
         }
 
+        def normalizeUrl = { url ->
+            url != null && url.toString().startsWith('//') ? 'https:' + url : url
+        }
+
         return switch (manifest.platform) {
             case 'windows' -> [
                     'version': jsonData.data.winCode,
-                    'url'    : jsonData.data.winDownloadUrl
+                    'url'    : normalizeUrl(jsonData.data.winDownloadUrl)
             ]
             case 'mac' -> [
                     'version': jsonData.data.macCode,
-                    'url'    : jsonData.data.macDownloadUrl
+                    'url'    : normalizeUrl(jsonData.data.macDownloadUrl)
             ]
             default -> null
         }

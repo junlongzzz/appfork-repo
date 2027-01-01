@@ -21,9 +21,9 @@ class UpdateScript implements ScriptUpdater {
 
         def version = null
         def url = []
-        def elements = document.select('ul a.ext-link[href], .license-button[href]')
+        def elements = document.select('a[href]')
         for (Element element : elements) {
-            def href = element.attr('href')
+            def href = element.attr('href').trim()
             if (href.endsWith('.exe')) {
                 def matcher = href =~ '/(?<version>[\\d.]+)/'
                 if (!matcher.find()) {
@@ -36,6 +36,9 @@ class UpdateScript implements ScriptUpdater {
             }
         }
 
+        if (version == null || url.isEmpty()) {
+            return null
+        }
         return [
                 'version': version,
                 'url'    : url

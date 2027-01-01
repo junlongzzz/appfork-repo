@@ -118,6 +118,10 @@ public final class UpdateEngine implements AutoCloseable {
                             candidateArtifacts, targetVersion, fetched.assets());
                 }
             }
+            if (candidateArtifacts != null && candidateArtifacts.isEmpty()) {
+                log.warn("manifest [{}] platform [{}] 未获取到有效产物，跳过更新", code, platform);
+                continue;
+            }
             if (applyUpdate(manifest, block, code, platform, fetched.version(), candidateArtifacts)) {
                 changed = true;
             }

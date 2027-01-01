@@ -118,9 +118,17 @@ public final class ScriptSource implements UpdateSource, AutoCloseable {
             if (artifact.arch() != null && !ArtifactInfer.ARCHES.contains(artifact.arch())) {
                 throw new UpdateException("脚本 [" + scriptName + "] 返回了未知架构: " + artifact.arch());
             }
-            result.add(artifact);
+            result.add(normalizeProtocolRelative(artifact));
         }
         return result;
+    }
+
+    private static Artifact normalizeProtocolRelative(Artifact artifact) {
+        if (artifact.url() != null && artifact.url().startsWith("//")) {
+            return new Artifact(artifact.name(), "https:" + artifact.url(), artifact.arch(), artifact.type(),
+                    artifact.scope(), artifact.sha256(), artifact.size());
+        }
+        return artifact;
     }
 
     private List<Artifact> convertLegacyUrl(Object urlValue) {
@@ -151,8 +159,9 @@ public final class ScriptSource implements UpdateSource, AutoCloseable {
     }
 
     private Artifact legacy(String url, String name) {
-        return new Artifact(name, url, ArtifactInfer.inferArch(name + " " + url),
-                ArtifactInfer.inferType(url), null, null, null);
+        String normalized = url != null && url.startsWith("//") ? "https:" + url : url;
+        return new Artifact(name, normalized, ArtifactInfer.inferArch(name + " " + normalized),
+                ArtifactInfer.inferType(normalized), null, null, null);
     }
 
     private Class<? extends ScriptUpdater> load(Path scriptFile) {

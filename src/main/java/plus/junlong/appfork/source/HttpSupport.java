@@ -14,6 +14,7 @@ import java.util.Set;
 public final class HttpSupport {
 
     private static final Set<Integer> RETRYABLE = Set.of(429, 500, 502, 503, 504);
+    private static final int MAX_ATTEMPTS = 5;
     // 每主机并发上限，避免批量请求触发限流
     private static final java.util.concurrent.ConcurrentHashMap<String, java.util.concurrent.Semaphore> HOST_LIMITS =
             new java.util.concurrent.ConcurrentHashMap<>();
@@ -34,22 +35,23 @@ public final class HttpSupport {
         }
         try {
             RuntimeException last = null;
-            for (int attempt = 1; attempt <= 3; attempt++) {
+            for (int attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
                 try {
                     HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-                    if (!RETRYABLE.contains(response.statusCode()) || attempt == 3) {
+                    if (!isRetryable(response) || attempt == MAX_ATTEMPTS) {
                         return response;
                     }
+                    sleep(attempt, response);
                 } catch (IOException e) {
                     last = new UpdateException("请求失败 " + request.uri() + ": " + e.getMessage(), e);
-                    if (attempt == 3) {
+                    if (attempt == MAX_ATTEMPTS) {
                         throw last;
                     }
+                    sleep(attempt, null);
                 } catch (InterruptedException e) {
                     Thread.currentThread().interrupt();
                     throw new UpdateException("请求被中断 " + request.uri(), e);
                 }
-                sleep(attempt);
             }
             throw last != null ? last : new UpdateException("请求失败 " + request.uri());
         } finally {
@@ -57,9 +59,31 @@ public final class HttpSupport {
         }
     }
 
-    private static void sleep(int attempt) {
+    private static boolean isRetryable(HttpResponse<?> response) {
+        int code = response.statusCode();
+        if (RETRYABLE.contains(code)) {
+            return true;
+        }
+        // GitHub 等接口的限流 403：仅当明确是限额/Retry-After 时才重试
+        if (code == 403) {
+            boolean rateLimited = response.headers().firstValue("x-ratelimit-remaining")
+                    .map("0"::equals).orElse(false);
+            return rateLimited || response.headers().firstValue("retry-after").isPresent();
+        }
+        return false;
+    }
+
+    private static void sleep(int attempt, HttpResponse<?> response) {
+        long millis = 1000L * (1L << attempt); // 2s, 4s, 8s, 16s
+        if (response != null) {
+            String retryAfter = response.headers().firstValue("retry-after").orElse(null);
+            if (retryAfter != null && retryAfter.matches("\\d+")) {
+                millis = Long.parseLong(retryAfter) * 1000L;
+            }
+        }
+        millis = Math.min(millis, 30_000L);
         try {
-            Thread.sleep(1000L * attempt);
+            Thread.sleep(millis);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }

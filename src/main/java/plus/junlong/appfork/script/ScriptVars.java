@@ -34,6 +34,17 @@ public final class ScriptVars {
     public static final HttpClient HTTP_CLIENT = newHttpClientBuilder().build();
 
     /**
+     * GitHub API Token（优先 GITHUB_TOKEN，其次 GH_TOKEN）
+     */
+    public static String githubToken() {
+        String token = System.getenv("GITHUB_TOKEN");
+        if (token == null || token.isBlank()) {
+            token = System.getenv("GH_TOKEN");
+        }
+        return token == null || token.isBlank() ? null : token;
+    }
+
+    /**
      * 创建一个 HttpClient.Builder
      * * 自动跟随重定向
      * * 连接超时 30s
