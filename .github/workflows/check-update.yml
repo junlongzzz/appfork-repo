@@ -51,11 +51,11 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          # 检查是否有文件变动
-          if [ -n "$(git status --porcelain)" ]; then
+          # 检查清单目录是否有文件变动
+          if [ -n "$(git status --porcelain plate/manifests)" ]; then
             # 获取变更的文件列表，并格式化为每行一个文件名
-            changed_files=$(git status -s | cut -c4- | awk -F/ '{print "- " $NF}' | sort -u)
-            git add .
+            changed_files=$(git status -s plate/manifests | cut -c4- | awk -F/ '{print "- " $NF}' | sort -u)
+            git add plate/manifests
             git commit -m "Automatic update" -m "$changed_files"
             git push origin ${{ github.ref_name }}
             echo "changed=true" >> "$GITHUB_OUTPUT"

@@ -61,7 +61,7 @@ public final class HttpSupport {
 
     private static boolean isRetryable(HttpResponse<?> response) {
         int code = response.statusCode();
-        if (RETRYABLE.contains(code)) {
+        if (RETRYABLE.contains(code) || (code >= 520 && code <= 530)) {
             return true;
         }
         // GitHub 等接口的限流 403：仅当明确是限额/Retry-After 时才重试

@@ -96,11 +96,12 @@ public final class Updater implements CommandLineRunner {
         } finally {
             executor.shutdownNow();
         }
+        long errorCount = counters[SYNC_ERROR].sum();
         log.info("同步完成: 更新 {} 个, 失败 {} 个, 未更新 {} 个",
-                counters[SYNC_UPDATE].sum(), counters[SYNC_ERROR].sum(), counters[SYNC_NONE].sum());
+                counters[SYNC_UPDATE].sum(), errorCount, counters[SYNC_NONE].sum());
         log.info("同步耗时: {}", DateUtil.formatBetween(System.currentTimeMillis() - startTime, BetweenFormatter.Level.MILLISECOND));
-        if (counters[SYNC_ERROR].sum() > 0) {
-            throw new IllegalStateException("有 " + counters[SYNC_ERROR].sum() + " 个清单同步失败");
+        if (errorCount > 0) {
+            log.warn("有 {} 个清单同步失败，其余清单更新已正常写入", errorCount);
         }
     }
 
