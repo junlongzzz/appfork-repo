@@ -8,44 +8,44 @@ categories:
   - development
 platforms:
   windows:
-    version: 0.1.8191
+    version: 0.1.8232
     artifacts:
-      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8191/magpie-windows-amd64.exe
+      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8232/magpie-windows-amd64.exe
         arch: x64
         type: exe
-        sha256: ab1c1de9fa3e7badc5b56f0dcf2d22cc0764b7bbbdf35d4e77378f537ddc3308
-        size: 140992000
-      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8191/magpie-windows-arm64.exe
+        sha256: 74b966bae36c92523261fff11c0d6378a0eea5f4165f86831a9de6e9885bff9e
+        size: 141441024
+      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8232/magpie-windows-arm64.exe
         arch: arm64
         type: exe
-        sha256: 22851d5dc8adc7539650a55bf1fee50e80f060f3a4ec81a2956503e5f5bb1a21
-        size: 128210432
+        sha256: 1a4e1b1c578d3719b957eb451907a37f8f4dd5927fce6b1a2a27d3c6ec1fb277
+        size: 128643072
   linux:
-    version: 0.1.8191
+    version: 0.1.8232
     artifacts:
-      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8191/magpie-linux-amd64
+      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8232/magpie-linux-amd64
         arch: x64
         type: other
-        sha256: 6f95b072bda80370b3dcc708f8ecb526dc974a9946bb116962f07b73f7402ce7
-        size: 147507672
-      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8191/magpie-linux-arm64
+        sha256: e11424b34d834ccea93aaf159c97608b34df36de6ed6821cb6322e8d5e080b4a
+        size: 147986136
+      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8232/magpie-linux-arm64
         arch: arm64
         type: other
-        sha256: 1112b1df8bb7330327b5b59261a921ce35d5afaaec68a431730cf7c6b99e087c
-        size: 135347520
+        sha256: 724e70c582581cf86dec4ace93fc6dbaf1dfe34b7391a32b378bbf9db95dbcbe
+        size: 135817824
   mac:
-    version: 0.1.8191
+    version: 0.1.8232
     artifacts:
-      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8191/magpie-darwin-arm64.dmg
+      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8232/magpie-darwin-arm64.dmg
         arch: arm64
         type: dmg
-        sha256: 2260407de892efabbe5077ece94f63093a4e42d77012fbe2ec81e076626765b5
-        size: 50652480
-      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8191/magpie-darwin-amd64.dmg
+        sha256: 4aeaeb5d218c0bd32f6e2e7c656695a5d8eebf74ac13085a357ee3cd8305bc4e
+        size: 51801729
+      - url: https://github.com/yetone/magpie-releases/releases/download/v0.1.8232/magpie-darwin-amd64.dmg
         arch: x64
         type: dmg
-        sha256: c2543821654d8afc8f1453500548f827dd7b10f5ae807c8e67d8e9b1d69803ca
-        size: 56335612
+        sha256: bff0c541c5c7673e9507e914c6b6798f8f5909e3f6e7000de0031cb9e4d9f34d
+        size: 57953244
 checkver:
   type: github-release
   repo: yetone/magpie-releases

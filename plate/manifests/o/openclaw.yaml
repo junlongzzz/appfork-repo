@@ -8,7 +8,7 @@ categories:
   - tools
 platforms:
   other:
-    version: 2026.12.26
+    version: 2026.12.27
     artifacts:
       - name: ClawHub
         url: https://clawhub.ai

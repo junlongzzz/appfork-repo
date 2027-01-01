@@ -7,9 +7,9 @@ categories:
   - image
 platforms:
   linux:
-    version: 2026.12.01
+    version: 2027.01.01
     artifacts:
-      - url: https://mirrors.tuna.tsinghua.edu.cn/archlinux/iso/latest/archlinux-2026.12.01-x86_64.iso
+      - url: https://mirrors.tuna.tsinghua.edu.cn/archlinux/iso/latest/archlinux-2027.01.01-x86_64.iso
         arch: x64
         type: iso
 checkver:

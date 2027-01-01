@@ -9,110 +9,110 @@ categories:
   - network
 platforms:
   windows:
-    version: 0.5.23
+    version: 0.5.24
     artifacts:
       - name: Windows x64 Installer
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-windows-amd64-setup.exe
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-windows-amd64-setup.exe
         arch: x64
         type: exe
-        sha256: ce4671d09964512dfcd9f0cbbd482abde11d39b323170aced3be2dbf4e7e51f6
-        size: 23627920
+        sha256: fb4abd9a441a11bf0cce90d44dcc9575709f44a6f0f60effdacaf12b224d4621
+        size: 23718672
       - name: Windows x64 Portable
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-windows-amd64.zip
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-windows-amd64.zip
         arch: x64
         type: zip
-        sha256: 41ff5c6a7b0418ae875b3db05b410470a25a12d6c6fc1d7a771e88d3ea205b73
-        size: 32620857
+        sha256: f30feee2b1368c6bbb1e01bda3cf3bedd0bdf771e525fbe9defb3ab53965dc8f
+        size: 32730848
       - name: Windows arm64 Installer
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-windows-arm64-setup.exe
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-windows-arm64-setup.exe
         arch: arm64
         type: exe
-        sha256: b472b8a9fca9d2e43e3b15025e42cf2d6d4caa70f598d0c0e3e9adc87935546d
-        size: 20121528
+        sha256: dfe55fb4fae00d8fb6b280d7d628990c35d045d53eb30198ea05dbd49a34ebf8
+        size: 20180624
       - name: Windows arm64 Portable
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-windows-arm64.zip
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-windows-arm64.zip
         arch: arm64
         type: zip
-        sha256: 32bcfa8ebad1a02f6815bcaf8bd06a01db78f289c4e1f10085bc8c3e5c89dff2
-        size: 29528684
+        sha256: 3546ee0b49e2b450753d60df58c088de1766dd25b9d2839d5eb0735f130cd742
+        size: 29619808
   linux:
-    version: 0.5.23
+    version: 0.5.24
     artifacts:
       - name: Linux x64 AppImage
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-linux-amd64.AppImage
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-linux-amd64.AppImage
         arch: x64
         type: appimage
-        sha256: 5dcf577e00705bafd27f8d74ba2d9c987aeadbd9b882635a7e707ec144c34d53
-        size: 32487928
+        sha256: 8509524b1eaee33c0762d727d9caef3d9d116fc1d3bb787f46876184d59a5f2e
+        size: 32602616
       - name: Linux x64 tar.gz
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-linux-amd64.tar.gz
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-linux-amd64.tar.gz
         arch: x64
         type: tar.gz
-        sha256: 6a6c75f216e8a6aa3b2489a656494136b81c50c97903056ef7a60995a1b43a96
-        size: 31137256
+        sha256: 9060e2828b1b928419824bec197ab27cc10d3e24523e501114c84a63461389ca
+        size: 31256483
       - name: Linux x64 deb
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty_0.5.23_amd64.deb
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty_0.5.24_amd64.deb
         arch: x64
         type: deb
-        sha256: bda8bee0d23dccf7da4f11164d6838f1b8ae90d3509f7ed701db7e8b5ad2a549
-        size: 31144554
+        sha256: 55a29060f931145af030c825d13c772c1720cb2655364d60f30980091fa050f6
+        size: 31263414
       - name: Linux x64 rpm
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-1.x86_64.rpm
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-1.x86_64.rpm
         arch: x64
         type: rpm
-        sha256: 91709641d36ad42b7f0afde74b9082f41d3f227a1abe818de7eea459d2e3e488
-        size: 31146186
+        sha256: 1952f73787a3ed7f1797012acf8a892c8a5d3563bae450b8654c325fc00141e1
+        size: 31265087
       - name: Linux arm64 AppImage
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-linux-arm64.AppImage
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-linux-arm64.AppImage
         arch: arm64
         type: appimage
-        sha256: c33099350f99d8444414799a474e97e0932b55de6e0089a8edf9cef345083733
-        size: 30321160
+        sha256: 1b8c244c3f5eb0aba9ba3669f04d8e1c2ce0ae24671aa9303b3a07ff3ab01882
+        size: 30439944
       - name: Linux arm64 tar.gz
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-linux-arm64.tar.gz
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-linux-arm64.tar.gz
         arch: arm64
         type: tar.gz
-        sha256: 7d198aab053457ed97f1ee627f8deb930e9eeeb06110170237615b78763c784b
-        size: 29002045
+        sha256: fe292823cdea68ccef27967d530185044a775a248c41f79c8ae5d0f8f3fd4e0d
+        size: 29106628
       - name: Linux arm64 deb
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty_0.5.23_arm64.deb
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty_0.5.24_arm64.deb
         arch: arm64
         type: deb
-        sha256: 5907729621db7c6df57de6e847e47b4178dbcf2536ea9511323c593273cf9666
-        size: 29008752
+        sha256: 9abf6b79f8e0050a5597d3767b102e4a84cd2a6912e3e4b8a2b4c361755d24fa
+        size: 29110022
       - name: Linux arm64 rpm
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-1.aarch64.rpm
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-1.aarch64.rpm
         arch: arm64
         type: rpm
-        sha256: 7a0ff23934fce4eb2d07763ceb81b727b787b936dc5344038aed82c731bb3ce3
-        size: 29010439
+        sha256: df84c9f518c1e798e79dbc7b4dea534eb52c6ae5146b2fb9d30a6e6efa272359
+        size: 29111780
   mac:
-    version: 0.5.23
+    version: 0.5.24
     artifacts:
       - name: macOS x64 DMG
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-darwin-amd64.dmg
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-darwin-amd64.dmg
         arch: x64
         type: dmg
-        sha256: 37d0c91725877adb363dc34107cc93c0e6e94ab6f2dd276bf0ead84109c276be
-        size: 30583474
+        sha256: a3f71e5afe304c07421c515407845b8c575854aed4ade3544a270f20492ff9fb
+        size: 30692860
       - name: macOS x64 ZIP
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-darwin-amd64.zip
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-darwin-amd64.zip
         arch: x64
         type: zip
-        sha256: 94908930ec12bf14e9f69a3f6876000a440931b43b8953f2ff13de4a3ed2f117
-        size: 31437426
+        sha256: 75e09ccbb6574b4dd95b691450ba6e574f4548e47548c1529cf84bab18b2e59c
+        size: 31546116
       - name: macOS arm64 DMG
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-darwin-arm64.dmg
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-darwin-arm64.dmg
         arch: arm64
         type: dmg
-        sha256: 9e1d6815244749b3d98797278f01ce164ac1dc3070a9a1089af99413fee22c36
-        size: 28309906
+        sha256: 0d6c21cb6cfacb3772b649848834af0264ede618b8f20fd2dc032c495f9a928c
+        size: 28396150
       - name: macOS arm64 ZIP
-        url: https://github.com/t8y2/motty/releases/download/v0.5.23/motty-0.5.23-darwin-arm64.zip
+        url: https://github.com/t8y2/motty/releases/download/v0.5.24/motty-0.5.24-darwin-arm64.zip
         arch: arm64
         type: zip
-        sha256: 8bca0fca840ffe8e48e193f58ccdc410584ce0a948b2fc47e0a8afc5bf5fe14c
-        size: 29303560
+        sha256: e7133774abebb4d63887f2ae36299ab1b48622710a3f75f3244c42eb9188fea4
+        size: 29395995
 checkver:
   type: github-release
   repo: t8y2/motty
