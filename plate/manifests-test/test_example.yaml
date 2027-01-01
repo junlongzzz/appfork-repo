@@ -12,7 +12,7 @@ platforms:
     artifacts:
       - name: appfork
         url: https://junlong.plus/ztool/appfork
-        type: other
+        type: web
 checkver:
   type: script
   script: test

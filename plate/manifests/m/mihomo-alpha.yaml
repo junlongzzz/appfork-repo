@@ -10,13 +10,16 @@ platforms:
   windows:
     version: alpha-1b9d959
     artifacts:
-      - url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-1b9d959.zip
+      - name: x64
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-1b9d959.zip
         arch: x64
         type: zip
-      - url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-alpha-1b9d959.zip
+      - name: x64 compatible
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-alpha-1b9d959.zip
         arch: x64
         type: zip
-      - url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-1b9d959.zip
+      - name: arm64
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-1b9d959.zip
         arch: arm64
         type: zip
 checkver:
@@ -28,12 +31,15 @@ autoupdate:
   strategy: artifacts
   artifacts:
     windows:
-      - url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-${version}.zip
+      - name: x64
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-${version}.zip
         arch: x64
         type: zip
-      - url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-${version}.zip
+      - name: x64 compatible
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-${version}.zip
         arch: x64
         type: zip
-      - url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-${version}.zip
+      - name: arm64
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-${version}.zip
         arch: arm64
         type: zip

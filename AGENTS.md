@@ -127,6 +127,7 @@ Follow existing style in `Updater` and tests:
 - Return conventions:
   - `null` => no update
   - `[version: 'x.y.z', artifacts: [[nameOrNull, url, type, arch?, scope?, sha256?, size?], ...]]` => preferred update payload
+  - 网页/非文件链接必须显式返回 `type: 'web'`，不要依赖 URL 扩展名推断；与现有产物同 URL 时，脚本未提供的 name/type/arch/checksum 会沿用原元数据
   - `[version: 'x.y.z', url: ...]` => legacy payload, converted to artifacts by inferring `type`/`arch`
   - `[error: 'message']` => script execution error
 - Legacy `url` may be `String`, `Map<String, String>`, or `List<String>`.

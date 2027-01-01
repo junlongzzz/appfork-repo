@@ -40,11 +40,13 @@ class UpdateScript implements ScriptUpdater {
         def tagName = result.tag_name as String
         def version = tagName.replaceFirst('[vV]', '')
 
-        def url = [:]
+        def artifacts = []
         if (platform == 'extensions') {
-            url['Install on Chrome'] = 'https://chrome.google.com/webstore/detail/listen-1/indecfegkejajpaipjipfkkbedgaodbp'
-            url['Install on Microsoft Edge'] = 'https://microsoftedge.microsoft.com/addons/detail/bcneiehcbgahghfmgigmblcgkhihehad'
-            url['Install on FireFox'] = 'https://addons.mozilla.org/zh-CN/firefox/addon/listen1/'
+            artifacts = [
+                    [name: 'Install on Chrome', url: 'https://chrome.google.com/webstore/detail/listen-1/indecfegkejajpaipjipfkkbedgaodbp', type: 'web'],
+                    [name: 'Install on Microsoft Edge', url: 'https://microsoftedge.microsoft.com/addons/detail/bcneiehcbgahghfmgigmblcgkhihehad', type: 'web'],
+                    [name: 'Install on FireFox', url: 'https://addons.mozilla.org/zh-CN/firefox/addon/listen1/', type: 'web']
+            ]
         } else {
             for (asset in result.assets) {
                 def name = asset.name as String
@@ -54,10 +56,10 @@ class UpdateScript implements ScriptUpdater {
                 ) {
                     continue
                 }
-                url[name] = asset.browser_download_url
+                artifacts << [name: name, url: asset.browser_download_url]
             }
         }
-        return [version: version, url: url]
+        return [version: version, artifacts: artifacts]
     }
 
 }

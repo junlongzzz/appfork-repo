@@ -10,16 +10,20 @@ platforms:
   windows:
     version: 2.2.12
     artifacts:
-      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-x64-setup.exe
+      - name: x64 Setup
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-x64-setup.exe
         arch: x64
         type: exe
-      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-x64-portable.exe
+      - name: x64 Portable
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-x64-portable.exe
         arch: x64
         type: exe
-      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-arm64-setup.exe
+      - name: arm64 Setup
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-arm64-setup.exe
         arch: arm64
         type: exe
-      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-arm64-portable.exe
+      - name: arm64 Portable
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.12/Cherry-Studio-2.2.12-arm64-portable.exe
         arch: arm64
         type: exe
 checkver:
@@ -29,16 +33,20 @@ autoupdate:
   strategy: artifacts
   artifacts:
     windows:
-      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-x64-setup.exe
+      - name: x64 Setup
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-x64-setup.exe
         arch: x64
         type: exe
-      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-x64-portable.exe
+      - name: x64 Portable
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-x64-portable.exe
         arch: x64
         type: exe
-      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-arm64-setup.exe
+      - name: arm64 Setup
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-arm64-setup.exe
         arch: arm64
         type: exe
-      - url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-arm64-portable.exe
+      - name: arm64 Portable
+        url: https://github.com/CherryHQ/cherry-studio/releases/download/v${version}/Cherry-Studio-${version}-arm64-portable.exe
         arch: arm64
         type: exe
   checksum:

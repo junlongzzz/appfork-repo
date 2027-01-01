@@ -15,7 +15,8 @@ platforms:
         type: zip
         sha256: 1f26cda2c91e9b295ca9d19d593bfa31cc42265638c36df7c0d24400d22eab11
         size: 31412280
-      - url: https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-windows-amd64-legacy.zip
+      - name: x64 legacy
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-windows-amd64-legacy.zip
         arch: x64
         type: zip
       - url: https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-windows-arm64.zip
@@ -31,7 +32,8 @@ platforms:
         type: tar.gz
         sha256: 602f597092772871f6d86b7ab8ee182addc978467ab2373cfc779f6526acfd46
         size: 30088084
-      - url: https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-darwin-amd64-legacy.tar.gz
+      - name: x64 legacy
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-darwin-amd64-legacy.tar.gz
         arch: x64
         type: tar.gz
       - url: https://github.com/SagerNet/sing-box/releases/download/v1.14.13/sing-box-1.14.13-darwin-arm64.tar.gz
@@ -68,7 +70,8 @@ platforms:
         type: apk
         sha256: 795f24de122a3d5c8876ded53e0a78f2c5ff7085f604214f1d4ea8b1a88d503e
         size: 37625066
-      - url: https://github.com/SagerNet/sing-box/releases/download/v1.14.13/SFA-1.14.13-foss-universal.apk
+      - name: foss universal
+        url: https://github.com/SagerNet/sing-box/releases/download/v1.14.13/SFA-1.14.13-foss-universal.apk
         arch: universal
         type: apk
       - url: https://github.com/SagerNet/sing-box/releases/download/v1.14.13/SFA-1.14.13-universal.apk
@@ -96,7 +99,8 @@ autoupdate:
       - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-windows-amd64.zip
         arch: x64
         type: zip
-      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-windows-amd64-legacy.zip
+      - name: x64 legacy
+        url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-windows-amd64-legacy.zip
         arch: x64
         type: zip
       - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-windows-arm64.zip
@@ -106,7 +110,8 @@ autoupdate:
       - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-darwin-amd64.tar.gz
         arch: x64
         type: tar.gz
-      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-darwin-amd64-legacy.tar.gz
+      - name: x64 legacy
+        url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-darwin-amd64-legacy.tar.gz
         arch: x64
         type: tar.gz
       - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/sing-box-${version}-darwin-arm64.tar.gz
@@ -131,7 +136,8 @@ autoupdate:
       - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-armeabi-v7a.apk
         arch: armv7
         type: apk
-      - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-foss-universal.apk
+      - name: foss universal
+        url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-foss-universal.apk
         arch: universal
         type: apk
       - url: https://github.com/SagerNet/sing-box/releases/download/v${version}/SFA-${version}-universal.apk

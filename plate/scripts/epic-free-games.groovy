@@ -8,7 +8,7 @@ class UpdateScript implements ScriptUpdater {
     @Override
     Object checkUpdate(JSONObject manifest, JSONObject args) {
         def versionDate = null
-        def url = [:]
+        def artifacts = []
 
         def time = 0L
 
@@ -58,7 +58,11 @@ class UpdateScript implements ScriptUpdater {
                                 } else {
                                     slug = element.productSlug
                                 }
-                                url["${element.title} [${endDate}]" as String] = "https://store.epicgames.com/zh-CN/p/${slug}".toString()
+                                artifacts << [
+                                        name: "${element.title} [${endDate}]" as String,
+                                        url : "https://store.epicgames.com/zh-CN/p/${slug}".toString(),
+                                        type: 'web'
+                                ]
                                 time += endDate.time / 1000
                                 flag = true
                                 break
@@ -74,8 +78,8 @@ class UpdateScript implements ScriptUpdater {
 
         if (versionDate) {
             return [
-                    'version': "${versionDate} (${time})" as String,
-                    'url'    : url
+                    'version'  : "${versionDate} (${time})" as String,
+                    'artifacts': artifacts
             ]
         }
 

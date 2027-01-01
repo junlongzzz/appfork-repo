@@ -22,7 +22,17 @@ class UpdateScript implements ScriptUpdater {
         }
 
         def normalizeUrl = { url ->
-            url != null && url.toString().startsWith('//') ? 'https:' + url : url
+            if (url == null) {
+                return null
+            }
+            def text = url.toString()
+            if (text.startsWith('//')) {
+                return 'https:' + text
+            }
+            if (text.startsWith('http://')) {
+                return 'https://' + text.substring('http://'.length())
+            }
+            return text
         }
 
         return switch (manifest.platform) {

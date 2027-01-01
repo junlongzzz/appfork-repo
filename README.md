@@ -138,7 +138,8 @@ autoupdate:
 - 文件位置：`plate/scripts/<script>.groovy`；类名固定 `UpdateScript`，实现 `ScriptUpdater`
 - 方法：`Object checkUpdate(JSONObject manifest, JSONObject args)`
 - `manifest` 提供 `id`、`code`、`platform`、`version`、`artifacts` 及元数据；`url` 为兼容字段
-- 返回 `null` 无更新；`[version: 'x.y.z', artifacts: [[name, url, type, arch?, ...], ...]]` 更新；`[error: '原因']` 失败
+- 返回 `null` 无更新；`[version: 'x.y.z', artifacts: [[name?, url, type, arch?, ...], ...]]` 更新；`[error: '原因']` 失败
+- 网页链接必须显式写 `type: 'web'`；同 URL 的旧元数据（名称/类型/架构/校验码）会在脚本未声明时保留
 - 兼容旧返回 `url`（字符串 / 列表 / 映射），会按扩展名自动推断 `type`/`arch`
 
 ## 本地校验与测试

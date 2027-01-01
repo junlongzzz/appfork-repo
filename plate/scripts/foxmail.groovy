@@ -40,8 +40,10 @@ class UpdateScript implements ScriptUpdater {
         }
 
         return [
-                version: matcher.group(1),
-                url    : url
+                version  : matcher.group(1),
+                artifacts: [
+                        [name: '官方下载', url: url, type: 'web']
+                ]
         ]
     }
 

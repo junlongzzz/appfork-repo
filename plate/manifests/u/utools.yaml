@@ -10,9 +10,11 @@ platforms:
   windows:
     version: 8.1.2
     artifacts:
-      - url: https://open.u-tools.cn/download/uTools-8.1.2.exe
+      - name: x64
+        url: https://open.u-tools.cn/download/uTools-8.1.2.exe
         type: exe
-      - url: https://open.u-tools.cn/download/uTools-8.1.2-ia32.exe
+      - name: ia32
+        url: https://open.u-tools.cn/download/uTools-8.1.2-ia32.exe
         type: exe
     checkver:
       type: http
@@ -22,9 +24,11 @@ platforms:
     autoupdate:
       strategy: artifacts
       artifacts:
-        - url: https://open.u-tools.cn/download/uTools-${version}.exe
+        - name: x64
+          url: https://open.u-tools.cn/download/uTools-${version}.exe
           type: exe
-        - url: https://open.u-tools.cn/download/uTools-${version}-ia32.exe
+        - name: ia32
+          url: https://open.u-tools.cn/download/uTools-${version}-ia32.exe
           type: exe
   linux:
     version: 8.1.2

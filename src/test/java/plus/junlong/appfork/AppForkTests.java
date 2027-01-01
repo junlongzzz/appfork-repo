@@ -140,6 +140,47 @@ public class AppForkTests {
     }
 
     @Test
+    public void scriptSourcePreservesExistingMetadataForSameUrl(@TempDir Path tempDir) throws Exception {
+        Files.writeString(tempDir.resolve("web.groovy"), """
+                import com.alibaba.fastjson2.JSONObject
+                import plus.junlong.appfork.script.ScriptUpdater
+                class UpdateScript implements ScriptUpdater {
+                    Object checkUpdate(JSONObject manifest, JSONObject args) {
+                        return [version: '2.0.0', url: 'https://example.com/docs']
+                    }
+                }
+                """);
+        Files.writeString(tempDir.resolve("web-artifacts.groovy"), """
+                import com.alibaba.fastjson2.JSONObject
+                import plus.junlong.appfork.script.ScriptUpdater
+                class UpdateScript implements ScriptUpdater {
+                    Object checkUpdate(JSONObject manifest, JSONObject args) {
+                        return [version: '2.0.0', artifacts: [[url: 'https://example.com/docs']]]
+                    }
+                }
+                """);
+        JSONObject manifest = new JSONObject();
+        manifest.put("name", "Demo");
+        manifest.put("homepage", "https://example.com");
+        List<Artifact> existing = List.of(new Artifact("官方文档", "https://example.com/docs", null, "web", null, null, null));
+        UpdateContext context = new UpdateContext(PLATE, tempDir, "demo", manifest, "windows", "1.0.0", existing);
+
+        try (ScriptSource source = new ScriptSource()) {
+            JSONObject legacyRecipe = new JSONObject();
+            legacyRecipe.put("script", "web");
+            FetchResult legacy = source.fetch(context, legacyRecipe);
+            assertEquals("官方文档", legacy.explicitArtifacts().get(0).name());
+            assertEquals("web", legacy.explicitArtifacts().get(0).type());
+
+            JSONObject artifactsRecipe = new JSONObject();
+            artifactsRecipe.put("script", "web-artifacts");
+            FetchResult explicit = source.fetch(context, artifactsRecipe);
+            assertEquals("官方文档", explicit.explicitArtifacts().get(0).name());
+            assertEquals("web", explicit.explicitArtifacts().get(0).type());
+        }
+    }
+
+    @Test
     public void scriptSourcePropagatesError(@TempDir Path tempDir) throws Exception {
         Files.writeString(tempDir.resolve("bad.groovy"), """
                 import com.alibaba.fastjson2.JSONObject

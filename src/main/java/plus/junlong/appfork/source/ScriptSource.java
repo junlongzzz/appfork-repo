@@ -56,9 +56,9 @@ public final class ScriptSource implements UpdateSource, AutoCloseable {
         String version = map.get("version") instanceof String s ? s : null;
         List<Artifact> artifacts;
         if (map.containsKey("artifacts")) {
-            artifacts = convertArtifacts(map.get("artifacts"), scriptName);
+            artifacts = convertArtifacts(map.get("artifacts"), context.artifacts(), scriptName);
         } else {
-            artifacts = convertLegacyUrl(map.get("url"));
+            artifacts = mergeLegacyMetadata(convertLegacyUrl(map.get("url")), context.artifacts());
         }
         for (Object key : map.keySet()) {
             String name = String.valueOf(key);
@@ -99,18 +99,34 @@ public final class ScriptSource implements UpdateSource, AutoCloseable {
         return view;
     }
 
-    private List<Artifact> convertArtifacts(Object value, String scriptName) {
+    private List<Artifact> convertArtifacts(Object value, List<Artifact> existing, String scriptName) {
         if (value == null) {
             return null;
         }
         if (!(value instanceof List<?> list)) {
             throw new UpdateException("脚本 [" + scriptName + "] 返回的 artifacts 不是列表");
         }
+        Map<String, Artifact> existingByUrl = indexByUrl(existing);
         List<Artifact> result = new ArrayList<>();
         for (Object item : list) {
             Artifact artifact = Artifact.from(item);
             if (artifact == null) {
-                throw new UpdateException("脚本 [" + scriptName + "] 返回的产物缺少 name/url: " + item);
+                throw new UpdateException("脚本 [" + scriptName + "] 返回的产物缺少 url: " + item);
+            }
+            // 相同 URL 时保留旧元数据；脚本显式声明的字段优先
+            if (item instanceof Map<?, ?> itemMap) {
+                Artifact old = existingByUrl.get(artifact.url());
+                if (old != null) {
+                    String name = hasText(itemMap.get("name")) ? artifact.name() : old.name();
+                    String type = hasText(itemMap.get("type")) ? artifact.type()
+                            : (old.type() != null ? old.type() : artifact.type());
+                    String arch = hasText(itemMap.get("arch")) ? artifact.arch()
+                            : (old.arch() != null ? old.arch() : artifact.arch());
+                    String scope = hasText(itemMap.get("scope")) ? artifact.scope() : old.scope();
+                    String sha = hasText(itemMap.get("sha256")) ? artifact.sha256() : old.sha256();
+                    Long size = itemMap.get("size") instanceof Number ? artifact.size() : old.size();
+                    artifact = new Artifact(name, artifact.url(), arch, type, scope, sha, size);
+                }
             }
             if (!ArtifactInfer.TYPES.contains(artifact.type())) {
                 throw new UpdateException("脚本 [" + scriptName + "] 返回了未知产物类型: " + artifact.type());
@@ -121,6 +137,46 @@ public final class ScriptSource implements UpdateSource, AutoCloseable {
             result.add(normalizeProtocolRelative(artifact));
         }
         return result;
+    }
+
+    private List<Artifact> mergeLegacyMetadata(List<Artifact> candidates, List<Artifact> existing) {
+        if (candidates == null || candidates.isEmpty() || existing == null || existing.isEmpty()) {
+            return candidates;
+        }
+        Map<String, Artifact> existingByUrl = indexByUrl(existing);
+        List<Artifact> result = new ArrayList<>(candidates.size());
+        for (Artifact candidate : candidates) {
+            Artifact old = existingByUrl.get(candidate.url());
+            if (old == null) {
+                result.add(candidate);
+                continue;
+            }
+            result.add(new Artifact(
+                    old.name() != null ? old.name() : candidate.name(),
+                    candidate.url(),
+                    old.arch() != null ? old.arch() : candidate.arch(),
+                    old.type() != null ? old.type() : candidate.type(),
+                    old.scope() != null ? old.scope() : candidate.scope(),
+                    old.sha256() != null ? old.sha256() : candidate.sha256(),
+                    old.size() != null ? old.size() : candidate.size()));
+        }
+        return result;
+    }
+
+    private static Map<String, Artifact> indexByUrl(List<Artifact> artifacts) {
+        Map<String, Artifact> map = new java.util.HashMap<>();
+        if (artifacts != null) {
+            for (Artifact artifact : artifacts) {
+                if (artifact != null && artifact.url() != null) {
+                    map.putIfAbsent(artifact.url(), artifact);
+                }
+            }
+        }
+        return map;
+    }
+
+    private static boolean hasText(Object value) {
+        return value instanceof String text && !text.isBlank();
     }
 
     private static Artifact normalizeProtocolRelative(Artifact artifact) {

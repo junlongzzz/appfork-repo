@@ -9,11 +9,13 @@ platforms:
   windows:
     version: 26.12.31
     artifacts:
-      - url: https://github.com/XTLS/Xray-core/releases/download/v26.12.31/Xray-windows-32.zip
+      - name: Windows 32-bit
+        url: https://github.com/XTLS/Xray-core/releases/download/v26.12.31/Xray-windows-32.zip
         type: zip
         sha256: e0ea9f6070948c9dbbfeee30ad0402a9122847ef2aa22453b9e3a84aec0e3e5c
         size: 16866190
-      - url: https://github.com/XTLS/Xray-core/releases/download/v26.12.31/Xray-windows-64.zip
+      - name: Windows 64-bit
+        url: https://github.com/XTLS/Xray-core/releases/download/v26.12.31/Xray-windows-64.zip
         type: zip
         sha256: 541f954e95784443e84a0fe5fd09d636d139e155273b095cd810adc008bcd4b3
         size: 17187063
@@ -24,9 +26,11 @@ autoupdate:
   strategy: artifacts
   artifacts:
     windows:
-      - url: https://github.com/XTLS/Xray-core/releases/download/v${version}/Xray-windows-32.zip
+      - name: Windows 32-bit
+        url: https://github.com/XTLS/Xray-core/releases/download/v${version}/Xray-windows-32.zip
         type: zip
-      - url: https://github.com/XTLS/Xray-core/releases/download/v${version}/Xray-windows-64.zip
+      - name: Windows 64-bit
+        url: https://github.com/XTLS/Xray-core/releases/download/v${version}/Xray-windows-64.zip
         type: zip
   checksum:
     type: github-asset-digest

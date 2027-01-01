@@ -10,13 +10,15 @@ platforms:
   windows:
     version: 7.2.25.627
     artifacts:
-      - url: https://www.foxmail.com/win/download
-        type: other
+      - name: 官方下载
+        url: https://www.foxmail.com/win/download
+        type: web
   mac:
     version: 1.5.8.95111
     artifacts:
-      - url: https://www.foxmail.com/mac/download
-        type: other
+      - name: 官方下载
+        url: https://www.foxmail.com/mac/download
+        type: web
 checkver:
   type: script
   script: foxmail

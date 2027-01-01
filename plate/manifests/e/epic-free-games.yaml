@@ -11,7 +11,7 @@ platforms:
     artifacts:
       - name: PAYDAY 3 [2027-01-08 00:00:00]
         url: https://store.epicgames.com/zh-CN/p/payday-3
-        type: other
+        type: web
 checkver:
   type: script
   script: epic-free-games
