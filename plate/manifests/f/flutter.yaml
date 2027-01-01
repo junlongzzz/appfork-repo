@@ -10,12 +10,14 @@ platforms:
   windows:
     version: 3.50.4
     artifacts:
-      - url: https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.4-stable.zip
+      - name: flutter_windows_3.50.4-stable.zip
+        url: https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_3.50.4-stable.zip
         type: zip
   linux:
     version: 3.50.4
     artifacts:
-      - url: https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz
+      - name: flutter_linux_3.50.4-stable.tar.xz
+        url: https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.50.4-stable.tar.xz
         type: tar.xz
   mac:
     version: 3.50.4

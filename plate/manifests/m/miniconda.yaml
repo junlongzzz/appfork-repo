@@ -9,12 +9,10 @@ platforms:
   windows:
     version: 26.10.0-0
     artifacts:
-      - name: Miniconda3-latest-Windows-x86_64.exe
-        url: https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe
+      - url: https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86_64.exe
         arch: x64
         type: exe
-      - name: Miniconda3-latest-Windows-x86.exe
-        url: https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86.exe
+      - url: https://repo.anaconda.com/miniconda/Miniconda3-latest-Windows-x86.exe
         arch: x86
         type: exe
 checkver:

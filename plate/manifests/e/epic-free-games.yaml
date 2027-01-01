@@ -7,11 +7,11 @@ categories:
   - games
 platforms:
   other:
-    version: 2027-01-01 00:00:00 (1798732800)
+    version: 2027-01-08 00:00:00 (1799337600)
     artifacts:
-      - name: Another Crab's Treasure [2027-01-01 00:00:00]
-        url: https://store.epicgames.com/zh-CN/p/another-crabs-treasure-643c46
-        type: web
+      - name: PAYDAY 3 [2027-01-08 00:00:00]
+        url: https://store.epicgames.com/zh-CN/p/payday-3
+        type: other
 checkver:
   type: script
   script: epic-free-games

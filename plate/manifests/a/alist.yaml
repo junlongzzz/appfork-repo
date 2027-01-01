@@ -10,20 +10,17 @@ platforms:
   windows:
     version: 3.71.0
     artifacts:
-      - name: alist-windows-amd64.zip
-        url: https://github.com/AlistGo/alist/releases/download/v3.71.0/alist-windows-amd64.zip
+      - url: https://github.com/AlistGo/alist/releases/download/v3.71.0/alist-windows-amd64.zip
         arch: x64
         type: zip
         sha256: 2fb81291710eb9227da87f7f807d9861d9dde2fb95a824740c58cf2d6c74eddd
         size: 46591161
-      - name: alist-windows-arm64.zip
-        url: https://github.com/AlistGo/alist/releases/download/v3.71.0/alist-windows-arm64.zip
+      - url: https://github.com/AlistGo/alist/releases/download/v3.71.0/alist-windows-arm64.zip
         arch: arm64
         type: zip
         sha256: 40e6104a839b7e294b930bddb2f55bb5b16c2c9639f6aa5ba0b8274b49d53621
         size: 43520505
-      - name: alist-windows-386.zip
-        url: https://github.com/AlistGo/alist/releases/download/v3.71.0/alist-windows-386.zip
+      - url: https://github.com/AlistGo/alist/releases/download/v3.71.0/alist-windows-386.zip
         type: zip
         sha256: f14e6c60be3646c5332557115495ba5206b208d3bef2ed960ac396bb24db09c1
         size: 43743016

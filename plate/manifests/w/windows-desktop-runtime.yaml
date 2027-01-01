@@ -10,16 +10,13 @@ platforms:
   windows:
     version: 11.0.1
     artifacts:
-      - name: windowsdesktop-runtime-11.0.1-win-x64.exe
-        url: https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/11.0.1/windowsdesktop-runtime-11.0.1-win-x64.exe
+      - url: https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/11.0.1/windowsdesktop-runtime-11.0.1-win-x64.exe
         arch: x64
         type: exe
-      - name: windowsdesktop-runtime-11.0.1-win-x86.exe
-        url: https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/11.0.1/windowsdesktop-runtime-11.0.1-win-x86.exe
+      - url: https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/11.0.1/windowsdesktop-runtime-11.0.1-win-x86.exe
         arch: x86
         type: exe
-      - name: windowsdesktop-runtime-11.0.1-win-arm64.exe
-        url: https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/11.0.1/windowsdesktop-runtime-11.0.1-win-arm64.exe
+      - url: https://builds.dotnet.microsoft.com/dotnet/WindowsDesktop/11.0.1/windowsdesktop-runtime-11.0.1-win-arm64.exe
         arch: arm64
         type: exe
 checkver:

@@ -10,14 +10,12 @@ platforms:
   windows:
     version: 0.180.0
     artifacts:
-      - name: codex-x86_64-pc-windows-msvc.exe
-        url: https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-pc-windows-msvc.exe
+      - url: https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-x86_64-pc-windows-msvc.exe
         arch: x64
         type: exe
         sha256: 1ced3037c27ab68bd7e53e7ef5801293fea743ec7474b6318d2788c8d0bbf9a2
         size: 412357936
-      - name: codex-aarch64-pc-windows-msvc.exe
-        url: https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-aarch64-pc-windows-msvc.exe
+      - url: https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-aarch64-pc-windows-msvc.exe
         arch: arm64
         type: exe
         sha256: f2e2da1d579b6e5793345761d3344b82fabd907974ce3bc8e5764f2c80ea6e8b

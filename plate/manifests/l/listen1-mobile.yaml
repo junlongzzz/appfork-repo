@@ -10,7 +10,8 @@ platforms:
   android:
     version: 0.8.2
     artifacts:
-      - url: https://github.com/listen1/listen1_mobile/releases/download/v0.8.2/listen1_0.8.2.apk.zip
+      - name: listen1_0.8.2.apk.zip
+        url: https://github.com/listen1/listen1_mobile/releases/download/v0.8.2/listen1_0.8.2.apk.zip
         type: zip
 checkver:
   type: script

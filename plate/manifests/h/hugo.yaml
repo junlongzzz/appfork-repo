@@ -8,32 +8,32 @@ categories:
   - reading
 platforms:
   windows:
-    version: 0.173.2
+    version: 0.174.0
     artifacts:
-      - name: hugo_0.173.2_windows-amd64.zip
-        url: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_windows-amd64.zip
+      - name: hugo_0.174.0_windows-amd64.zip
+        url: https://github.com/gohugoio/hugo/releases/download/v0.174.0/hugo_0.174.0_windows-amd64.zip
         arch: x64
         type: zip
-        sha256: 21358ce6fb3f55c34d029aab1be4b25026438f5bf370a6edff2f1f7ee7165052
-        size: 23318137
-      - name: hugo_0.173.2_windows-arm64.zip
-        url: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_0.173.2_windows-arm64.zip
+        sha256: caada25233ec41c7638f8359d67b2b419f57893752975dedfc3753f4dbaaf9ed
+        size: 23448889
+      - name: hugo_0.174.0_windows-arm64.zip
+        url: https://github.com/gohugoio/hugo/releases/download/v0.174.0/hugo_0.174.0_windows-arm64.zip
         arch: arm64
         type: zip
-        sha256: b2c7d6807c83230df2541a537fb4601d851723856b874249d6dfcb21cdfc4e12
-        size: 21463580
-      - name: hugo_extended_0.173.2_windows-amd64.zip
-        url: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_extended_0.173.2_windows-amd64.zip
+        sha256: a889bc64e2d860978904c75938b42dc4152e61dc9fb82f89afa6f7d8afe9ca86
+        size: 21478020
+      - name: hugo_extended_0.174.0_windows-amd64.zip
+        url: https://github.com/gohugoio/hugo/releases/download/v0.174.0/hugo_extended_0.174.0_windows-amd64.zip
         arch: x64
         type: zip
-        sha256: 21358ce6fb3f55c34d029aab1be4b25026438f5bf370a6edff2f1f7ee7165052
-        size: 23318137
-      - name: hugo_withdeploy_0.173.2_windows-amd64.zip
-        url: https://github.com/gohugoio/hugo/releases/download/v0.173.2/hugo_withdeploy_0.173.2_windows-amd64.zip
+        sha256: caada25233ec41c7638f8359d67b2b419f57893752975dedfc3753f4dbaaf9ed
+        size: 23448889
+      - name: hugo_withdeploy_0.174.0_windows-amd64.zip
+        url: https://github.com/gohugoio/hugo/releases/download/v0.174.0/hugo_withdeploy_0.174.0_windows-amd64.zip
         arch: x64
         type: zip
-        sha256: 32681caf7d840394f100df00d8e5606d7fdfe36da713efa9c9f3abf57a63c5ba
-        size: 32986071
+        sha256: b130a19ec919a0bf0261a3ec25d9c95d2606413870b9e6272d3abe1f3a3b2723
+        size: 33091405
 checkver:
   type: github-release
   repo: gohugoio/hugo

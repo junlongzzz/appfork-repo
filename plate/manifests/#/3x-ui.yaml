@@ -10,14 +10,12 @@ platforms:
   linux:
     version: 3.13.5
     artifacts:
-      - name: x-ui-linux-amd64.tar.gz
-        url: https://github.com/MHSanaei/3x-ui/releases/download/v3.13.5/x-ui-linux-amd64.tar.gz
+      - url: https://github.com/MHSanaei/3x-ui/releases/download/v3.13.5/x-ui-linux-amd64.tar.gz
         arch: x64
         type: tar.gz
         sha256: 580cb7efc0e9924b4178216aad043a491cc3fd6ca9020ce2f8db38f1ee883543
         size: 60750534
-      - name: x-ui-linux-arm64.tar.gz
-        url: https://github.com/MHSanaei/3x-ui/releases/download/v3.13.5/x-ui-linux-arm64.tar.gz
+      - url: https://github.com/MHSanaei/3x-ui/releases/download/v3.13.5/x-ui-linux-arm64.tar.gz
         arch: arm64
         type: tar.gz
         sha256: cfee1e8ee0c6bae670e668fdf67145d85abb127bacac2217124eebc111335189

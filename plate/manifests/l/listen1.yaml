@@ -70,13 +70,13 @@ platforms:
     artifacts:
       - name: Install on Chrome
         url: https://chrome.google.com/webstore/detail/listen-1/indecfegkejajpaipjipfkkbedgaodbp
-        type: web
+        type: other
       - name: Install on Microsoft Edge
         url: https://microsoftedge.microsoft.com/addons/detail/bcneiehcbgahghfmgigmblcgkhihehad
-        type: web
+        type: other
       - name: Install on FireFox
         url: https://addons.mozilla.org/zh-CN/firefox/addon/listen1/
-        type: web
+        type: other
 checkver:
   type: script
   script: listen1

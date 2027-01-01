@@ -10,11 +10,9 @@ platforms:
   windows:
     version: 8.1.2
     artifacts:
-      - name: uTools-8.1.2.exe
-        url: https://open.u-tools.cn/download/uTools-8.1.2.exe
+      - url: https://open.u-tools.cn/download/uTools-8.1.2.exe
         type: exe
-      - name: uTools-8.1.2-ia32.exe
-        url: https://open.u-tools.cn/download/uTools-8.1.2-ia32.exe
+      - url: https://open.u-tools.cn/download/uTools-8.1.2-ia32.exe
         type: exe
     checkver:
       type: http
@@ -48,11 +46,9 @@ platforms:
   mac:
     version: 8.1.2
     artifacts:
-      - name: uTools-8.1.2.dmg
-        url: https://open.u-tools.cn/download/uTools-8.1.2.dmg
+      - url: https://open.u-tools.cn/download/uTools-8.1.2.dmg
         type: dmg
-      - name: uTools-8.1.2-arm64.dmg
-        url: https://open.u-tools.cn/download/uTools-8.1.2-arm64.dmg
+      - url: https://open.u-tools.cn/download/uTools-8.1.2-arm64.dmg
         arch: arm64
         type: dmg
     checkver:

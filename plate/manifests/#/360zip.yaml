@@ -15,7 +15,7 @@ platforms:
   mac:
     version: 1.0.4
     artifacts:
-      - url: https://se.360.cn/mys/web/360zip_v1.0.4.dmg
+      - url: http://se.360.cn/mys/web/360zip_v1.0.4.dmg
         type: dmg
 checkver:
   type: script

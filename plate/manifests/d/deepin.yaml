@@ -10,16 +10,13 @@ platforms:
   linux:
     version: 27.0.0
     artifacts:
-      - name: deepin-desktop-community-27.0.0-amd64.iso
-        url: https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/27.0.0/amd64/deepin-desktop-community-27.0.0-amd64.iso
+      - url: https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/27.0.0/amd64/deepin-desktop-community-27.0.0-amd64.iso
         arch: x64
         type: iso
-      - name: deepin-desktop-community-27.0.0-arm64.iso
-        url: https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/27.0.0/arm64/deepin-desktop-community-27.0.0-arm64.iso
+      - url: https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/27.0.0/arm64/deepin-desktop-community-27.0.0-arm64.iso
         arch: arm64
         type: iso
-      - name: deepin-desktop-community-27.0.0-loong64.iso
-        url: https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/27.0.0/loongarch64/deepin-desktop-community-27.0.0-loong64.iso
+      - url: https://mirrors.tuna.tsinghua.edu.cn/deepin-cd/27.0.0/loongarch64/deepin-desktop-community-27.0.0-loong64.iso
         type: iso
 checkver:
   type: http

@@ -8,7 +8,7 @@ categories:
   - reading
 platforms:
   extensions:
-    version: 1.36.7
+    version: 1.36.8
     artifacts:
       - name: Install on Microsoft Edge
         url: https://microsoftedge.microsoft.com/addons/detail/amkbmndfnliijdhojkpoglbnaaahippg

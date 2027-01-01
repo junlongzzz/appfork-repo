@@ -9,14 +9,12 @@ platforms:
   windows:
     version: 3.3.4
     artifacts:
-      - name: ipinfo_3.3.4_windows_amd64.zip
-        url: https://github.com/ipinfo/cli/releases/download/ipinfo-3.3.4/ipinfo_3.3.4_windows_amd64.zip
+      - url: https://github.com/ipinfo/cli/releases/download/ipinfo-3.3.4/ipinfo_3.3.4_windows_amd64.zip
         arch: x64
         type: zip
         sha256: 42f97562f6d0a4014b91e2d5ee7903e3fc1aa3b50b7a3268d9bf484882d1082a
         size: 8816833
-      - name: ipinfo_3.3.4_windows_arm64.zip
-        url: https://github.com/ipinfo/cli/releases/download/ipinfo-3.3.4/ipinfo_3.3.4_windows_arm64.zip
+      - url: https://github.com/ipinfo/cli/releases/download/ipinfo-3.3.4/ipinfo_3.3.4_windows_arm64.zip
         arch: arm64
         type: zip
         sha256: 42d19156d08aef8903c552c6e7253d02ddddb8bcd81193a593d2ac3af2f710da

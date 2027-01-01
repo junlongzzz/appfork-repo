@@ -9,30 +9,26 @@ platforms:
   windows:
     version: 1.26.12
     artifacts:
-      - name: sparkle-windows-1.26.12-x64-setup.exe
-        url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-x64-setup.exe
+      - url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-x64-setup.exe
         arch: x64
         type: exe
-        sha256: 14d90707ef8aebbd24e677f651c4d83349696a08ba7b7690c5716217e6af3e1c
-        size: 195272540
-      - name: sparkle-windows-1.26.12-x64-portable.7z
-        url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-x64-portable.7z
+        sha256: 19846decc09a67aa2afa836ef5885c17be0c78bc45903958101632f3f26b430c
+        size: 195993308
+      - url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-x64-portable.7z
         arch: x64
         type: 7z
-        sha256: f3d5b61b1d1e875de4b6c800e0b73358ec0c3c871835ff898b4846ee0aa4c6a4
-        size: 155454680
-      - name: sparkle-windows-1.26.12-arm64-setup.exe
-        url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-arm64-setup.exe
+        sha256: 8dfa68ed57eac1073fd8bc0cd255a7d9c8bd92093faa1ea155d621a30940df98
+        size: 156197890
+      - url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-arm64-setup.exe
         arch: arm64
         type: exe
-        sha256: 4912cf84fba5cc16318481a354879d01119816e885aefeff0eac045a1dc63b28
-        size: 183918833
-      - name: sparkle-windows-1.26.12-arm64-portable.7z
-        url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-arm64-portable.7z
+        sha256: 2f0e7b57dddde2e1cc30b297f583c202615efdfe0aaff89977d22e9cb198b379
+        size: 184651957
+      - url: https://github.com/xishang0128/sparkle/releases/download/1.26.12/sparkle-windows-1.26.12-arm64-portable.7z
         arch: arm64
         type: 7z
-        sha256: 338c3dee849866872c9d164b78ae654132805bcdd643755d798e07145a40b25b
-        size: 144714125
+        sha256: b34cf228ed1763eb6b34e1fa47858ae3c5002e03c5153867313ced53bbd11750
+        size: 144939113
 checkver:
   type: github-release
   repo: xishang0128/sparkle

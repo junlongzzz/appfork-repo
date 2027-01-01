@@ -10,12 +10,10 @@ platforms:
   windows:
     version: 2.6.0
     artifacts:
-      - name: Clash.Verge_2.6.0_x64-setup.exe
-        url: https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe
+      - url: https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_x64-setup.exe
         arch: x64
         type: exe
-      - name: Clash.Verge_2.6.0_arm64-setup.exe
-        url: https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_arm64-setup.exe
+      - url: https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.6.0/Clash.Verge_2.6.0_arm64-setup.exe
         arch: arm64
         type: exe
 checkver:

@@ -18,7 +18,8 @@ platforms:
   linux:
     version: 2026.2.3.7
     artifacts:
-      - url: https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.3.7/android-studio-rabbit3-patch1-linux.tar.gz
+      - name: Android Studio 2026.2.3.7
+        url: https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.3.7/android-studio-rabbit3-patch1-linux.tar.gz
         type: tar.gz
   mac:
     version: 2026.2.3.7
