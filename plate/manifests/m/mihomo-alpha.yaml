@@ -8,18 +8,18 @@ categories:
   - network
 platforms:
   windows:
-    version: alpha-1b9d959
+    version: alpha-449589c
     artifacts:
       - name: x64
-        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-1b9d959.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-449589c.zip
         arch: x64
         type: zip
       - name: x64 compatible
-        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-alpha-1b9d959.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-compatible-alpha-449589c.zip
         arch: x64
         type: zip
       - name: arm64
-        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-1b9d959.zip
+        url: https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-449589c.zip
         arch: arm64
         type: zip
 checkver:
